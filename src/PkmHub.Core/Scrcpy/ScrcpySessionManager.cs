@@ -1520,7 +1520,10 @@ public sealed class ScrcpySessionManager : IAsyncDisposable
             mirror = _launcher.Start(new ProcessRequest
             {
                 FileName = scrcpyPath,
-                Arguments = ["-s", serial, "--window-title", title, "--no-audio", "--stay-awake"],
+                // The PC's keyboard as a plugged-in one (2026-12-11): Android
+                // then keeps its on-screen keyboard away, which covered half
+                // the real screen, and the PC's keys type.
+                Arguments = ["-s", serial, "--window-title", title, "--no-audio", "--stay-awake", "--keyboard=uhid"],
                 Environment = new Dictionary<string, string?> { ["ADB"] = adbPath },
             });
         }

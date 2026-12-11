@@ -4,6 +4,12 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.9] - 2026-12-11
+
+### Changed
+
+- Device screen: the PC's keyboard shows up as a plugged-in keyboard. Android's on-screen keyboard no longer appears and the PC's keyboard types.
+
 ## [1.1.8] - 2026-11-29
 
 ### Changed

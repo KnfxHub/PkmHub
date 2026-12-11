@@ -4,6 +4,12 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.9] - 2026-12-11
+
+### Cambiado
+
+- Pantalla de la tableta: el teclado del PC aparece como un teclado conectado. El teclado en pantalla de Android ya no aparece y es el teclado del PC el que escribe.
+
 ## [1.1.8] - 2026-11-29
 
 ### Cambiado
