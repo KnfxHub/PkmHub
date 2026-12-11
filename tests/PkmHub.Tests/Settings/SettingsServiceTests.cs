@@ -1057,14 +1057,17 @@ public sealed class SettingsServiceTests : IDisposable
     }
 
     [Fact]
-    public async Task Le_clavier_passe_par_l_api_android_par_defaut()
+    public async Task Le_clavier_physique_simule_est_toujours_la()
     {
-        // The simulated physical mode reads keys according to the layout set
-        // in Android: forcing it would make an AZERTY keyboard type as QWERTY,
-        // for someone who does not even have the flaw it is meant to fix.
+        // Asked on 2026-12-11: the PC's keyboard drives the tablets, and
+        // Android's on-screen keyboard must stay away, which it does only
+        // with a keyboard plugged in. The price: Android's physical keyboard
+        // layout must match the PC's, or an AZERTY types as QWERTY.
+        await _service.SetSimulatedPhysicalKeyboardAsync(false, CancellationToken.None);
+
         var options = await _service.GetScrcpyOptionsAsync(CancellationToken.None);
 
-        Assert.Equal(ScrcpyKeyboardMode.Sdk, options.KeyboardMode);
+        Assert.Equal(ScrcpyKeyboardMode.Uhid, options.KeyboardMode);
     }
 
     [Fact]

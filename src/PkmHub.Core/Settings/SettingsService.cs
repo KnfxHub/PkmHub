@@ -338,12 +338,11 @@ public sealed class SettingsService : IDisposable
             // are the bulb's alone, which avoids every conflict with it.
             TurnScreenOff = false,
 
-            // The simulated physical keyboard bypasses the device's
-            // virtual keyboard, which swallows characters across
-            // several layers.
-            KeyboardMode = settings.SimulatedPhysicalKeyboard
-                ? ScrcpyKeyboardMode.Uhid
-                : ScrcpyKeyboardMode.Sdk,
+            // Always the simulated physical keyboard since 2026-12-11: the
+            // PC's keyboard drives every window, and Android, seeing a
+            // keyboard plugged in, keeps its on-screen one away. The old
+            // setting is no longer read.
+            KeyboardMode = ScrcpyKeyboardMode.Uhid,
             MouseMode = settings.SimulatedPhysicalMouse
                 ? ScrcpyMouseMode.Uhid
                 : ScrcpyMouseMode.Sdk,

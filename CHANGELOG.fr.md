@@ -8,7 +8,7 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ### Modifié
 
-- Écran de la tablette : le clavier du PC est présenté comme un clavier branché. Le clavier à l'écran d'Android ne s'affiche plus et c'est le clavier du PC qui écrit.
+- Tablettes : le clavier à l'écran d'Android ne s'affiche plus, ni dans les jeux ni sur l'écran de la tablette. Le clavier du PC est présenté comme un clavier branché et c'est lui qui écrit. L'option « Clavier physique simulé » disparaît : c'est désormais toujours le cas.
 
 ## [1.1.8] - 2026-11-29
 

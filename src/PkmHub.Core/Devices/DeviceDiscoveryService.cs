@@ -814,6 +814,28 @@ public sealed class DeviceDiscoveryService : IDisposable
     }
 
     /// <summary>
+    /// Android's on-screen keyboard kept away while a keyboard is plugged
+    /// in (2026-12-11): every window gives the PC's keyboard as a plugged-in
+    /// one, and the player types with it, so the on-screen one only covered
+    /// the game. Android's own switch, the same as in its keyboard settings.
+    /// </summary>
+    /// <returns>False when the phone refused or did not answer.</returns>
+    public async Task<bool> HideOnScreenKeyboardAsync(string serial, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            _ = await _adb.ShellAsync(serial, ["settings", "put", "secure", "show_ime_with_hard_keyboard", "0"], cancellationToken: cancellationToken)
+                .ConfigureAwait(false);
+            return true;
+        }
+        catch (AdbException)
+        {
+            // Refused on this device: the on-screen keyboard may show, nothing else changes.
+            return false;
+        }
+    }
+
+    /// <summary>
     /// The lightning button: Android's animations at half length, the
     /// background apps Android may close closed, and the player's apps put
     /// back on the battery list and in the active standby group. Nothing

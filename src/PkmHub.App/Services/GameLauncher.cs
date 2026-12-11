@@ -4030,6 +4030,13 @@ public sealed partial class GameLauncher : IAsyncDisposable
 
             ScrcpySession session;
 
+            // Once per tablet and per run: the on-screen keyboard away, the
+            // PC's keyboard and mouse driving the game (2026-12-11).
+            if (_keyboardHidden.TryAdd(instance.DeviceId, 0))
+            {
+                _ = await _devices.HideOnScreenKeyboardAsync(device.Serial, cancellationToken).ConfigureAwait(false);
+            }
+
             try
             {
                 session = await _sessions.StartAsync(
@@ -5349,10 +5356,24 @@ public sealed partial class GameLauncher : IAsyncDisposable
     /// Opens a window on the device's real screen, beside the app windows.
     /// </summary>
     /// <returns>False when the device is not reachable or scrcpy did not start.</returns>
-    public Task<bool> MirrorDeviceScreenAsync(string deviceId, string deviceName, CancellationToken cancellationToken = default) =>
-        _serials.TryGetValue(deviceId, out var serial)
-            ? _sessions.MirrorMainScreenAsync(deviceId, serial, $"{deviceName} · {Strings.Get("DeviceScreenWindow")}", cancellationToken)
-            : Task.FromResult(false);
+    public async Task<bool> MirrorDeviceScreenAsync(string deviceId, string deviceName, CancellationToken cancellationToken = default)
+    {
+        if (!_serials.TryGetValue(deviceId, out var serial))
+        {
+            return false;
+        }
+
+        if (_keyboardHidden.TryAdd(deviceId, 0))
+        {
+            _ = await _devices.HideOnScreenKeyboardAsync(serial, cancellationToken).ConfigureAwait(false);
+        }
+
+        return await _sessions.MirrorMainScreenAsync(deviceId, serial, $"{deviceName} · {Strings.Get("DeviceScreenWindow")}", cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>The tablets whose on-screen keyboard was put away in this run.</summary>
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<string, byte> _keyboardHidden = new(StringComparer.Ordinal);
 
     /// <summary>
     /// Shuts the device itself down: its windows close first, then Android

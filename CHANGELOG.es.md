@@ -8,7 +8,7 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ### Cambiado
 
-- Pantalla de la tableta: el teclado del PC aparece como un teclado conectado. El teclado en pantalla de Android ya no aparece y es el teclado del PC el que escribe.
+- Tabletas: el teclado en pantalla de Android ya no aparece, ni en los juegos ni en la pantalla de la tableta. El teclado del PC aparece como un teclado conectado y es el que escribe. La opción «Teclado físico simulado» desaparece: ahora siempre está activa.
 
 ## [1.1.8] - 2026-11-29
 

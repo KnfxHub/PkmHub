@@ -1624,9 +1624,6 @@
                      trap is stated under the checkbox, not in a
                      tooltip: it decides the setting, it doesn't just
                      comment on it. -->
-                <CheckBox Content="{loc:T SimulatedKeyboard}" Margin="0,0,0,8"
-                          IsChecked="{Binding SimulatedPhysicalKeyboard}"
-                          ToolTip="{loc:T SimulatedKeyboardTip}" />
 
                 <!-- Last resort, and it only appears on a device where the
                      refusal has been observed: this mouse captures the

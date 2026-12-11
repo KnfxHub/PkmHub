@@ -8,7 +8,7 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ### Changed
 
-- Device screen: the PC's keyboard shows up as a plugged-in keyboard. Android's on-screen keyboard no longer appears and the PC's keyboard types.
+- Tablets: Android's on-screen keyboard no longer appears, in the games or on the device screen. The PC's keyboard shows up as a plugged-in keyboard and types. The "Simulated physical keyboard" option goes away: it is now always on.
 
 ## [1.1.8] - 2026-11-29
 
