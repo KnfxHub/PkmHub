@@ -14,6 +14,16 @@
                     ItemsSource="{Binding Species}" DisplayMemberPath="Name"
                     SelectedItem="{Binding SelectedSpecies}" />
           <TextBlock Text="{Binding CatchRateText}" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="12,0,0,0" />
+          <!-- Every field back to how the tab opens (2026-12-12): the same
+               arrow as the berries'. -->
+          <Button Style="{StaticResource OutlineButton}" Padding="6,3" Margin="12,0,0,0" VerticalAlignment="Center"
+                  Command="{Binding ResetCommand}" ToolTip="{loc:T UiCaptureResetTip}">
+            <Canvas Width="18" Height="18">
+              <Ellipse Canvas.Left="1" Canvas.Top="1" Width="16" Height="16" Fill="#26F5A623" />
+              <Path Data="M 13.6,6.2 A 5.2,5.2 0 1 0 14.2,10.4" Stroke="#FFF5A623" StrokeThickness="1.9" StrokeStartLineCap="Round" />
+              <Path Data="M 14.6,3 L 14.2,6.9 L 10.4,6.3 Z" Fill="#FFF5A623" Stroke="#FFF5A623" StrokeThickness="0.8" StrokeLineJoin="Round" />
+            </Canvas>
+          </Button>
         </StackPanel>
 
         <Grid Margin="0,14,0,0">

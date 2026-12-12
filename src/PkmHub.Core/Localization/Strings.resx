@@ -3183,4 +3183,7 @@ A phone already paired over Wi-Fi comes back on its own.</value>
   <data name="CaptureBallLure" xml:space="preserve">
     <value>Lure Ball</value>
   </data>
+  <data name="UiCaptureResetTip" xml:space="preserve">
+    <value>Reset every field</value>
+  </data>
 </root>

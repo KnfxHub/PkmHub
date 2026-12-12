@@ -2,6 +2,7 @@
 using System.Globalization;
 
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 using PkmHub.Core.Capture;
 using PkmHub.Core.Localization;
@@ -120,6 +121,23 @@ public sealed partial class CaptureViewModel : ObservableObject
     private bool _fishing;
 
     public bool HasSpecies => SelectedSpecies is not null;
+
+    /// <summary>
+    /// The little arrow (2026-12-12): every field back to how the tab
+    /// opens, without leaving it and coming back.
+    /// </summary>
+    [RelayCommand]
+    private void Reset()
+    {
+        SelectedSpecies = null;
+        HpPercent = 100;
+        SelectedStatus = Statuses[0];
+        Level = 20;
+        Turn = 1;
+        NightOrCave = false;
+        OnWater = false;
+        Fishing = false;
+    }
 
     public string CatchRateText =>
         SelectedSpecies is null ? string.Empty : Strings.Format("CaptureRate", SelectedSpecies.Species.CatchRate);

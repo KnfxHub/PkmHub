@@ -3183,4 +3183,7 @@ Un teléfono ya vinculado por Wi-Fi vuelve solo.</value>
   <data name="CaptureBallLure" xml:space="preserve">
     <value>Cebo Ball</value>
   </data>
+  <data name="UiCaptureResetTip" xml:space="preserve">
+    <value>Restablecer todos los campos</value>
+  </data>
 </root>

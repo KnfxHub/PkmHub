@@ -4,6 +4,12 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.11] - 2026-12-12
+
+### Añadido
+
+- Captura: una pequeña flecha junto a la elección del Pokémon restablece todos los campos.
+
 ## [1.1.10] - 2026-12-12
 
 ### Corregido

@@ -3183,4 +3183,7 @@ Un téléphone déjà associé en Wi-Fi revient tout seul.</value>
   <data name="CaptureBallLure" xml:space="preserve">
     <value>Appât Ball</value>
   </data>
+  <data name="UiCaptureResetTip" xml:space="preserve">
+    <value>Remettre tous les champs à zéro</value>
+  </data>
 </root>

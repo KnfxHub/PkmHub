@@ -4,6 +4,12 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.11] - 2026-12-12
+
+### Added
+
+- Capture: a small arrow next to the Pokémon picker resets every field.
+
 ## [1.1.10] - 2026-12-12
 
 ### Fixed
