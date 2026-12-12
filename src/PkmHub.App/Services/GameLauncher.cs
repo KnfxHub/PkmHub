@@ -1372,7 +1372,8 @@ public sealed partial class GameLauncher : IAsyncDisposable
             : "?";
 
     /// <summary>
-    /// Keeps an app opened in passing alive while its window is open.
+    /// Keeps an app opened in passing alive while its window is open, and a
+    /// game while its tablet's screen is held off.
     ///
     /// Its virtual display has its own power group, and once the phone dozes
     /// Android 16 stops handing it input: the window keeps its last frame,
@@ -1395,7 +1396,11 @@ public sealed partial class GameLauncher : IAsyncDisposable
         // would need code running on the phone.
         while (session.IsAlive)
         {
-            if (_serials.TryGetValue(session.Target.DeviceId, out var serial)
+            // A game with its screen lit keeps the phone awake on its own.
+            var needed = session.Target.IsTransient || _sessions.HoldsScreenOff(session.Target.DeviceId);
+
+            if (needed
+                && _serials.TryGetValue(session.Target.DeviceId, out var serial)
                 && session.VirtualDisplayId is { } display)
             {
                 // Each on its own, and with a minute to answer: in deep doze
@@ -4159,11 +4164,10 @@ public sealed partial class GameLauncher : IAsyncDisposable
 
             // Here and not only from the tools menu: a recovery reopens a
             // tool window through this same path, and without its keep-awake
-            // the app froze within two minutes of the phone dozing.
-            if (session.Target.IsTransient)
-            {
-                _ = KeepAwakeAsync(session);
-            }
+            // the app froze within two minutes of the phone dozing. The
+            // games too since 2026-12-12, while their screen is held off: a
+            // dark tablet on battery dozed and every click came late.
+            _ = KeepAwakeAsync(session);
         }
 
         // Only the windows that just opened are placed. Repositioning

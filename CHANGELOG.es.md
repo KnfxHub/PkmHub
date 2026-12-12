@@ -4,6 +4,12 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.10] - 2026-12-12
+
+### Corregido
+
+- Tabletas con la pantalla apagada: el juego se mantiene despierto, como las apps abiertas de paso. Una tableta con batería podía adormecerse y cada clic llegaba tarde.
+
 ## [1.1.9] - 2026-12-11
 
 ### Cambiado

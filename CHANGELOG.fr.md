@@ -4,6 +4,12 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.10] - 2026-12-12
+
+### Corrigé
+
+- Tablettes à l'écran éteint : le jeu est gardé éveillé, comme les applis ouvertes en passant. Une tablette sur batterie pouvait s'assoupir, et chaque clic arrivait en retard.
+
 ## [1.1.9] - 2026-12-11
 
 ### Modifié

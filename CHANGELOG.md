@@ -4,6 +4,12 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.10] - 2026-12-12
+
+### Fixed
+
+- Tablets with the screen off: the game is kept awake, like the apps opened in passing. A tablet on battery could doze, and every click came late.
+
 ## [1.1.9] - 2026-12-11
 
 ### Changed
