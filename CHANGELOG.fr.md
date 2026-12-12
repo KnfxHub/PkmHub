@@ -4,6 +4,12 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.12] - 2026-12-12
+
+### Modifié
+
+- Ouvrir l'écran d'une tablette éteinte ne rallume plus son écran, comme quand un jeu se lance ; il reste éteint à la fermeture.
+
 ## [1.1.11] - 2026-12-12
 
 ### Ajouté

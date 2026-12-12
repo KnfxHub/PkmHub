@@ -4,6 +4,12 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.12] - 2026-12-12
+
+### Changed
+
+- Opening a dark tablet's screen no longer lights its panel, as when a game opens; it stays dark when the window closes.
+
 ## [1.1.11] - 2026-12-12
 
 ### Added

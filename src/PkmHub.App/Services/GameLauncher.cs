@@ -5372,8 +5372,29 @@ public sealed partial class GameLauncher : IAsyncDisposable
             _ = await _devices.HideOnScreenKeyboardAsync(serial, cancellationToken).ConfigureAwait(false);
         }
 
-        return await _sessions.MirrorMainScreenAsync(deviceId, serial, $"{deviceName} · {Strings.Get("DeviceScreenWindow")}", cancellationToken)
+        // A dark tablet stays dark, as when a game opens (2026-12-12), and
+        // goes dark again once the window closes, which relights it.
+        var dark = _sessions.HoldsScreenOff(deviceId)
+            || await ReadScreenDarkAsync(deviceId).ConfigureAwait(false) == true;
+
+        return await _sessions.MirrorMainScreenAsync(
+                deviceId,
+                serial,
+                $"{deviceName} · {Strings.Get("DeviceScreenWindow")}",
+                turnScreenOff: dark,
+                closed: dark ? () => DarkenAfterMirrorAsync(deviceId) : null,
+                cancellationToken)
             .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// The tablet's screen window closed: scrcpy relit the panel on its
+    /// way out, so it is switched off again once that settled.
+    /// </summary>
+    private async Task DarkenAfterMirrorAsync(string deviceId)
+    {
+        await Task.Delay(TimeSpan.FromSeconds(1.5)).ConfigureAwait(false);
+        await DarkenIfLitAsync(deviceId).ConfigureAwait(false);
     }
 
     /// <summary>The tablets whose on-screen keyboard was put away in this run.</summary>

@@ -4,6 +4,12 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.12] - 2026-12-12
+
+### Cambiado
+
+- Abrir la pantalla de una tableta apagada ya no la enciende, como al abrir un juego; sigue apagada al cerrarla.
+
 ## [1.1.11] - 2026-12-12
 
 ### Añadido

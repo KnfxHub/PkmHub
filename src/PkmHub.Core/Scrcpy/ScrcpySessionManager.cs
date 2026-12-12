@@ -1492,6 +1492,8 @@ public sealed class ScrcpySessionManager : IAsyncDisposable
         string deviceId,
         string serial,
         string title,
+        bool turnScreenOff = false,
+        Func<Task>? closed = null,
         CancellationToken cancellationToken = default)
     {
         if (_mirrors.TryGetValue(deviceId, out var open) && !open.HasExited)
@@ -1523,7 +1525,13 @@ public sealed class ScrcpySessionManager : IAsyncDisposable
                 // The PC's keyboard as a plugged-in one (2026-12-11): Android
                 // then keeps its on-screen keyboard away, which covered half
                 // the real screen, and the PC's keys type.
-                Arguments = ["-s", serial, "--window-title", title, "--no-audio", "--stay-awake", "--keyboard=uhid"],
+                //
+                // A dark tablet stays dark (2026-12-12), as when a game
+                // opens: the window still shows the screen, as plain scrcpy
+                // --turn-screen-off does.
+                Arguments = turnScreenOff
+                    ? ["-s", serial, "--window-title", title, "--no-audio", "--stay-awake", "--keyboard=uhid", "--turn-screen-off"]
+                    : ["-s", serial, "--window-title", title, "--no-audio", "--stay-awake", "--keyboard=uhid"],
                 Environment = new Dictionary<string, string?> { ["ADB"] = adbPath },
             });
         }
@@ -1552,6 +1560,20 @@ public sealed class ScrcpySessionManager : IAsyncDisposable
                 finally
                 {
                     _ = _mirrors.TryRemove(new KeyValuePair<string, IProcessSession>(deviceId, mirror));
+                }
+
+                // scrcpy lights the panel again as it closes: the caller
+                // puts it back the way it found it.
+                if (closed is not null)
+                {
+                    try
+                    {
+                        await closed().ConfigureAwait(false);
+                    }
+                    catch (Exception exception) when (exception is not OutOfMemoryException)
+                    {
+                        // The screen simply stays lit, as before this window existed.
+                    }
                 }
             },
             CancellationToken.None);
