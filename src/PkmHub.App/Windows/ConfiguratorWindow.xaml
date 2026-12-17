@@ -1226,130 +1226,29 @@
                     <Button Grid.Column="1" Content="{loc:T PcGameChoose}" Margin="8,0,0,0" Padding="10,3"
                             Style="{StaticResource OutlineButton}" Command="{Binding ChoosePcGameCommand}" />
                   </Grid>
-                  <Button Content="{loc:T PcGameLaunch}" Padding="10,3" Margin="0,8,0,0" HorizontalAlignment="Left"
-                          Command="{Binding LaunchPcGameCommand}" ToolTip="{loc:T PcGameLaunchTip}" />
+                  <!-- Launch, and the padlock that keeps its place: closed, it
+                       stays where it is, even reopened; open, it is free. Where
+                       it is kept shows on the padlock's tooltip. Moved and sized
+                       with the mouse (2026-12-17). -->
+                  <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <Button Content="{loc:T PcGameLaunch}" Padding="10,3" VerticalAlignment="Center"
+                            Command="{Binding LaunchPcGameCommand}" ToolTip="{loc:T PcGameLaunchTip}" />
+                    <Button Style="{StaticResource IconButton}" Width="30" Height="26" VerticalAlignment="Center" Margin="8,0,0,0"
+                            Command="{Binding TogglePcGameLockCommand}" ToolTip="{Binding PcGameLockShownTip}">
+                      <Grid>
+                        <Path Data="M 4.5,7.5 H 10.5 V 13 H 4.5 Z M 5.8,7.5 V 5.5 A 1.7,1.7 0 0 1 9.2,5.5 V 7.5" StrokeThickness="1.4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                              Stroke="{DynamicResource AccentBrush}"
+                              Visibility="{Binding PcGameLocked, Converter={StaticResource BoolToVisibility}}" />
+                        <Path Data="M 4.5,7.5 H 10.5 V 13 H 4.5 Z M 5.8,7.5 V 4.5 A 1.7,1.7 0 0 1 9.2,4.5 V 5" StrokeThickness="1.4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                              Visibility="{Binding PcGameLocked, Converter={StaticResource InverseBoolToVisibility}}" />
+                      </Grid>
+                    </Button>
+                  </StackPanel>
                   <CheckBox Content="{loc:T PcGameCloseOnQuit}" Margin="0,10,0,0" IsChecked="{Binding PcGameCloseOnQuit}" />
                 </StackPanel>
               </Border>
 
-
-              <Border Style="{StaticResource Card}">
-                <StackPanel>
-                  <!-- Since 2026-12-17: PokeMMO on the PC in a card of its own,
-                       three sections side by side, apart from the tablets; where it
-                       is kept shows on the padlock's tooltip. -->
-                  <TextBlock Text="{loc:T PlacePcColumn}" Style="{StaticResource SectionLabel}" />
-                  <Grid Margin="0,4,0,0">
-                    <Grid.ColumnDefinitions>
-                      <ColumnDefinition Width="*" />
-                      <ColumnDefinition Width="Auto" />
-                      <ColumnDefinition Width="*" />
-                      <ColumnDefinition Width="Auto" />
-                      <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <StackPanel Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Top">
-                      <TextBlock Text="{loc:T PcGamePlaceLabel}" Style="{StaticResource Muted}" FontSize="{StaticResource FontSmall}" Margin="0,0,0,4" HorizontalAlignment="Center" />
-                      <!-- Kept by the padlock alone: closed, PokeMMO stays where
-                           it is, even reopened, and can be neither dragged nor
-                           stretched; open, it is free. -->
-                      <Button Style="{StaticResource IconButton}" Width="30" Height="26" HorizontalAlignment="Center"
-                              Command="{Binding TogglePcGameLockCommand}" ToolTip="{Binding PcGameLockShownTip}">
-                        <Grid>
-                          <Path Data="M 4.5,7.5 H 10.5 V 13 H 4.5 Z M 5.8,7.5 V 5.5 A 1.7,1.7 0 0 1 9.2,5.5 V 7.5" StrokeThickness="1.4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
-                                Stroke="{DynamicResource AccentBrush}"
-                                Visibility="{Binding PcGameLocked, Converter={StaticResource BoolToVisibility}}" />
-                          <Path Data="M 4.5,7.5 H 10.5 V 13 H 4.5 Z M 5.8,7.5 V 4.5 A 1.7,1.7 0 0 1 9.2,4.5 V 5" StrokeThickness="1.4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
-                                Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                Visibility="{Binding PcGameLocked, Converter={StaticResource InverseBoolToVisibility}}" />
-                        </Grid>
-                      </Button>
-
-                      <!-- Its own step, under the padlock: the arrows beside use it. -->
-                      <TextBlock Text="{loc:T NudgeStepLabel}" Style="{StaticResource Muted}" FontSize="{StaticResource FontSmall}" Margin="0,10,0,4" HorizontalAlignment="Center" />
-                      <ComboBox ItemsSource="{Binding NudgeSteps}" SelectedItem="{Binding PcGameStep}"
-                                MinWidth="72" HorizontalAlignment="Center" ToolTip="{loc:T PcGameStepTip}">
-                        <ComboBox.ItemTemplate>
-                          <DataTemplate>
-                            <TextBlock Text="{Binding StringFormat='{}{0} px'}" />
-                          </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                      </ComboBox>
-                    </StackPanel>
-                    <Border Grid.Column="1" Width="1" Margin="14,2" Background="{DynamicResource BorderBrush}" />
-                    <StackPanel Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Top">
-                      <TextBlock Text="{loc:T PcGameMoveLabel}" Style="{StaticResource Muted}" FontSize="{StaticResource FontSmall}" Margin="0,0,0,4" HorizontalAlignment="Center" />
-                      <Grid HorizontalAlignment="Center">
-                        <Grid.RowDefinitions>
-                          <RowDefinition Height="Auto" />
-                          <RowDefinition Height="Auto" />
-                          <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
-                        <Grid.ColumnDefinitions>
-                          <ColumnDefinition Width="Auto" />
-                          <ColumnDefinition Width="Auto" />
-                          <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="0" Grid.Column="1"
-                                Command="{Binding PcGameUpCommand}" ToolTip="{loc:T PcGameMoveTip}">
-                          <Path Data="M 3.5,9.5 L 7.5,5.5 L 11.5,9.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                        </Button>
-                        <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="1" Grid.Column="0"
-                                Command="{Binding PcGameLeftCommand}" ToolTip="{loc:T PcGameMoveTip}">
-                          <Path Data="M 9.5,3.5 L 5.5,7.5 L 9.5,11.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                        </Button>
-                        <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="1" Grid.Column="2"
-                                Command="{Binding PcGameRightCommand}" ToolTip="{loc:T PcGameMoveTip}">
-                          <Path Data="M 5.5,3.5 L 9.5,7.5 L 5.5,11.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                        </Button>
-                        <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="2" Grid.Column="1"
-                                Command="{Binding PcGameDownCommand}" ToolTip="{loc:T PcGameMoveTip}">
-                          <Path Data="M 3.5,5.5 L 7.5,9.5 L 11.5,5.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                        </Button>
-                      </Grid>
-                    </StackPanel>
-                    <Border Grid.Column="3" Width="1" Margin="14,2" Background="{DynamicResource BorderBrush}" />
-                    <StackPanel Grid.Column="4" HorizontalAlignment="Center" VerticalAlignment="Top">
-                      <TextBlock Text="{loc:T PcGameSizeLabel}" Style="{StaticResource Muted}" FontSize="{StaticResource FontSmall}" Margin="0,0,0,4" HorizontalAlignment="Center" />
-                      <Grid HorizontalAlignment="Center">
-                        <Grid.RowDefinitions>
-                          <RowDefinition Height="Auto" />
-                          <RowDefinition Height="Auto" />
-                          <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
-                        <Grid.ColumnDefinitions>
-                          <ColumnDefinition Width="Auto" />
-                          <ColumnDefinition Width="Auto" />
-                          <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="0" Grid.Column="1"
-                                Command="{Binding PcGameShorterCommand}" ToolTip="{loc:T PcGameSizeTip}">
-                          <Path Data="M 3.5,9.5 L 7.5,5.5 L 11.5,9.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                        </Button>
-                        <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="1" Grid.Column="0"
-                                Command="{Binding PcGameNarrowerCommand}" ToolTip="{loc:T PcGameSizeTip}">
-                          <Path Data="M 9.5,3.5 L 5.5,7.5 L 9.5,11.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                        </Button>
-                        <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="1" Grid.Column="2"
-                                Command="{Binding PcGameWiderCommand}" ToolTip="{loc:T PcGameSizeTip}">
-                          <Path Data="M 5.5,3.5 L 9.5,7.5 L 5.5,11.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                        </Button>
-                        <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="2" Grid.Column="1"
-                                Command="{Binding PcGameTallerCommand}" ToolTip="{loc:T PcGameSizeTip}">
-                          <Path Data="M 3.5,5.5 L 7.5,9.5 L 11.5,5.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                        </Button>
-                      </Grid>
-                    </StackPanel>
-                  </Grid>
-                </StackPanel>
-              </Border>
 
               <Border Style="{StaticResource Card}">
                 <StackPanel>

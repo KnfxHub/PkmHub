@@ -3192,25 +3192,4 @@ Un téléphone déjà associé en Wi-Fi revient tout seul.</value>
   <data name="RenameDeviceAccept" xml:space="preserve">
     <value>Renommer</value>
   </data>
-  <data name="PlacePcColumn" xml:space="preserve">
-    <value>PLACEMENT POKEMMO PC</value>
-  </data>
-  <data name="PcGameMoveLabel" xml:space="preserve">
-    <value>Déplacer</value>
-  </data>
-  <data name="PcGameSizeLabel" xml:space="preserve">
-    <value>Taille</value>
-  </data>
-  <data name="PcGameMoveTip" xml:space="preserve">
-    <value>Déplace PokeMMO PC d'un pas</value>
-  </data>
-  <data name="PcGameSizeTip" xml:space="preserve">
-    <value>← → déplacent le bord droit de PokeMMO PC, ↑ ↓ le bord du bas, d'un pas</value>
-  </data>
-  <data name="PcGameStepTip" xml:space="preserve">
-    <value>Le pas des flèches de PokeMMO PC, à part de celui des tablettes</value>
-  </data>
-  <data name="PcGamePlaceLabel" xml:space="preserve">
-    <value>Position</value>
-  </data>
 </root>

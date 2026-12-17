@@ -4,6 +4,12 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.18] - 2026-12-17
+
+### Modifié
+
+- Réglages : le cadre « Placement PokeMMO PC » est retiré (PokeMMO se place à la souris) ; son cadenas revient à côté de « Lancer PokeMMO ».
+
 ## [1.1.17] - 2026-12-17
 
 ### Modifié

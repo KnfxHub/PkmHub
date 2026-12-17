@@ -4,6 +4,12 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.18] - 2026-12-17
+
+### Cambiado
+
+- Ajustes: se quita el recuadro «Colocación de PokeMMO en PC» (PokeMMO se coloca con el ratón); su candado vuelve junto a «Abrir PokeMMO».
+
 ## [1.1.17] - 2026-12-17
 
 ### Cambiado

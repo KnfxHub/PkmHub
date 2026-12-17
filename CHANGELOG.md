@@ -4,6 +4,12 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.18] - 2026-12-17
+
+### Changed
+
+- Settings: the "PokeMMO on PC placement" card is gone (PokeMMO is placed with the mouse); its padlock is back beside "Launch PokeMMO".
+
 ## [1.1.17] - 2026-12-17
 
 ### Changed
