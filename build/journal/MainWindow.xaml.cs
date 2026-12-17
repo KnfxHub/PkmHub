@@ -244,8 +244,14 @@ public partial class MainWindow : Window
         var encoder = new PngBitmapEncoder();
         encoder.Frames.Add(BitmapFrame.Create(bitmap));
 
+        // Through memory: the encoder seeks in its stream, and a zip entry
+        // cannot, which left an empty image and the rest unsaved.
+        using var memory = new MemoryStream();
+        encoder.Save(memory);
+        memory.Position = 0;
+
         using var stream = zip.CreateEntry(name, CompressionLevel.Fastest).Open();
-        encoder.Save(stream);
+        memory.CopyTo(stream);
     }
 
     private void OnStartFilled(object sender, RoutedEventArgs e)
