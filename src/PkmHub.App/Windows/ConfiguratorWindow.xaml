@@ -1235,333 +1235,325 @@
 
               <Border Style="{StaticResource Card}">
                 <StackPanel>
-                  <TextBlock Text="{loc:T PlaceWindowsHeading}" Style="{StaticResource SectionLabel}" />
-
-                  <!-- Two columns since 2026-12-17: PokeMMO on the PC on the
-                       left, with its own padlock, arrows and step; the
-                       tablets on the right, as before. -->
+                  <!-- Since 2026-12-17: PokeMMO on the PC in a card of its own,
+                       four sections side by side, apart from the tablets. -->
+                  <TextBlock Text="{loc:T PlacePcColumn}" Style="{StaticResource SectionLabel}" />
                   <Grid Margin="0,4,0,0">
                     <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
                       <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="*" />
                       <ColumnDefinition Width="Auto" />
                       <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <StackPanel Grid.Column="0" Width="170" VerticalAlignment="Top">
-                      <TextBlock Text="{loc:T PlacePcColumn}" FontWeight="SemiBold" Margin="0,0,0,6" HorizontalAlignment="Center" />
-
-                      <!-- Its place, kept by the padlock alone: closed, it stays
-                           where it is, even reopened, and can be neither
-                           dragged nor stretched; open, it is free. -->
-                      <Grid>
+                    <StackPanel Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Top">
+                      <TextBlock Text="{loc:T PcGamePlaceLabel}" Style="{StaticResource Muted}" FontSize="{StaticResource FontSmall}" Margin="0,0,0,4" HorizontalAlignment="Center" />
+                      <!-- Kept by the padlock alone: closed, PokeMMO stays where
+                           it is, even reopened, and can be neither dragged nor
+                           stretched; open, it is free. -->
+                      <Button Style="{StaticResource IconButton}" Width="30" Height="26" HorizontalAlignment="Center"
+                              Command="{Binding TogglePcGameLockCommand}" ToolTip="{loc:T PcGameLockTip}">
+                        <Grid>
+                          <Path Data="M 4.5,7.5 H 10.5 V 13 H 4.5 Z M 5.8,7.5 V 5.5 A 1.7,1.7 0 0 1 9.2,5.5 V 7.5" StrokeThickness="1.4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                Stroke="{DynamicResource AccentBrush}"
+                                Visibility="{Binding PcGameLocked, Converter={StaticResource BoolToVisibility}}" />
+                          <Path Data="M 4.5,7.5 H 10.5 V 13 H 4.5 Z M 5.8,7.5 V 4.5 A 1.7,1.7 0 0 1 9.2,4.5 V 5" StrokeThickness="1.4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                Visibility="{Binding PcGameLocked, Converter={StaticResource InverseBoolToVisibility}}" />
+                        </Grid>
+                      </Button>
+                      <TextBlock Text="{Binding PcGameKept}" Style="{StaticResource Muted}" FontSize="{StaticResource FontSmall}"
+                                 TextWrapping="Wrap" TextAlignment="Center" MaxWidth="170" Margin="0,4,0,0" />
+                    </StackPanel>
+                    <Border Grid.Column="1" Width="1" Margin="14,2" Background="{DynamicResource BorderBrush}" />
+                    <StackPanel Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Top">
+                      <TextBlock Text="{loc:T PcGameMoveLabel}" Style="{StaticResource Muted}" FontSize="{StaticResource FontSmall}" Margin="0,0,0,4" HorizontalAlignment="Center" />
+                      <Grid HorizontalAlignment="Center">
+                        <Grid.RowDefinitions>
+                          <RowDefinition Height="Auto" />
+                          <RowDefinition Height="Auto" />
+                          <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
                           <ColumnDefinition Width="Auto" />
-                          <ColumnDefinition Width="*" />
+                          <ColumnDefinition Width="Auto" />
+                          <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <Button Grid.Column="0" Style="{StaticResource IconButton}" Width="30" Height="26" VerticalAlignment="Center"
-                                Command="{Binding TogglePcGameLockCommand}" ToolTip="{loc:T PcGameLockTip}">
-                          <Grid>
-                            <Path Data="M 4.5,7.5 H 10.5 V 13 H 4.5 Z M 5.8,7.5 V 5.5 A 1.7,1.7 0 0 1 9.2,5.5 V 7.5" StrokeThickness="1.4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
-                                  Stroke="{DynamicResource AccentBrush}"
-                                  Visibility="{Binding PcGameLocked, Converter={StaticResource BoolToVisibility}}" />
-                            <Path Data="M 4.5,7.5 H 10.5 V 13 H 4.5 Z M 5.8,7.5 V 4.5 A 1.7,1.7 0 0 1 9.2,4.5 V 5" StrokeThickness="1.4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
-                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                  Visibility="{Binding PcGameLocked, Converter={StaticResource InverseBoolToVisibility}}" />
-                          </Grid>
+                        <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="0" Grid.Column="1"
+                                Command="{Binding PcGameUpCommand}" ToolTip="{loc:T PcGameMoveTip}">
+                          <Path Data="M 3.5,9.5 L 7.5,5.5 L 11.5,9.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
                         </Button>
-                        <TextBlock Grid.Column="1" Text="{Binding PcGameKept}" Style="{StaticResource Muted}" Margin="6,0,0,0"
-                                   FontSize="{StaticResource FontSmall}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="1" Grid.Column="0"
+                                Command="{Binding PcGameLeftCommand}" ToolTip="{loc:T PcGameMoveTip}">
+                          <Path Data="M 9.5,3.5 L 5.5,7.5 L 9.5,11.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        </Button>
+                        <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="1" Grid.Column="2"
+                                Command="{Binding PcGameRightCommand}" ToolTip="{loc:T PcGameMoveTip}">
+                          <Path Data="M 5.5,3.5 L 9.5,7.5 L 5.5,11.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        </Button>
+                        <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="2" Grid.Column="1"
+                                Command="{Binding PcGameDownCommand}" ToolTip="{loc:T PcGameMoveTip}">
+                          <Path Data="M 3.5,5.5 L 7.5,9.5 L 11.5,5.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        </Button>
                       </Grid>
-
-                      <StackPanel Orientation="Horizontal" Margin="0,10,0,0" HorizontalAlignment="Center">
-                        <StackPanel Margin="0,0,12,0">
-                          <TextBlock Text="{loc:T PcGameMoveLabel}" Style="{StaticResource Muted}" FontSize="{StaticResource FontSmall}" Margin="0,0,0,2" HorizontalAlignment="Center" />
-                            <Grid HorizontalAlignment="Center">
-                              <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="Auto" />
-                              </Grid.RowDefinitions>
-                              <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="Auto" />
-                              </Grid.ColumnDefinitions>
-                              <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="0" Grid.Column="1"
-                                      Command="{Binding PcGameUpCommand}" ToolTip="{loc:T PcGameMoveTip}">
-                                <Path Data="M 3.5,9.5 L 7.5,5.5 L 11.5,9.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                              </Button>
-                              <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="1" Grid.Column="0"
-                                      Command="{Binding PcGameLeftCommand}" ToolTip="{loc:T PcGameMoveTip}">
-                                <Path Data="M 9.5,3.5 L 5.5,7.5 L 9.5,11.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                              </Button>
-                              <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="1" Grid.Column="2"
-                                      Command="{Binding PcGameRightCommand}" ToolTip="{loc:T PcGameMoveTip}">
-                                <Path Data="M 5.5,3.5 L 9.5,7.5 L 5.5,11.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                              </Button>
-                              <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="2" Grid.Column="1"
-                                      Command="{Binding PcGameDownCommand}" ToolTip="{loc:T PcGameMoveTip}">
-                                <Path Data="M 3.5,5.5 L 7.5,9.5 L 11.5,5.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                              </Button>
-                            </Grid>
-                        </StackPanel>
-                        <StackPanel>
-                          <TextBlock Text="{loc:T PcGameSizeLabel}" Style="{StaticResource Muted}" FontSize="{StaticResource FontSmall}" Margin="0,0,0,2" HorizontalAlignment="Center" />
-                            <Grid HorizontalAlignment="Center">
-                              <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="Auto" />
-                              </Grid.RowDefinitions>
-                              <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="Auto" />
-                              </Grid.ColumnDefinitions>
-                              <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="0" Grid.Column="1"
-                                      Command="{Binding PcGameShorterCommand}" ToolTip="{loc:T PcGameSizeTip}">
-                                <Path Data="M 3.5,9.5 L 7.5,5.5 L 11.5,9.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                              </Button>
-                              <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="1" Grid.Column="0"
-                                      Command="{Binding PcGameNarrowerCommand}" ToolTip="{loc:T PcGameSizeTip}">
-                                <Path Data="M 9.5,3.5 L 5.5,7.5 L 9.5,11.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                              </Button>
-                              <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="1" Grid.Column="2"
-                                      Command="{Binding PcGameWiderCommand}" ToolTip="{loc:T PcGameSizeTip}">
-                                <Path Data="M 5.5,3.5 L 9.5,7.5 L 5.5,11.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                              </Button>
-                              <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="2" Grid.Column="1"
-                                      Command="{Binding PcGameTallerCommand}" ToolTip="{loc:T PcGameSizeTip}">
-                                <Path Data="M 3.5,5.5 L 7.5,9.5 L 11.5,5.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                              </Button>
-                            </Grid>
-                        </StackPanel>
-                      </StackPanel>
-
-                      <StackPanel Orientation="Horizontal" Margin="0,10,0,0" HorizontalAlignment="Center">
-                      <TextBlock Text="{loc:T NudgeStepLabel}" Style="{StaticResource Muted}" FontSize="{StaticResource FontSmall}" Margin="0,0,6,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <Border Grid.Column="3" Width="1" Margin="14,2" Background="{DynamicResource BorderBrush}" />
+                    <StackPanel Grid.Column="4" HorizontalAlignment="Center" VerticalAlignment="Top">
+                      <TextBlock Text="{loc:T PcGameSizeLabel}" Style="{StaticResource Muted}" FontSize="{StaticResource FontSmall}" Margin="0,0,0,4" HorizontalAlignment="Center" />
+                      <Grid HorizontalAlignment="Center">
+                        <Grid.RowDefinitions>
+                          <RowDefinition Height="Auto" />
+                          <RowDefinition Height="Auto" />
+                          <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="Auto" />
+                          <ColumnDefinition Width="Auto" />
+                          <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="0" Grid.Column="1"
+                                Command="{Binding PcGameShorterCommand}" ToolTip="{loc:T PcGameSizeTip}">
+                          <Path Data="M 3.5,9.5 L 7.5,5.5 L 11.5,9.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        </Button>
+                        <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="1" Grid.Column="0"
+                                Command="{Binding PcGameNarrowerCommand}" ToolTip="{loc:T PcGameSizeTip}">
+                          <Path Data="M 9.5,3.5 L 5.5,7.5 L 9.5,11.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        </Button>
+                        <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="1" Grid.Column="2"
+                                Command="{Binding PcGameWiderCommand}" ToolTip="{loc:T PcGameSizeTip}">
+                          <Path Data="M 5.5,3.5 L 9.5,7.5 L 5.5,11.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        </Button>
+                        <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="2" Grid.Column="1"
+                                Command="{Binding PcGameTallerCommand}" ToolTip="{loc:T PcGameSizeTip}">
+                          <Path Data="M 3.5,5.5 L 7.5,9.5 L 11.5,5.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        </Button>
+                      </Grid>
+                    </StackPanel>
+                    <Border Grid.Column="5" Width="1" Margin="14,2" Background="{DynamicResource BorderBrush}" />
+                    <StackPanel Grid.Column="6" HorizontalAlignment="Center" VerticalAlignment="Top">
+                      <TextBlock Text="{loc:T NudgeStepLabel}" Style="{StaticResource Muted}" FontSize="{StaticResource FontSmall}" Margin="0,0,0,4" HorizontalAlignment="Center" />
                       <ComboBox ItemsSource="{Binding NudgeSteps}" SelectedItem="{Binding PcGameStep}"
-                                MinWidth="72" ToolTip="{loc:T PcGameStepTip}">
+                                MinWidth="72" HorizontalAlignment="Center" ToolTip="{loc:T PcGameStepTip}">
                         <ComboBox.ItemTemplate>
                           <DataTemplate>
                             <TextBlock Text="{Binding StringFormat='{}{0} px'}" />
                           </DataTemplate>
                         </ComboBox.ItemTemplate>
                       </ComboBox>
-                      </StackPanel>
                     </StackPanel>
+                  </Grid>
+                </StackPanel>
+              </Border>
 
-                    <Border Grid.Column="1" Width="1" Margin="14,2" Background="{DynamicResource BorderBrush}" />
+              <Border Style="{StaticResource Card}">
+                <StackPanel>
+                  <TextBlock Text="{loc:T PlaceWindowsHeading}" Style="{StaticResource SectionLabel}" />
 
-                    <StackPanel Grid.Column="2" VerticalAlignment="Top">
-                      <TextBlock Text="{loc:T PlaceTabletsColumn}" FontWeight="SemiBold" Margin="0,0,0,6" HorizontalAlignment="Center" />
-
-                      <!-- Which window: one, chosen here among the open ones, or all. -->
-                      <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
-                        <TextBlock Text="{loc:T PlaceWhichWindow}" VerticalAlignment="Center"
-                                   Margin="0,0,8,0" Style="{StaticResource Muted}" />
-                        <Grid Width="210">
-                          <ComboBox ItemsSource="{Binding PlaceableRows}"
-                                                          SelectedItem="{Binding PlacingRow}"
-                                                          DropDownOpened="OnPlaceableOpened"
-                                                          ToolTip="{loc:T PlaceWhichWindowTip}">
-                                                  <ComboBox.ItemTemplate>
-                                                    <DataTemplate>
-                                                      <TextBlock Text="{Binding PlacementLabel}" />
-                                                    </DataTemplate>
-                                                  </ComboBox.ItemTemplate>
-                                                </ComboBox>
-                          <!-- With "All", the list has nothing chosen: say which keys it moves. -->
-                          <TextBlock Text="{Binding AllWindowsLabel}" IsHitTestVisible="False" VerticalAlignment="Center"
-                                                           Margin="9,0,28,0" TextTrimming="CharacterEllipsis"
-                                                           Visibility="{Binding IsPlacingAll, Converter={StaticResource BoolToVisibility}}" />
-                        </Grid>
-                        <Button Content="{loc:T PlaceAllWindows}" Margin="6,0,0,0" Padding="10,3"
-                                Style="{StaticResource OutlineButton}" Command="{Binding PlaceAllCommand}"
-                                ToolTip="{loc:T PlaceAllWindowsTip}" />
-                      </StackPanel>
-
-                      <!-- The two padlocks of the window chosen above, or of all of
-                           them, each with what it does. -->
-                      <Border Margin="0,10,0,0" Padding="8,6" CornerRadius="{StaticResource Radius}"
-                              Background="{DynamicResource SurfaceAltBrush}">
-                        <Grid>
-                          <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                          </Grid.ColumnDefinitions>
-                          <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                          </Grid.RowDefinitions>
-                        <Button Grid.Row="0" Grid.Column="0" Style="{StaticResource IconButton}" Width="30" Height="28" VerticalAlignment="Center"
-                                Command="{Binding ToggleSizeLockCommand}" ToolTip="{loc:T SizeLockRowTip}">
-                          <Grid>
-                            <Path Data="M 4.5,7.5 H 10.5 V 13 H 4.5 Z M 5.8,7.5 V 5.5 A 1.7,1.7 0 0 1 9.2,5.5 V 7.5" StrokeThickness="1.4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
-                                  Stroke="{DynamicResource AccentBrush}"
-                                  Visibility="{Binding ShownSizeLocked, Converter={StaticResource BoolToVisibility}}" />
-                            <Path Data="M 4.5,7.5 H 10.5 V 13 H 4.5 Z M 5.8,7.5 V 4.5 A 1.7,1.7 0 0 1 9.2,4.5 V 5" StrokeThickness="1.4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
-                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                  Visibility="{Binding ShownSizeLocked, Converter={StaticResource InverseBoolToVisibility}}" />
-                          </Grid>
-                        </Button>
-                        <StackPanel Grid.Row="0" Grid.Column="1" Margin="8,2,0,2" VerticalAlignment="Center" Background="Transparent" ToolTip="{loc:T LockSizeExplain}">
-                          <TextBlock Text="{loc:T LockSizeTitle}" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" />
-                        </StackPanel>
-                        <Button Grid.Row="1" Grid.Column="0" Style="{StaticResource IconButton}" Width="30" Height="28" VerticalAlignment="Center"
-                                Command="{Binding TogglePositionLockCommand}" ToolTip="{loc:T LockWindowTip}">
-                          <Grid>
-                            <Path Data="M 4.5,7.5 H 10.5 V 13 H 4.5 Z M 5.8,7.5 V 5.5 A 1.7,1.7 0 0 1 9.2,5.5 V 7.5" StrokeThickness="1.4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
-                                  Stroke="{DynamicResource AccentBrush}"
-                                  Visibility="{Binding ShownPositionLocked, Converter={StaticResource BoolToVisibility}}" />
-                            <Path Data="M 4.5,7.5 H 10.5 V 13 H 4.5 Z M 5.8,7.5 V 4.5 A 1.7,1.7 0 0 1 9.2,4.5 V 5" StrokeThickness="1.4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
-                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                  Visibility="{Binding ShownPositionLocked, Converter={StaticResource InverseBoolToVisibility}}" />
-                          </Grid>
-                        </Button>
-                        <StackPanel Grid.Row="1" Grid.Column="1" Margin="8,2,0,2" VerticalAlignment="Center" Background="Transparent" ToolTip="{loc:T LockPlaceExplain}">
-                          <TextBlock Text="{loc:T LockPlaceTitle}" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" />
-                        </StackPanel>
-                        <!-- The tabbed frame: one big window holding the accounts as tabs. -->
-                        <Button Grid.Row="2" Grid.Column="0" Style="{StaticResource IconButton}" Width="30" Height="28" VerticalAlignment="Center"
-                                Command="{Binding ToggleTabbedCommand}" ToolTip="{loc:T TabbedTip}">
-                          <Grid>
-                            <Path Data="M 1.5,3 H 14.5 V 13.5 H 1.5 Z M 1.5,7 H 14.5 M 8,3 V 7" StrokeThickness="1.4" Width="16" Height="16"
-                                  Stroke="{DynamicResource AccentBrush}"
-                                  Visibility="{Binding ShownTabbed, Converter={StaticResource BoolToVisibility}}" />
-                            <Path Data="M 1.5,3 H 14.5 V 13.5 H 1.5 Z M 1.5,7 H 14.5 M 8,3 V 7" StrokeThickness="1.4" Width="16" Height="16"
-                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                  Visibility="{Binding ShownTabbed, Converter={StaticResource InverseBoolToVisibility}}" />
-                          </Grid>
-                        </Button>
-                        <StackPanel Grid.Row="2" Grid.Column="1" Margin="8,2,0,2" VerticalAlignment="Center" Background="Transparent" ToolTip="{loc:T TabbedExplain}">
-                          <TextBlock Text="{loc:T TabbedTitle}" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" />
-                        </StackPanel>
-                        </Grid>
-                      </Border>
-
-                      <!-- The tools, three columns at the same height: the grid,
-                           the column and row buttons with the step, the arrows. -->
-                      <Grid Margin="0,10,0,0">
-                        <Grid.ColumnDefinitions>
-                          <ColumnDefinition Width="104" />
-                          <ColumnDefinition Width="Auto" />
-                          <ColumnDefinition Width="124" />
-                          <ColumnDefinition Width="Auto" />
-                          <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <StackPanel Grid.Column="0" VerticalAlignment="Top">
-                          <TextBlock Text="{loc:T PlaceGridLabel}" Style="{StaticResource Muted}" FontSize="{StaticResource FontSmall}" Margin="2,0,0,2" />
-                          <ItemsControl ItemsSource="{Binding Anchors}" HorizontalAlignment="Left" VerticalAlignment="Center"
-                                                          Margin="0"
-                                                          ToolTip="{loc:T PlaceWindowsTip}">
-                                              <ItemsControl.ItemsPanel>
-                                                <ItemsPanelTemplate>
-                                                  <UniformGrid Columns="3" Rows="3" />
-                                                </ItemsPanelTemplate>
-                                              </ItemsControl.ItemsPanel>
-                                              <ItemsControl.ItemTemplate>
+                  <!-- Which window: one, chosen here among the open ones, or all. -->
+                  <StackPanel Orientation="Horizontal" Margin="0,2,0,0" HorizontalAlignment="Center">
+                    <TextBlock Text="{loc:T PlaceWhichWindow}" VerticalAlignment="Center"
+                               Margin="0,0,8,0" Style="{StaticResource Muted}" />
+                    <Grid Width="210">
+                      <ComboBox ItemsSource="{Binding PlaceableRows}"
+                                                      SelectedItem="{Binding PlacingRow}"
+                                                      DropDownOpened="OnPlaceableOpened"
+                                                      ToolTip="{loc:T PlaceWhichWindowTip}">
+                                              <ComboBox.ItemTemplate>
                                                 <DataTemplate>
-                                                  <Button Style="{StaticResource AnchorCell}"
-                                                          ToolTip="{Binding Converter={StaticResource AnchorLabel}}"
-                                                          Command="{Binding DataContext.SetAnchorCommand,
-                                                                            RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                          CommandParameter="{Binding}" />
+                                                  <TextBlock Text="{Binding PlacementLabel}" />
                                                 </DataTemplate>
-                                              </ItemsControl.ItemTemplate>
-                                            </ItemsControl>
-                        </StackPanel>
-                        <Border Grid.Column="1" Width="1" Margin="14,2" Background="{DynamicResource BorderBrush}" />
-                        <StackPanel Grid.Column="2" VerticalAlignment="Top">
-                                              <TextBlock Text="{loc:T ColumnLabel}" Style="{StaticResource Muted}" FontSize="{StaticResource FontSmall}" Margin="2,0,0,2" />
-                                              <StackPanel Orientation="Horizontal">
-                                                <Button Style="{StaticResource IconButton}" Width="28" Height="26" Margin="0,0,2,0"
-                                                        Command="{Binding ColumnLeftCommand}" ToolTip="{loc:T ColumnLeftTip}">
-                                                  <Path Data="M 9.5,3.5 L 5.5,7.5 L 9.5,11.5 M 5.5,7.5 H 13 M 2.5,2.5 V 12.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                                        Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                                                </Button>
-                                                <Button Style="{StaticResource IconButton}" Width="28" Height="26"
-                                                        Command="{Binding ColumnRightCommand}" ToolTip="{loc:T ColumnRightTip}">
-                                                  <Path Data="M 5.5,3.5 L 9.5,7.5 L 5.5,11.5 M 9.5,7.5 H 2 M 12.5,2.5 V 12.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                                        Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                                                </Button>
-                                              </StackPanel>
-                                              <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
-                                                <Button Style="{StaticResource IconButton}" Width="28" Height="26" Margin="0,0,2,0"
-                                                        Command="{Binding RowTopCommand}" ToolTip="{loc:T RowTopTip}">
-                                                  <Path Data="M 3.5,9.5 L 7.5,5.5 L 11.5,9.5 M 7.5,5.5 V 13 M 2.5,2.5 H 12.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                                        Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                                                </Button>
-                                                <Button Style="{StaticResource IconButton}" Width="28" Height="26"
-                                                        Command="{Binding RowBottomCommand}" ToolTip="{loc:T RowBottomTip}">
-                                                  <Path Data="M 3.5,5.5 L 7.5,9.5 L 11.5,5.5 M 7.5,9.5 V 2 M 2.5,12.5 H 12.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                                        Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                                                </Button>
-                                              </StackPanel>
-                                              <TextBlock Text="{loc:T NudgeStepLabel}" Style="{StaticResource Muted}" FontSize="{StaticResource FontSmall}" Margin="2,4,0,2" />
-                                              <ComboBox ItemsSource="{Binding NudgeSteps}" SelectedItem="{Binding NudgeStep}"
-                                                        MinWidth="72" HorizontalAlignment="Left" ToolTip="{loc:T NudgeStepTip}">
-                                                <ComboBox.ItemTemplate>
-                                                  <DataTemplate>
-                                                    <TextBlock Text="{Binding StringFormat='{}{0} px'}" />
-                                                  </DataTemplate>
-                                                </ComboBox.ItemTemplate>
-                                              </ComboBox>
-                                            </StackPanel>
-                        <Border Grid.Column="3" Width="1" Margin="14,2" Background="{DynamicResource BorderBrush}" />
-                        <StackPanel Grid.Column="4" Width="180" VerticalAlignment="Top" HorizontalAlignment="Left">
-                                              <TextBlock Text="{loc:T NudgeLabel}" Style="{StaticResource Muted}" FontSize="{StaticResource FontSmall}" Margin="2,0,0,2" HorizontalAlignment="Center" />
-                                              <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,2">
-                                                <RadioButton GroupName="NudgeTarget" Content="{loc:T NudgeTargetColumn}" FontSize="{StaticResource FontSmall}" Margin="0,0,8,0"
-                                                             IsChecked="{Binding NudgeColumn}" ToolTip="{loc:T NudgeTargetColumnTip}" />
-                                                <RadioButton GroupName="NudgeTarget" Content="{loc:T NudgeTargetWindow}" FontSize="{StaticResource FontSmall}"
-                                                             IsChecked="{Binding NudgeOneWindow}" ToolTip="{loc:T NudgeTargetWindowTip}" />
-                                              </StackPanel>
-                                              <Grid HorizontalAlignment="Center">
-                                                <Grid.RowDefinitions>
-                                                  <RowDefinition Height="Auto" />
-                                                  <RowDefinition Height="Auto" />
-                                                  <RowDefinition Height="Auto" />
-                                                </Grid.RowDefinitions>
-                                                <Grid.ColumnDefinitions>
-                                                  <ColumnDefinition Width="Auto" />
-                                                  <ColumnDefinition Width="Auto" />
-                                                  <ColumnDefinition Width="Auto" />
-                                                </Grid.ColumnDefinitions>
-                                                <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="0" Grid.Column="1"
-                                                        Command="{Binding NudgeUpCommand}" ToolTip="{loc:T NudgeTip}">
-                                                  <Path Data="M 3.5,9.5 L 7.5,5.5 L 11.5,9.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                                        Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                                                </Button>
-                                                <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="1" Grid.Column="0"
-                                                        Command="{Binding NudgeLeftCommand}" ToolTip="{loc:T NudgeTip}">
-                                                  <Path Data="M 9.5,3.5 L 5.5,7.5 L 9.5,11.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                                        Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                                                </Button>
-                                                <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="1" Grid.Column="2"
-                                                        Command="{Binding NudgeRightCommand}" ToolTip="{loc:T NudgeTip}">
-                                                  <Path Data="M 5.5,3.5 L 9.5,7.5 L 5.5,11.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                                        Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                                                </Button>
-                                                <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="2" Grid.Column="1"
-                                                        Command="{Binding NudgeDownCommand}" ToolTip="{loc:T NudgeTip}">
-                                                  <Path Data="M 3.5,5.5 L 7.5,9.5 L 11.5,5.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                                        Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                                                </Button>
-                                              </Grid>
-                                            </StackPanel>
+                                              </ComboBox.ItemTemplate>
+                                            </ComboBox>
+                      <!-- With "All", the list has nothing chosen: say which keys it moves. -->
+                      <TextBlock Text="{Binding AllWindowsLabel}" IsHitTestVisible="False" VerticalAlignment="Center"
+                                                       Margin="9,0,28,0" TextTrimming="CharacterEllipsis"
+                                                       Visibility="{Binding IsPlacingAll, Converter={StaticResource BoolToVisibility}}" />
+                    </Grid>
+                    <Button Content="{loc:T PlaceAllWindows}" Margin="6,0,0,0" Padding="10,3"
+                            Style="{StaticResource OutlineButton}" Command="{Binding PlaceAllCommand}"
+                            ToolTip="{loc:T PlaceAllWindowsTip}" />
+                  </StackPanel>
+
+                  <!-- The two padlocks of the window chosen above, or of all of
+                       them, each with what it does. -->
+                  <Border Margin="0,10,0,0" Padding="8,6" CornerRadius="{StaticResource Radius}"
+                          Background="{DynamicResource SurfaceAltBrush}">
+                    <Grid>
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                      </Grid.ColumnDefinitions>
+                      <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                      </Grid.RowDefinitions>
+                    <Button Grid.Row="0" Grid.Column="0" Style="{StaticResource IconButton}" Width="30" Height="28" VerticalAlignment="Center"
+                            Command="{Binding ToggleSizeLockCommand}" ToolTip="{loc:T SizeLockRowTip}">
+                      <Grid>
+                        <Path Data="M 4.5,7.5 H 10.5 V 13 H 4.5 Z M 5.8,7.5 V 5.5 A 1.7,1.7 0 0 1 9.2,5.5 V 7.5" StrokeThickness="1.4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                              Stroke="{DynamicResource AccentBrush}"
+                              Visibility="{Binding ShownSizeLocked, Converter={StaticResource BoolToVisibility}}" />
+                        <Path Data="M 4.5,7.5 H 10.5 V 13 H 4.5 Z M 5.8,7.5 V 4.5 A 1.7,1.7 0 0 1 9.2,4.5 V 5" StrokeThickness="1.4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                              Visibility="{Binding ShownSizeLocked, Converter={StaticResource InverseBoolToVisibility}}" />
                       </Grid>
-
-
+                    </Button>
+                    <StackPanel Grid.Row="0" Grid.Column="1" Margin="8,2,0,2" VerticalAlignment="Center" Background="Transparent" ToolTip="{loc:T LockSizeExplain}">
+                      <TextBlock Text="{loc:T LockSizeTitle}" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" />
                     </StackPanel>
+                    <Button Grid.Row="1" Grid.Column="0" Style="{StaticResource IconButton}" Width="30" Height="28" VerticalAlignment="Center"
+                            Command="{Binding TogglePositionLockCommand}" ToolTip="{loc:T LockWindowTip}">
+                      <Grid>
+                        <Path Data="M 4.5,7.5 H 10.5 V 13 H 4.5 Z M 5.8,7.5 V 5.5 A 1.7,1.7 0 0 1 9.2,5.5 V 7.5" StrokeThickness="1.4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                              Stroke="{DynamicResource AccentBrush}"
+                              Visibility="{Binding ShownPositionLocked, Converter={StaticResource BoolToVisibility}}" />
+                        <Path Data="M 4.5,7.5 H 10.5 V 13 H 4.5 Z M 5.8,7.5 V 4.5 A 1.7,1.7 0 0 1 9.2,4.5 V 5" StrokeThickness="1.4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                              Visibility="{Binding ShownPositionLocked, Converter={StaticResource InverseBoolToVisibility}}" />
+                      </Grid>
+                    </Button>
+                    <StackPanel Grid.Row="1" Grid.Column="1" Margin="8,2,0,2" VerticalAlignment="Center" Background="Transparent" ToolTip="{loc:T LockPlaceExplain}">
+                      <TextBlock Text="{loc:T LockPlaceTitle}" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" />
+                    </StackPanel>
+                    <!-- The tabbed frame: one big window holding the accounts as tabs. -->
+                    <Button Grid.Row="2" Grid.Column="0" Style="{StaticResource IconButton}" Width="30" Height="28" VerticalAlignment="Center"
+                            Command="{Binding ToggleTabbedCommand}" ToolTip="{loc:T TabbedTip}">
+                      <Grid>
+                        <Path Data="M 1.5,3 H 14.5 V 13.5 H 1.5 Z M 1.5,7 H 14.5 M 8,3 V 7" StrokeThickness="1.4" Width="16" Height="16"
+                              Stroke="{DynamicResource AccentBrush}"
+                              Visibility="{Binding ShownTabbed, Converter={StaticResource BoolToVisibility}}" />
+                        <Path Data="M 1.5,3 H 14.5 V 13.5 H 1.5 Z M 1.5,7 H 14.5 M 8,3 V 7" StrokeThickness="1.4" Width="16" Height="16"
+                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                              Visibility="{Binding ShownTabbed, Converter={StaticResource InverseBoolToVisibility}}" />
+                      </Grid>
+                    </Button>
+                    <StackPanel Grid.Row="2" Grid.Column="1" Margin="8,2,0,2" VerticalAlignment="Center" Background="Transparent" ToolTip="{loc:T TabbedExplain}">
+                      <TextBlock Text="{loc:T TabbedTitle}" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" />
+                    </StackPanel>
+                    </Grid>
+                  </Border>
+
+                  <!-- The tools, three columns at the same height: the grid,
+                       the column and row buttons with the step, the arrows. -->
+                  <Grid HorizontalAlignment="Center" Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="104" />
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="124" />
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" VerticalAlignment="Top">
+                      <TextBlock Text="{loc:T PlaceGridLabel}" Style="{StaticResource Muted}" FontSize="{StaticResource FontSmall}" Margin="2,0,0,2" />
+                      <ItemsControl ItemsSource="{Binding Anchors}" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                                      Margin="0"
+                                                      ToolTip="{loc:T PlaceWindowsTip}">
+                                          <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                              <UniformGrid Columns="3" Rows="3" />
+                                            </ItemsPanelTemplate>
+                                          </ItemsControl.ItemsPanel>
+                                          <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                              <Button Style="{StaticResource AnchorCell}"
+                                                      ToolTip="{Binding Converter={StaticResource AnchorLabel}}"
+                                                      Command="{Binding DataContext.SetAnchorCommand,
+                                                                        RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                      CommandParameter="{Binding}" />
+                                            </DataTemplate>
+                                          </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                    </StackPanel>
+                    <Border Grid.Column="1" Width="1" Margin="14,2" Background="{DynamicResource BorderBrush}" />
+                    <StackPanel Grid.Column="2" VerticalAlignment="Top">
+                                          <TextBlock Text="{loc:T ColumnLabel}" Style="{StaticResource Muted}" FontSize="{StaticResource FontSmall}" Margin="2,0,0,2" />
+                                          <StackPanel Orientation="Horizontal">
+                                            <Button Style="{StaticResource IconButton}" Width="28" Height="26" Margin="0,0,2,0"
+                                                    Command="{Binding ColumnLeftCommand}" ToolTip="{loc:T ColumnLeftTip}">
+                                              <Path Data="M 9.5,3.5 L 5.5,7.5 L 9.5,11.5 M 5.5,7.5 H 13 M 2.5,2.5 V 12.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                                    Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                            </Button>
+                                            <Button Style="{StaticResource IconButton}" Width="28" Height="26"
+                                                    Command="{Binding ColumnRightCommand}" ToolTip="{loc:T ColumnRightTip}">
+                                              <Path Data="M 5.5,3.5 L 9.5,7.5 L 5.5,11.5 M 9.5,7.5 H 2 M 12.5,2.5 V 12.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                                    Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                            </Button>
+                                          </StackPanel>
+                                          <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                            <Button Style="{StaticResource IconButton}" Width="28" Height="26" Margin="0,0,2,0"
+                                                    Command="{Binding RowTopCommand}" ToolTip="{loc:T RowTopTip}">
+                                              <Path Data="M 3.5,9.5 L 7.5,5.5 L 11.5,9.5 M 7.5,5.5 V 13 M 2.5,2.5 H 12.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                                    Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                            </Button>
+                                            <Button Style="{StaticResource IconButton}" Width="28" Height="26"
+                                                    Command="{Binding RowBottomCommand}" ToolTip="{loc:T RowBottomTip}">
+                                              <Path Data="M 3.5,5.5 L 7.5,9.5 L 11.5,5.5 M 7.5,9.5 V 2 M 2.5,12.5 H 12.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                                    Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                            </Button>
+                                          </StackPanel>
+                                          <TextBlock Text="{loc:T NudgeStepLabel}" Style="{StaticResource Muted}" FontSize="{StaticResource FontSmall}" Margin="2,4,0,2" />
+                                          <ComboBox ItemsSource="{Binding NudgeSteps}" SelectedItem="{Binding NudgeStep}"
+                                                    MinWidth="72" HorizontalAlignment="Left" ToolTip="{loc:T NudgeStepTip}">
+                                            <ComboBox.ItemTemplate>
+                                              <DataTemplate>
+                                                <TextBlock Text="{Binding StringFormat='{}{0} px'}" />
+                                              </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                          </ComboBox>
+                                        </StackPanel>
+                    <Border Grid.Column="3" Width="1" Margin="14,2" Background="{DynamicResource BorderBrush}" />
+                    <StackPanel Grid.Column="4" Width="180" VerticalAlignment="Top" HorizontalAlignment="Left">
+                                          <TextBlock Text="{loc:T NudgeLabel}" Style="{StaticResource Muted}" FontSize="{StaticResource FontSmall}" Margin="2,0,0,2" HorizontalAlignment="Center" />
+                                          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,2">
+                                            <RadioButton GroupName="NudgeTarget" Content="{loc:T NudgeTargetColumn}" FontSize="{StaticResource FontSmall}" Margin="0,0,8,0"
+                                                         IsChecked="{Binding NudgeColumn}" ToolTip="{loc:T NudgeTargetColumnTip}" />
+                                            <RadioButton GroupName="NudgeTarget" Content="{loc:T NudgeTargetWindow}" FontSize="{StaticResource FontSmall}"
+                                                         IsChecked="{Binding NudgeOneWindow}" ToolTip="{loc:T NudgeTargetWindowTip}" />
+                                          </StackPanel>
+                                          <Grid HorizontalAlignment="Center">
+                                            <Grid.RowDefinitions>
+                                              <RowDefinition Height="Auto" />
+                                              <RowDefinition Height="Auto" />
+                                              <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+                                            <Grid.ColumnDefinitions>
+                                              <ColumnDefinition Width="Auto" />
+                                              <ColumnDefinition Width="Auto" />
+                                              <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="0" Grid.Column="1"
+                                                    Command="{Binding NudgeUpCommand}" ToolTip="{loc:T NudgeTip}">
+                                              <Path Data="M 3.5,9.5 L 7.5,5.5 L 11.5,9.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                                    Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                            </Button>
+                                            <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="1" Grid.Column="0"
+                                                    Command="{Binding NudgeLeftCommand}" ToolTip="{loc:T NudgeTip}">
+                                              <Path Data="M 9.5,3.5 L 5.5,7.5 L 9.5,11.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                                    Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                            </Button>
+                                            <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="1" Grid.Column="2"
+                                                    Command="{Binding NudgeRightCommand}" ToolTip="{loc:T NudgeTip}">
+                                              <Path Data="M 5.5,3.5 L 9.5,7.5 L 5.5,11.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                                    Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                            </Button>
+                                            <Button Style="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="2" Grid.Column="1"
+                                                    Command="{Binding NudgeDownCommand}" ToolTip="{loc:T NudgeTip}">
+                                              <Path Data="M 3.5,5.5 L 7.5,9.5 L 11.5,5.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                                    Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                            </Button>
+                                          </Grid>
+                                        </StackPanel>
                   </Grid>
                 </StackPanel>
               </Border>
@@ -1573,13 +1565,13 @@
                   <!-- Laid out like the placement above: a picture on the left,
                        here one window whose right and bottom edges the arrows
                        move, then the step, then the arrows. -->
-                  <Grid Margin="0,2,0,0">
+                  <Grid HorizontalAlignment="Center" Margin="0,2,0,0">
                     <Grid.ColumnDefinitions>
                       <ColumnDefinition Width="104" />
                       <ColumnDefinition Width="Auto" />
                       <ColumnDefinition Width="124" />
                       <ColumnDefinition Width="Auto" />
-                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="0" VerticalAlignment="Top">
                       <TextBlock Text="{loc:T ResizeWindowLabel}" Style="{StaticResource Muted}" FontSize="{StaticResource FontSmall}" Margin="2,0,0,2" />

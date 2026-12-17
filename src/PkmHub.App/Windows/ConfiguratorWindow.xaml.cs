@@ -198,34 +198,6 @@ public partial class ConfiguratorWindow : Window
                 Top = Math.Max(area.Top, area.Bottom - wanted);
             }
         };
-        // The settings open wide enough for the two placement columns,
-        // and give the width back on the way out.
-        TabGeneral.Checked += (_, _) =>
-        {
-            var area = SystemParameters.WorkArea;
-            var wanted = Math.Min(Math.Min(MaxWidth, area.Width), GeneralWidth);
-
-            if (ActualWidth >= wanted)
-            {
-                return;
-            }
-
-            _generalBase ??= ActualWidth;
-            Width = wanted;
-
-            if (Left + wanted > area.Right)
-            {
-                Left = Math.Max(area.Left, area.Right - wanted);
-            }
-        };
-        TabGeneral.Unchecked += (_, _) =>
-        {
-            if (_generalBase is { } width)
-            {
-                Width = width;
-                _generalBase = null;
-            }
-        };
         TabCapture.Unchecked += (_, _) =>
         {
             if (_captureBase is { } size)
@@ -834,14 +806,6 @@ public partial class ConfiguratorWindow : Window
     /// <summary>The window's size before the Capture tab, given back on leaving it.</summary>
     private Size? _captureBase;
 
-    /// <summary>The window's width before the settings widened it, given back on the way out.</summary>
-    private double? _generalBase;
-
-    /// <summary>
-    /// Wide enough for the two columns of window placement, PokeMMO on the
-    /// PC beside the tablets (2026-12-17).
-    /// </summary>
-    private const double GeneralWidth = 860;
 
     /// <summary>
     /// From the size before the Guides tab: the list grown to show every

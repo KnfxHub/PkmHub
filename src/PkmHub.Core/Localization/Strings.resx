@@ -132,13 +132,13 @@
     <value>Edit shortcuts</value>
   </data>
   <data name="PlaceWindowsHeading" xml:space="preserve">
-    <value>WINDOW PLACEMENT</value>
+    <value>TABLETS PLACEMENT</value>
   </data>
   <data name="PlaceWindowsTip" xml:space="preserve">
     <value>Click a cell to gather every window at that spot on the screen. It is also the corner where windows with no remembered place open.</value>
   </data>
   <data name="WindowSizeHeading" xml:space="preserve">
-    <value>WINDOW RESIZE</value>
+    <value>TABLETS SIZE</value>
   </data>
   <data name="WindowSizeTip" xml:space="preserve">
     <value>As a share of the screen, not in pixels: the same look on every screen. Ctrl+1 to Ctrl+5 give five sizes.</value>
@@ -3193,10 +3193,7 @@ A phone already paired over Wi-Fi comes back on its own.</value>
     <value>Rename</value>
   </data>
   <data name="PlacePcColumn" xml:space="preserve">
-    <value>PokeMMO on PC</value>
-  </data>
-  <data name="PlaceTabletsColumn" xml:space="preserve">
-    <value>Tablets</value>
+    <value>POKEMMO ON PC PLACEMENT</value>
   </data>
   <data name="PcGameMoveLabel" xml:space="preserve">
     <value>Move</value>
@@ -3212,5 +3209,8 @@ A phone already paired over Wi-Fi comes back on its own.</value>
   </data>
   <data name="PcGameStepTip" xml:space="preserve">
     <value>The step of PokeMMO on PC's arrows, apart from the tablets'</value>
+  </data>
+  <data name="PcGamePlaceLabel" xml:space="preserve">
+    <value>Position</value>
   </data>
 </root>

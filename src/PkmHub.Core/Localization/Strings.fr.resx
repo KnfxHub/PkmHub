@@ -132,13 +132,13 @@
     <value>Modifier les raccourcis</value>
   </data>
   <data name="PlaceWindowsHeading" xml:space="preserve">
-    <value>PLACEMENT FENÊTRE</value>
+    <value>PLACEMENT DES TABLETTES</value>
   </data>
   <data name="PlaceWindowsTip" xml:space="preserve">
     <value>Cliquez une case pour regrouper toutes les fenêtres à cet endroit de l'écran. C'est aussi le coin où s'ouvrent les fenêtres qui n'ont pas encore de place retenue.</value>
   </data>
   <data name="WindowSizeHeading" xml:space="preserve">
-    <value>REDIMENSION FENÊTRE</value>
+    <value>TAILLE DES TABLETTES</value>
   </data>
   <data name="WindowSizeTip" xml:space="preserve">
     <value>En part de l'écran, pas en pixels : même rendu sur tous les écrans. Ctrl+1 à Ctrl+5 donnent cinq tailles.</value>
@@ -3193,10 +3193,7 @@ Un téléphone déjà associé en Wi-Fi revient tout seul.</value>
     <value>Renommer</value>
   </data>
   <data name="PlacePcColumn" xml:space="preserve">
-    <value>PokeMMO PC</value>
-  </data>
-  <data name="PlaceTabletsColumn" xml:space="preserve">
-    <value>Tablettes</value>
+    <value>PLACEMENT POKEMMO PC</value>
   </data>
   <data name="PcGameMoveLabel" xml:space="preserve">
     <value>Déplacer</value>
@@ -3212,5 +3209,8 @@ Un téléphone déjà associé en Wi-Fi revient tout seul.</value>
   </data>
   <data name="PcGameStepTip" xml:space="preserve">
     <value>Le pas des flèches de PokeMMO PC, à part de celui des tablettes</value>
+  </data>
+  <data name="PcGamePlaceLabel" xml:space="preserve">
+    <value>Position</value>
   </data>
 </root>

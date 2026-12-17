@@ -4,6 +4,12 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.15] - 2026-12-17
+
+### Modifié
+
+- Réglages : PokeMMO PC a son propre cadre de placement (position, déplacer, taille, pas), à part des tablettes ; les outils des tablettes sont centrés.
+
 ## [1.1.14] - 2026-12-17
 
 ### Ajouté
