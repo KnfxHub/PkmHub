@@ -3195,4 +3195,19 @@ Un teléfono ya vinculado por Wi-Fi vuelve solo.</value>
   <data name="TitleLockTip" xml:space="preserve">
     <value>Candado de esta ventana: abierto, puedes moverla con el ratón; cerrado de nuevo, vuelve a su sitio.</value>
   </data>
+  <data name="PcCardOpen" xml:space="preserve">
+    <value>Abierto</value>
+  </data>
+  <data name="PcCardClosed" xml:space="preserve">
+    <value>Cerrado</value>
+  </data>
+  <data name="PcCardLaunchTip" xml:space="preserve">
+    <value>Abrir PokeMMO en PC</value>
+  </data>
+  <data name="PcCardCloseTip" xml:space="preserve">
+    <value>Cerrar PokeMMO en PC</value>
+  </data>
+  <data name="PcCardHeader" xml:space="preserve">
+    <value>Ordenador</value>
+  </data>
 </root>

@@ -4,6 +4,16 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.21] - 2026-12-17
+
+### Añadido
+
+- Dispositivos: una tarjeta de PokeMMO en PC arriba de la lista, con su estado, su candado y un botón para abrirlo o cerrarlo.
+
+### Cambiado
+
+- Dispositivos: tarjetas de tabletas más compactas; se quita el botón «Abrir todo» de abajo, cada tableta y PokeMMO en PC se abren desde su tarjeta.
+
 ## [1.1.20] - 2026-12-17
 
 ### Corregido

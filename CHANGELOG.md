@@ -4,6 +4,16 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.21] - 2026-12-17
+
+### Added
+
+- Devices: a PokeMMO on PC card at the top of the list, with its state, its padlock and a button to launch or close it.
+
+### Changed
+
+- Devices: more compact tablet cards; the "Launch all" button at the bottom is gone, each tablet and PokeMMO on PC launch from their own card.
+
 ## [1.1.20] - 2026-12-17
 
 ### Fixed

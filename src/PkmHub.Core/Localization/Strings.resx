@@ -3195,4 +3195,19 @@ A phone already paired over Wi-Fi comes back on its own.</value>
   <data name="TitleLockTip" xml:space="preserve">
     <value>This window's padlock: open, you can move it with the mouse; closed again, it goes back to its place.</value>
   </data>
+  <data name="PcCardOpen" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="PcCardClosed" xml:space="preserve">
+    <value>Closed</value>
+  </data>
+  <data name="PcCardLaunchTip" xml:space="preserve">
+    <value>Launch PokeMMO on PC</value>
+  </data>
+  <data name="PcCardCloseTip" xml:space="preserve">
+    <value>Close PokeMMO on PC</value>
+  </data>
+  <data name="PcCardHeader" xml:space="preserve">
+    <value>Computer</value>
+  </data>
 </root>

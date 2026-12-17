@@ -4835,6 +4835,20 @@ public sealed partial class GameLauncher : IAsyncDisposable
     /// <summary>True while the PC game's window is open.</summary>
     public bool IsPcGameOpen => FindPcGameWindow() != 0;
 
+    /// <summary>
+    /// The stop button on the PC game's card: asked to close by its window,
+    /// as its own close button would (2026-12-17).
+    /// </summary>
+    public Task ClosePcGameAsync() => OnUiAsync(() =>
+    {
+        var found = FindPcGameWindow();
+
+        if (found != 0)
+        {
+            _windows.Controller.RequestClose(found);
+        }
+    });
+
     private nint FindPcGameWindow()
     {
         var ours = AllWindows.Select(w => w.WindowHandle).Where(h => h != 0).ToHashSet();

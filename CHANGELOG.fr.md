@@ -4,6 +4,16 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.21] - 2026-12-17
+
+### Ajouté
+
+- Appareils : une carte PokeMMO PC en haut de la liste, avec son état, son cadenas et un bouton pour le lancer ou le fermer.
+
+### Modifié
+
+- Appareils : cartes des tablettes plus compactes ; le bouton « Tout lancer » du bas est retiré, chaque tablette et PokeMMO PC se lancent depuis leur carte.
+
 ## [1.1.20] - 2026-12-17
 
 ### Corrigé

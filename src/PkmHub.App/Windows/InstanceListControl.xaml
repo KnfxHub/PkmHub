@@ -26,12 +26,12 @@
                     <DataTrigger Binding="{Binding IsRunStart}" Value="True">
                       <Setter Property="BorderThickness" Value="1,1,1,0" />
                       <Setter Property="Padding" Value="8,2,8,0" />
-                      <Setter Property="Margin" Value="0,10,0,0" />
+                      <Setter Property="Margin" Value="0,6,0,0" />
                       <Setter Property="CornerRadius" Value="4,4,0,0" />
                     </DataTrigger>
                     <DataTrigger Binding="{Binding IsRunEnd}" Value="True">
                       <Setter Property="BorderThickness" Value="1,0,1,1" />
-                      <Setter Property="Padding" Value="8,0,8,6" />
+                      <Setter Property="Padding" Value="8,0,8,4" />
                       <Setter Property="CornerRadius" Value="0,0,4,4" />
                     </DataTrigger>
                     <MultiDataTrigger>
@@ -40,8 +40,8 @@
                         <Condition Binding="{Binding IsRunEnd}" Value="True" />
                       </MultiDataTrigger.Conditions>
                       <Setter Property="BorderThickness" Value="1" />
-                      <Setter Property="Padding" Value="8,2,8,6" />
-                      <Setter Property="Margin" Value="0,10,0,0" />
+                      <Setter Property="Padding" Value="8,2,8,4" />
+                      <Setter Property="Margin" Value="0,6,0,0" />
                       <Setter Property="CornerRadius" Value="4" />
                     </MultiDataTrigger>
                                       <!-- The pointer on the tablet: its whole frame lights up. -->
@@ -99,7 +99,7 @@
                    would push down the midpoint that decides between
                    "above" and "below", and only the first row of a
                    device would suffer from it. -->
-              <Grid Margin="0,4,0,5"
+              <Grid Margin="0,3,0,3"
                     Visibility="{Binding ShowDeviceHeader, Converter={StaticResource BoolToVisibility}}">
                 <Grid.ColumnDefinitions>
                   <ColumnDefinition Width="Auto" />

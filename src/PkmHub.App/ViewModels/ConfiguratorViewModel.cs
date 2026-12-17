@@ -919,6 +919,7 @@ public sealed partial class ConfiguratorViewModel : ObservableObject
                 : settings.PcGamePath;
             PcGameAutoLaunch = settings.PcGameAutoLaunch;
             _launchPicks = settings.LaunchPicks is null ? null : [.. settings.LaunchPicks];
+            WatchPcGame();
             _startupPicks = settings.StartupPicks is null ? null : [.. settings.StartupPicks];
             _openNothingAtStartup = settings.OpenNothingAtStartup;
             RefreshStartupChoices();
@@ -1541,7 +1542,11 @@ public sealed partial class ConfiguratorViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(PcGamePathShown))]
     private string _pcGamePath = string.Empty;
 
-    partial void OnPcGamePathChanged(string value) => _ = SaveAsync(s => s.PcGamePath = value);
+    partial void OnPcGamePathChanged(string value)
+    {
+        OnPropertyChanged(nameof(HasPcGame));
+        _ = SaveAsync(s => s.PcGamePath = value);
+    }
 
     /// <summary>The path, or a word saying none is chosen.</summary>
     public string PcGamePathShown => string.IsNullOrWhiteSpace(PcGamePath) ? Strings.Get("PcGameNoPath") : PcGamePath;
@@ -1752,6 +1757,37 @@ public sealed partial class ConfiguratorViewModel : ObservableObject
             await Task.Delay(LaunchGap).ConfigureAwait(true);
             _ = await _launcher.ArrangeAsync().ConfigureAwait(true);
         }
+    }
+
+    /// <summary>True while the PC game's window is open, read every two seconds for its card.</summary>
+    [ObservableProperty]
+    private bool _pcGameOpen;
+
+    /// <summary>True when the PC game was found or chosen: its card shows on the devices page.</summary>
+    public bool HasPcGame => !string.IsNullOrWhiteSpace(PcGamePath);
+
+    private System.Windows.Threading.DispatcherTimer? _pcGameWatch;
+
+    /// <summary>Starts reading whether the PC game is open, for its card.</summary>
+    private void WatchPcGame()
+    {
+        if (_pcGameWatch is not null || System.Windows.Application.Current?.Dispatcher is not { } dispatcher)
+        {
+            return;
+        }
+
+        _pcGameWatch = new System.Windows.Threading.DispatcherTimer(
+            TimeSpan.FromSeconds(2),
+            System.Windows.Threading.DispatcherPriority.Background,
+            (_, _) => PcGameOpen = HasPcGame && _launcher.IsPcGameOpen,
+            dispatcher);
+        _pcGameWatch.Start();
+    }
+
+    [RelayCommand]
+    private async Task ClosePcGameAsync()
+    {
+        await _launcher.ClosePcGameAsync().ConfigureAwait(true);
     }
 
     [RelayCommand]
