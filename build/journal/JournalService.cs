@@ -27,6 +27,9 @@ internal sealed class JournalService
     /// </summary>
     private const int NatureRow = 2;
 
+    /// <summary>The summary page's OT box, under the nature.</summary>
+    private const int TrainerRow = 3;
+
     /// <summary>The corner with "Niv. 52" on the summary and IV pages.</summary>
     private static readonly Zone LevelCorner = new(0.76, 0.08, 0.99, 0.22);
 
@@ -234,6 +237,13 @@ internal sealed class JournalService
         {
             LastRead[window.Key] = lines;
 
+            // Every tablet seen has its card, before its first ball.
+            if (Document.Tallies.All(t => t.Key != window.Key))
+            {
+                _ = JournalBook.TallyOf(Document, window.Key);
+                changed = true;
+            }
+
             if (watcher.Next(box) is { } ending)
             {
                 JournalBook.AddThrow(Document, window.Key, ending);
@@ -245,11 +255,22 @@ internal sealed class JournalService
             // A page is kept once it was read the same twice in a row: one
             // bad reading made a trainer called "Kh'*Oiteol" (2026-12-17).
             // The summary page: its nature, one of the 25 (the trainer comes later).
+            // Its OT, in the next box, names the tablet: letters and digits
+            // only, as the game allows them.
+            var trainer = cells is not null && cells.Count > TrainerRow ? cells[TrainerRow].Replace(" ", string.Empty, StringComparison.Ordinal) : string.Empty;
+            trainer = trainer.Length is >= 3 and <= 16 && trainer.All(char.IsLetterOrDigit) ? trainer : string.Empty;
+
             if (cells is not null && cells.Count > NatureRow
                 && Natures.Match(cells[NatureRow]) is { } nature
-                && Confirmed(window.Handle, FormattableString.Invariant($"N|{level}|{nature}")))
+                && Confirmed(window.Handle, FormattableString.Invariant($"N|{level}|{nature}|{trainer}")))
             {
-                changed |= JournalBook.AddSummary(Document, window.Key, null, level, new SummarySheet(null, nature, string.Empty), now);
+                changed |= JournalBook.AddSummary(Document, window.Key, null, level, new SummarySheet(null, nature, trainer), now);
+
+                if (trainer.Length > 0 && JournalBook.TallyOf(Document, window.Key).Trainer != trainer)
+                {
+                    JournalBook.TallyOf(Document, window.Key).Trainer = trainer;
+                    changed = true;
+                }
             }
             else if (place?.Page == SheetPage.Ivs && cells is not null
                 && SheetReader.IvsFromCells(cells) is { } ivs

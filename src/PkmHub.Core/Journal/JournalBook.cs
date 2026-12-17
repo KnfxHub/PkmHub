@@ -43,6 +43,12 @@ public sealed class JournalTally
     public Dictionary<string, int> BySpecies { get; set; } = [];
 
     /// <summary>
+    /// The tablet's original trainer, read on a summary page: its name in
+    /// the journal, in place of its serial number (2026-12-18).
+    /// </summary>
+    public string? Trainer { get; set; }
+
+    /// <summary>
     /// The places already taken in the PC's boxes when counting began,
     /// typed in by the player: the catches add up from there.
     /// </summary>

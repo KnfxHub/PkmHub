@@ -57,18 +57,19 @@ public partial class MainWindow : Window
 
         lock (_journal.Gate)
         {
-            var trainers = _journal.Document.Records
-                .Where(r => r.Trainer is not null)
-                .GroupBy(r => r.Key, StringComparer.Ordinal)
-                .ToDictionary(g => g.Key, g => g.Last().Trainer!, StringComparer.Ordinal);
+            // Each tablet by its OT once read; until then "Tablette 1", "Tablette 2"...
+            // never its serial number (2026-12-18).
+            var trainers = _journal.Document.Tallies
+                .Select((t, i) => (t.Key, Name: t.Trainer ?? string.Create(French, $"Tablette {i + 1}")))
+                .ToDictionary(t => t.Key, t => t.Name, StringComparer.Ordinal);
 
-            tablets = [.. _journal.Document.Tallies.Select(t => Card(t, trainers.GetValueOrDefault(t.Key)))];
+            tablets = [.. _journal.Document.Tallies.Select(t => Card(t, trainers[t.Key], t.Trainer is not null))];
             catches = [.. _journal.Document.Catches
                 .AsEnumerable()
                 .Reverse()
                 .Select(c => new CatchView(
                     c.At.ToString("dd/MM HH:mm", French),
-                    trainers.GetValueOrDefault(c.Key) ?? TabletName(c.Key),
+                    trainers.GetValueOrDefault(c.Key) ?? "?",
                     c.Species))];
 
             var bySpecies = _journal.Document.Catches
@@ -88,7 +89,7 @@ public partial class MainWindow : Window
 
             foreach (var (key, lines) in _journal.LastRead)
             {
-                text.Append("── ").Append(trainers.GetValueOrDefault(key) ?? key).AppendLine(" ──");
+                text.Append("── ").Append(trainers.GetValueOrDefault(key) ?? "Tablette").AppendLine(" ──");
 
                 foreach (var line in lines)
                 {
@@ -118,7 +119,7 @@ public partial class MainWindow : Window
         }
     }
 
-    private static TabletView Card(JournalTally tally, string? trainer)
+    private static TabletView Card(JournalTally tally, string name, bool named)
     {
         var boxes = JournalBook.Boxes(tally);
         var rate = tally.Throws == 0 ? "Réussite : pas encore de lancer" : string.Create(French, $"Réussite : {(double)tally.Caught / tally.Throws:P0}");
@@ -127,7 +128,6 @@ public partial class MainWindow : Window
             ? "Les 11 boîtes sont pleines"
             : string.Create(French, $"Boîte {boxes.CurrentBox}/{BoxFill.BoxCount} · {boxes.InCurrentBox}/{BoxFill.PerBox}");
         var detail = string.Create(French, $"{boxes.FullBoxes} boîte(s) pleine(s) · {boxes.Left} place(s) libre(s)");
-        var serial = TabletName(tally.Key);
         var species = tally.BySpecies.Count == 0
             ? string.Empty
             : string.Join(", ", tally.BySpecies.OrderByDescending(p => p.Value).Select(p => string.Create(French, $"{p.Key} ×{p.Value}")));
@@ -137,8 +137,8 @@ public partial class MainWindow : Window
 
         return new TabletView(
             tally.Key,
-            trainer ?? serial,
-            trainer is null ? "DO inconnu : ouvre la fiche d'un Pokémon" : serial,
+            name,
+            named ? "DO lu sur une fiche" : "Ouvre la page résumé d'un Pokémon pour lire le DO",
             string.Create(French, $"Balls lancées : {tally.Throws}"),
             string.Create(French, $"Captures : {tally.Caught}"),
             rate + perCatch,
@@ -149,14 +149,11 @@ public partial class MainWindow : Window
             tally.StartFilled);
     }
 
-    /// <summary>A tablet named by the end of its serial, until its DO is known.</summary>
-    private static string TabletName(string key) => "Tablette " + (key.Length > 6 ? "…" + key[^6..] : key);
-
     private static RecordView Line(CaughtRecord record, string? trainer)
     {
         var ivs = record.Ivs;
         return new RecordView(
-            record.Trainer ?? trainer ?? record.Key,
+            trainer ?? record.Trainer ?? "?",
             record.Species ?? "?",
             record.Level,
             record.Nature ?? "?",
