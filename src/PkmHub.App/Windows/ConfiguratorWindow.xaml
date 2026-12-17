@@ -1173,13 +1173,17 @@
                 </MultiBinding>
               </StackPanel.Visibility>
 
-              <!-- What opens with PkmHub (2026-12-17): each connected
-                   tablet's account and the PC game, ticked one by one;
-                   nothing ticked opens no window at all. -->
+              <!-- One card since 2026-12-17: what opens with PkmHub, then
+                   the official PokeMMO on the PC. -->
               <Border Style="{StaticResource Card}">
                 <StackPanel>
-                  <TextBlock Text="{loc:T StartupHeading}" Style="{StaticResource SectionLabel}" />
-                  <TextBlock Text="{loc:T StartupHint}" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,6" />
+                  <TextBlock Text="{loc:T PcGameHeading}" Style="{StaticResource SectionLabel}" />
+
+                  <!-- What opens with PkmHub: each connected tablet's account
+                       and the PC game, ticked one by one; nothing ticked
+                       opens no window at all. -->
+                  <TextBlock Text="{loc:T StartupHeading}" FontWeight="SemiBold" Margin="0,8,0,0" />
+                  <TextBlock Text="{loc:T StartupHint}" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,2,0,6" />
                   <ItemsControl ItemsSource="{Binding StartupChoices}">
                     <ItemsControl.ItemTemplate>
                       <DataTemplate>
@@ -1190,14 +1194,12 @@
                   <TextBlock Text="{loc:T UiNoTablet}" Style="{StaticResource Muted}" Margin="0,3"
                              Visibility="{Binding HasStartupChoices, Converter={StaticResource InverseBoolToVisibility}}" />
                   <CheckBox Content="{loc:T PcGameAutoLaunch}" Margin="0,3" IsChecked="{Binding PcGameAutoLaunch}" />
-                </StackPanel>
-              </Border>
 
-              <!-- The official PokeMMO on the PC: started from here, and
-                   kept in its place by the padlock. -->
-              <Border Style="{StaticResource Card}">
-                <StackPanel>
-                  <TextBlock Text="{loc:T PcGameHeading}" Style="{StaticResource SectionLabel}" />
+                  <Border Height="1" Background="{DynamicResource BorderBrush}" Margin="0,12,0,12" />
+
+                  <!-- The official PokeMMO on the PC: started from here, and
+                       kept in its place by the padlock. -->
+                  <TextBlock Text="{loc:T PcGameSubheading}" FontWeight="SemiBold" />
                   <!-- The game's path and "Choisir…": hidden once the game is found,
                        shown only while no path is set, to pick it the first time. -->
                   <Grid Margin="0,8,0,0">
@@ -1224,20 +1226,19 @@
                     <Button Grid.Column="1" Content="{loc:T PcGameChoose}" Margin="8,0,0,0" Padding="10,3"
                             Style="{StaticResource OutlineButton}" Command="{Binding ChoosePcGameCommand}" />
                   </Grid>
-                  <Button Content="{loc:T PcGameLaunch}" Margin="0,8,0,0" Padding="10,3" HorizontalAlignment="Left"
-                          Command="{Binding LaunchPcGameCommand}" ToolTip="{loc:T PcGameLaunchTip}" />
-
-                  <!-- Its place, kept by the padlock alone since 2026-12-17:
-                       closed, it stays where it is, even reopened, and can
-                       be neither dragged nor stretched; open, it is free.
-                       - [] X stay usable. -->
-                  <TextBlock Text="{loc:T PcGamePlaceLabel}" Style="{StaticResource Muted}" Margin="0,12,0,4" />
-                  <Grid>
+                  <!-- Launch, then its place, kept by the padlock alone since
+                       2026-12-17: closed, it stays where it is, even reopened,
+                       and can be neither dragged nor stretched; open, it is
+                       free. - [] X stay usable. -->
+                  <Grid Margin="0,8,0,0">
                     <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="Auto" />
                       <ColumnDefinition Width="Auto" />
                       <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <Button Grid.Column="0" Style="{StaticResource IconButton}" Width="30" Height="26" VerticalAlignment="Center"
+                    <Button Grid.Column="0" Content="{loc:T PcGameLaunch}" Padding="10,3" Margin="0,0,12,0" VerticalAlignment="Center"
+                            Command="{Binding LaunchPcGameCommand}" ToolTip="{loc:T PcGameLaunchTip}" />
+                    <Button Grid.Column="1" Style="{StaticResource IconButton}" Width="30" Height="26" VerticalAlignment="Center"
                             Command="{Binding TogglePcGameLockCommand}" ToolTip="{loc:T PcGameLockTip}">
                       <Grid>
                         <Path Data="M 4.5,7.5 H 10.5 V 13 H 4.5 Z M 5.8,7.5 V 5.5 A 1.7,1.7 0 0 1 9.2,5.5 V 7.5" StrokeThickness="1.4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
@@ -1248,10 +1249,10 @@
                               Visibility="{Binding PcGameLocked, Converter={StaticResource InverseBoolToVisibility}}" />
                       </Grid>
                     </Button>
-                    <TextBlock Grid.Column="1" Text="{Binding PcGameKept}" Style="{StaticResource Muted}" Margin="8,0,8,0"
+                    <TextBlock Grid.Column="2" Text="{Binding PcGameKept}" Style="{StaticResource Muted}" Margin="8,0,8,0"
                                TextWrapping="Wrap" VerticalAlignment="Center" />
                   </Grid>
-                  <CheckBox Content="{loc:T PcGameCloseOnQuit}" Margin="0,12,0,0" IsChecked="{Binding PcGameCloseOnQuit}" />
+                  <CheckBox Content="{loc:T PcGameCloseOnQuit}" Margin="0,10,0,0" IsChecked="{Binding PcGameCloseOnQuit}" />
                 </StackPanel>
               </Border>
 

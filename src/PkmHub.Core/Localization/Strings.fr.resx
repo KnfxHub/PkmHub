@@ -2626,7 +2626,7 @@ Un téléphone déjà associé en Wi-Fi revient tout seul.</value>
     <value>Cocher une fois l'arène gagnée : la suivante est mise en avant</value>
   </data>
   <data name="PcGameHeading" xml:space="preserve">
-    <value>POKEMMO PC</value>
+    <value>LANCEMENT ET POKEMMO PC</value>
   </data>
   <data name="PcGameHint" xml:space="preserve">
     <value>Lance PokeMMO sur ce PC et le remet toujours au même endroit, même quand tu le fermes et le rouvres.</value>
@@ -3174,7 +3174,7 @@ Un téléphone déjà associé en Wi-Fi revient tout seul.</value>
   <data name="StartupHint" xml:space="preserve">
     <value>Coche ce qui s'ouvre tout seul. Rien de coché : aucune fenêtre ne s'ouvre.</value>
   </data>
-  <data name="PcGamePlaceLabel" xml:space="preserve">
-    <value>Position</value>
+  <data name="PcGameSubheading" xml:space="preserve">
+    <value>PokeMMO PC</value>
   </data>
 </root>

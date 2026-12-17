@@ -4,6 +4,12 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.14] - 2026-12-17
+
+### Changed
+
+- Settings: "When PkmHub starts" and PokeMMO on PC share one card; "Launch PokeMMO" and the padlock sit on one line.
+
 ## [1.1.13] - 2026-12-17
 
 ### Added

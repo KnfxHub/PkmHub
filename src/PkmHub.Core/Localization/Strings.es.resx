@@ -2626,7 +2626,7 @@ Un teléfono ya vinculado por Wi-Fi vuelve solo.</value>
     <value>Marca el gimnasio una vez ganado: el siguiente queda resaltado</value>
   </data>
   <data name="PcGameHeading" xml:space="preserve">
-    <value>POKEMMO EN PC</value>
+    <value>INICIO Y POKEMMO EN PC</value>
   </data>
   <data name="PcGameHint" xml:space="preserve">
     <value>Abre PokeMMO en este PC y lo vuelve a poner siempre en el mismo sitio, aunque lo cierres y lo vuelvas a abrir.</value>
@@ -3174,7 +3174,7 @@ Un teléfono ya vinculado por Wi-Fi vuelve solo.</value>
   <data name="StartupHint" xml:space="preserve">
     <value>Marca lo que se abre solo. Nada marcado: no se abre ninguna ventana.</value>
   </data>
-  <data name="PcGamePlaceLabel" xml:space="preserve">
-    <value>Posición</value>
+  <data name="PcGameSubheading" xml:space="preserve">
+    <value>PokeMMO en PC</value>
   </data>
 </root>

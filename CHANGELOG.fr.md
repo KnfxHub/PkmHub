@@ -4,6 +4,12 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.14] - 2026-12-17
+
+### Modifié
+
+- Réglages : « Au lancement de PkmHub » et PokeMMO PC sont réunis dans un seul cadre ; « Lancer PokeMMO » et le cadenas sont sur la même ligne.
+
 ## [1.1.13] - 2026-12-17
 
 ### Ajouté
