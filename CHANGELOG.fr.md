@@ -5,11 +5,11 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 ## [Unreleased]
 
 ## [1.1.17] - 2026-12-17
-- En-tête : « by Knifx » à côté de PkmHub, à la place de « pour Android ».
 
 ### Modifié
 
 - Event : quand un essaim ou un alpha disparaît (fini, ou retiré par le site), sa notification non lue disparaît aussi, de l'écran comme du compteur.
+- En-tête : « by Knifx » à côté de PkmHub, à la place de « pour Android ».
 
 ## [1.1.16] - 2026-12-17
 
