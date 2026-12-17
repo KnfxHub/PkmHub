@@ -1766,9 +1766,6 @@ public sealed partial class ConfiguratorViewModel : ObservableObject
         }
     }
 
-        OnPropertyChanged(nameof(PcGameKept));
-    }
-
     /// <summary>True when the PC game is padlocked in place.</summary>
     public bool PcGameLocked => _launcher.IsPcGameLocked;
 
