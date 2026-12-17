@@ -4774,13 +4774,27 @@ public sealed partial class GameLauncher : IAsyncDisposable
     public bool IsPcGameLocked => _pcLocked && _pcRect is not null;
 
     /// <summary>
+    /// The PC game's place or padlock changed, read at startup included:
+    /// the panel, shown before that read, kept showing it open (2026-12-17).
+    /// </summary>
+    public event EventHandler? PcGamePlaceChanged;
+
+    /// <summary>
     /// Padlocks the PC game where it is now, or frees it. Locked, its window
     /// cannot be dragged nor stretched, yet its minimize, maximize and close
     /// buttons still work; it comes back to its place whatever moves it.
     /// </summary>
     public async Task<PcGameResult> SetPcGameLockAsync(bool locked)
     {
-        if (locked && _pcRect is null && await RememberPcGameAsync().ConfigureAwait(false) == PcGameResult.NotOpen)
+        // The padlock alone keeps the place since 2026-12-17: open, the
+        // game is free; closed, it stays where it is now.
+        if (!locked)
+        {
+            await ForgetPcGameAsync().ConfigureAwait(false);
+            return PcGameResult.Done;
+        }
+
+        if (await RememberPcGameAsync().ConfigureAwait(false) == PcGameResult.NotOpen && _pcRect is null)
         {
             return PcGameResult.NotOpen;
         }
@@ -4798,6 +4812,7 @@ public sealed partial class GameLauncher : IAsyncDisposable
         }).ConfigureAwait(false);
 
         await _settings.UpdateAsync(s => s.PcGameLocked = locked).ConfigureAwait(false);
+        PcGamePlaceChanged?.Invoke(this, EventArgs.Empty);
         return PcGameResult.Done;
     }
 
@@ -4916,7 +4931,8 @@ public sealed partial class GameLauncher : IAsyncDisposable
 
     /// <summary>
     /// Fits the PC game into the space left of the tablets' windows on its
-    /// screen, a slight space apart, full height, and keeps it there.
+    /// screen, a slight space apart, full height. Padlocked, it stays
+    /// there; open, it is only moved (2026-12-17).
     /// </summary>
     public async Task<PcGameResult> FitPcGameLeftAsync()
     {
@@ -4972,7 +4988,11 @@ public sealed partial class GameLauncher : IAsyncDisposable
             return PcGameResult.NotOpen;
         }
 
-        await KeepPcGameAtAsync(kept).ConfigureAwait(false);
+        if (_pcLocked)
+        {
+            await KeepPcGameAtAsync(kept).ConfigureAwait(false);
+        }
+
         return PcGameResult.Done;
     }
 
@@ -5017,6 +5037,8 @@ public sealed partial class GameLauncher : IAsyncDisposable
             }
         }
 
+        PcGamePlaceChanged?.Invoke(this, EventArgs.Empty);
+
         return _settings.UpdateAsync(s =>
         {
             s.PcGameRect = [];
@@ -5043,10 +5065,13 @@ public sealed partial class GameLauncher : IAsyncDisposable
 
     private void ReadPcGamePlace(AppSettingsDocument settings)
     {
-        _pcRect = settings.PcGameRect is [var pcX, var pcY, var pcWidth, var pcHeight] && pcWidth > 0 && pcHeight > 0
+        // A place kept without the padlock, from before 2026-12-17, is
+        // dropped: only the padlock keeps a place now.
+        _pcLocked = settings.PcGameLocked;
+        _pcRect = _pcLocked && settings.PcGameRect is [var pcX, var pcY, var pcWidth, var pcHeight] && pcWidth > 0 && pcHeight > 0
             ? new ScreenRect(pcX, pcY, pcWidth, pcHeight)
             : null;
-        _pcLocked = settings.PcGameLocked;
+        PcGamePlaceChanged?.Invoke(this, EventArgs.Empty);
     }
 
     public async Task<PcGameResult> LaunchPcGameAsync()
@@ -7601,10 +7626,7 @@ public sealed partial class GameLauncher : IAsyncDisposable
         _sessions.SoundToPc = settings.AudioEnabled && !_noSoundOutput;
         _windows.Anchor = settings.GameAnchor;
         _windows.FreeShape = settings.FreeWindowShape;
-        _pcRect = settings.PcGameRect is [var pcX, var pcY, var pcWidth, var pcHeight] && pcWidth > 0 && pcHeight > 0
-            ? new ScreenRect(pcX, pcY, pcWidth, pcHeight)
-            : null;
-        _pcLocked = settings.PcGameLocked;
+        ReadPcGamePlace(settings);
         _lockedSizes.Clear();
 
         foreach (var (key, size) in settings.LockedSizes)

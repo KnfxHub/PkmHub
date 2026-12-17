@@ -274,6 +274,13 @@ public sealed class AppSettingsDocument
     /// </summary>
     public List<string>? LaunchPicks { get; set; }
 
+    /// <summary>
+    /// The accounts that open with PkmHub, ticked one by one in the
+    /// settings (2026-12-17); empty opens none. Null until ticked once:
+    /// the startup team, or what was open, as before.
+    /// </summary>
+    public List<string>? StartupPicks { get; set; }
+
     /// <summary>True to start the PC game with PkmHub.</summary>
     public bool PcGameAutoLaunch { get; set; }
 

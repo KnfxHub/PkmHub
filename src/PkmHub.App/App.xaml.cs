@@ -1278,6 +1278,14 @@ public partial class App : Application, IDisposable
     /// </summary>
     private static async Task<bool> ApplyDefaultLaunchProfileAsync(SettingsService settings)
     {
+        // The accounts ticked one by one in the settings (2026-12-17):
+        // exactly those, and nothing when none is ticked.
+        if (await settings.ApplyStartupPicksAsync().ConfigureAwait(true) is { } picked)
+        {
+            Log.Information("Démarrage avec les comptes cochés dans les réglages : {Count} compte(s).", picked);
+            return picked == 0;
+        }
+
         if ((await settings.GetAsync().ConfigureAwait(true)).OpenNothingAtStartup)
         {
             Log.Information("Démarrage sans ouvrir de jeu, par choix : les comptes restent à lancer à la main.");

@@ -85,6 +85,15 @@ public sealed partial class ConfiguratorViewModel : ObservableObject
         // touches no session, yet both arrangement shortcuts still
         // have to disappear.
         _launcher.ArrangeableChanged += OnArrangeableChanged;
+
+        // Read at startup after the panel showed: the padlock looked open
+        // on a game it held (2026-12-17).
+        _launcher.PcGamePlaceChanged += (_, _) =>
+            System.Windows.Application.Current?.Dispatcher.InvokeAsync(() =>
+            {
+                OnPropertyChanged(nameof(PcGameKept));
+                OnPropertyChanged(nameof(PcGameLocked));
+            });
     }
 
     /// <summary>
@@ -167,6 +176,22 @@ public sealed partial class ConfiguratorViewModel : ObservableObject
         {
             return;
         }
+
+        // A startup team or "open nothing" chosen on the devices page
+        // takes over from the accounts ticked here: the ticks follow.
+        List<string>? startupPicks = document.StartupPicks is null ? null : [.. document.StartupPicks];
+        var openNothing = document.OpenNothingAtStartup;
+        dispatcher.InvokeAsync(() =>
+        {
+            if (openNothing != _openNothingAtStartup
+                || (startupPicks is null) != (_startupPicks is null)
+                || (startupPicks is not null && !startupPicks.SequenceEqual(_startupPicks!)))
+            {
+                _startupPicks = startupPicks;
+                _openNothingAtStartup = openNothing;
+                RefreshStartupChoices();
+            }
+        });
 
         // Deliberately without await inside: two callbacks
         // interleaving on the UI thread were handing the guard back
@@ -893,6 +918,9 @@ public sealed partial class ConfiguratorViewModel : ObservableObject
                 : settings.PcGamePath;
             PcGameAutoLaunch = settings.PcGameAutoLaunch;
             _launchPicks = settings.LaunchPicks is null ? null : [.. settings.LaunchPicks];
+            _startupPicks = settings.StartupPicks is null ? null : [.. settings.StartupPicks];
+            _openNothingAtStartup = settings.OpenNothingAtStartup;
+            RefreshStartupChoices();
             PcGameCloseOnQuit = settings.PcGameCloseOnQuit;
             OnPropertyChanged(nameof(PcGameKept));
             OnPropertyChanged(nameof(PcGameLocked));
@@ -1572,8 +1600,26 @@ public sealed partial class ConfiguratorViewModel : ObservableObject
     {
         LaunchChoices.Clear();
 
-        // Each line named after its tablet. Two tablets of the same model get
-        // "(1)", "(2)" in the devices page's order.
+        foreach (var (row, label) in TabletChoices())
+        {
+            LaunchChoices.Add(new LaunchChoice(row.Key, label, IsPicked(row.Key), OnLaunchPicked));
+        }
+
+        if (!string.IsNullOrWhiteSpace(PcGamePath))
+        {
+            LaunchChoices.Add(new LaunchChoice(PcPick, "PokeMMO PC", IsPicked(PcPick), OnLaunchPicked));
+        }
+
+        OnPropertyChanged(nameof(HasLaunchChoices));
+    }
+
+    /// <summary>
+    /// Each connected tablet's account, named after its tablet. Two tablets
+    /// of the same model get "(1)", "(2)" in the devices page's order.
+    /// </summary>
+    private List<(InstanceRowViewModel Row, string Label)> TabletChoices()
+    {
+        List<(InstanceRowViewModel Row, string Label)> choices = [];
         var connected = Instances.Rows.Where(r => r.IsDeviceConnected).ToList();
         static string ModelOf(InstanceRowViewModel r) => r.Device?.Name ?? r.Instance.DeviceName;
         var devices = connected.Select(r => r.DeviceId).Distinct(StringComparer.Ordinal).ToList();
@@ -1592,15 +1638,50 @@ public sealed partial class ConfiguratorViewModel : ObservableObject
                 label += $" · compte {accounts.IndexOf(row) + 1}";
             }
 
-            LaunchChoices.Add(new LaunchChoice(row.Key, label, IsPicked(row.Key), OnLaunchPicked));
+            choices.Add((row, label));
         }
 
-        if (!string.IsNullOrWhiteSpace(PcGamePath))
+        return choices;
+    }
+
+    // ---- What opens with PkmHub ---------------------------------------------
+
+    private List<string>? _startupPicks;
+    private bool _openNothingAtStartup;
+
+    /// <summary>The connected tablets' accounts, ticked when they open with PkmHub.</summary>
+    public System.Collections.ObjectModel.ObservableCollection<LaunchChoice> StartupChoices { get; } = [];
+
+    public bool HasStartupChoices => StartupChoices.Count > 0;
+
+    /// <summary>Lists the connected tablets afresh, each ticked as kept.</summary>
+    public void RefreshStartupChoices()
+    {
+        StartupChoices.Clear();
+
+        foreach (var (row, label) in TabletChoices())
         {
-            LaunchChoices.Add(new LaunchChoice(PcPick, "PokeMMO PC", IsPicked(PcPick), OnLaunchPicked));
+            StartupChoices.Add(new LaunchChoice(row.Key, label, IsStartupPicked(row), OnStartupPicked));
         }
 
-        OnPropertyChanged(nameof(HasLaunchChoices));
+        OnPropertyChanged(nameof(HasStartupChoices));
+    }
+
+    // Never ticked here yet: what opened at startup until now, the accounts
+    // checked on the devices page, or none with "open nothing".
+    private bool IsStartupPicked(InstanceRowViewModel row) =>
+        _startupPicks is null ? !_openNothingAtStartup && row.IsEnabled : _startupPicks.Contains(row.Key);
+
+    private void OnStartupPicked()
+    {
+        // Ticks of what is not listed now (a tablet unplugged) are kept.
+        var shown = StartupChoices.Select(l => l.Key).ToHashSet(StringComparer.Ordinal);
+        List<string> picks = _startupPicks is null
+            ? [.. Instances.Rows.Where(r => !shown.Contains(r.Key) && IsStartupPicked(r)).Select(r => r.Key)]
+            : [.. _startupPicks.Where(k => !shown.Contains(k))];
+        picks.AddRange(StartupChoices.Where(l => l.IsChecked).Select(l => l.Key));
+        _startupPicks = picks;
+        _ = _settings.SetStartupPicksAsync(picks);
     }
 
     // Never chosen yet: every tablet, as before the menu, and not the PC game.
@@ -1694,25 +1775,6 @@ public sealed partial class ConfiguratorViewModel : ObservableObject
         }
 
         OnPropertyChanged(nameof(PcGameKept));
-    }
-
-    [RelayCommand]
-    private async Task RememberPcGameAsync()
-    {
-        if (await _launcher.RememberPcGameAsync().ConfigureAwait(true) == GameLauncher.PcGameResult.NotOpen)
-        {
-            Instances.ShowBanner(Strings.Get("PcGameNotOpen"));
-        }
-
-        OnPropertyChanged(nameof(PcGameKept));
-    }
-
-    [RelayCommand]
-    private async Task ForgetPcGameAsync()
-    {
-        await _launcher.ForgetPcGameAsync().ConfigureAwait(true);
-        OnPropertyChanged(nameof(PcGameKept));
-        OnPropertyChanged(nameof(PcGameLocked));
     }
 
     /// <summary>True when the PC game is padlocked in place.</summary>

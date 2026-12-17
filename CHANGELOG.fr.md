@@ -4,6 +4,20 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.13] - 2026-12-17
+
+### Ajouté
+
+- Réglages : « Au lancement de PkmHub » permet de cocher chaque tablette connectée et PokeMMO PC ; rien de coché, aucune fenêtre ne s'ouvre.
+
+### Modifié
+
+- PokeMMO PC : le cadenas seul garde la position (fermé, PokeMMO reste à sa place ; ouvert, il est libre) ; « Garder cette position » et « Libérer » sont retirés.
+
+### Corrigé
+
+- Le cadenas de PokeMMO PC paraissait ouvert au démarrage alors qu'il était fermé.
+
 ## [1.1.12] - 2026-12-12
 
 ### Modifié

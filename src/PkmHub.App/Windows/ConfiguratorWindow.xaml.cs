@@ -212,7 +212,13 @@ public partial class ConfiguratorWindow : Window
         // settings opened where the last tab had been left (2026-11-28).
         foreach (var tab in new[] { TabGeneral, TabDevices, TabGuide, TabBerries, TabSwarms, TabCapture })
         {
-            tab.Checked += (_, _) => ScrollPageToTop();
+            tab.Checked += (_, _) =>
+            {
+                ScrollPageToTop();
+
+                // The tablets plugged in meanwhile, in "open with PkmHub".
+                _viewModel.RefreshStartupChoices();
+            };
         }
 
         _viewModel.PropertyChanged += (_, e) =>

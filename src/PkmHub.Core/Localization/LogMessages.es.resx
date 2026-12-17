@@ -719,4 +719,7 @@
   <data name="Recherche de mise à jour impossible." xml:space="preserve">
     <value>No se pudo buscar una actualización.</value>
   </data>
+  <data name="Démarrage avec les comptes cochés dans les réglages : {Count} compte(s)." xml:space="preserve">
+    <value>Inicio con las cuentas marcadas en los ajustes: {Count} cuenta(s).</value>
+  </data>
 </root>

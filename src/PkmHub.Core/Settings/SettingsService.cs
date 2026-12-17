@@ -587,6 +587,9 @@ public sealed class SettingsService : IDisposable
 
                 settings.DefaultLaunchProfile = wanted;
                 settings.OpenNothingAtStartup = false;
+
+                // The last choice wins over the accounts ticked one by one.
+                settings.StartupPicks = null;
                 return true;
             },
             cancellationToken);
@@ -606,6 +609,7 @@ public sealed class SettingsService : IDisposable
 
                 settings.OpenNothingAtStartup = true;
                 settings.DefaultLaunchProfile = string.Empty;
+                settings.StartupPicks = null;
                 return true;
             },
             cancellationToken);
@@ -696,6 +700,51 @@ public sealed class SettingsService : IDisposable
             cancellationToken).ConfigureAwait(false);
 
         return wanted;
+    }
+
+    /// <summary>
+    /// Keeps the accounts ticked to open with PkmHub. They take over from
+    /// the startup team and from "open nothing": the last choice wins.
+    /// </summary>
+    public Task SetStartupPicksAsync(IReadOnlyCollection<string> keys, CancellationToken cancellationToken = default) =>
+        UpdateAsync(
+            settings =>
+            {
+                settings.StartupPicks = [.. keys];
+                settings.OpenNothingAtStartup = false;
+                settings.DefaultLaunchProfile = string.Empty;
+            },
+            cancellationToken);
+
+    /// <summary>
+    /// At startup, checks exactly the accounts ticked to open with PkmHub.
+    /// </summary>
+    /// <returns>How many accounts will open; null when none were ever ticked.</returns>
+    public async Task<int?> ApplyStartupPicksAsync(CancellationToken cancellationToken = default)
+    {
+        var settings = await GetAsync(cancellationToken).ConfigureAwait(false);
+
+        if (settings.StartupPicks is not { } picks)
+        {
+            return null;
+        }
+
+        var keys = picks.ToHashSet(StringComparer.Ordinal);
+        var count = 0;
+
+        await WriteAsync(
+            document =>
+            {
+                foreach (var instance in document.Instances)
+                {
+                    instance.IsEnabled = keys.Contains(instance.Key);
+                    count += instance.IsEnabled ? 1 : 0;
+                }
+            },
+            followStartupTeam: false,
+            cancellationToken).ConfigureAwait(false);
+
+        return count;
     }
 
     /// <summary>Moves an account into or out of the tabbed frame.</summary>

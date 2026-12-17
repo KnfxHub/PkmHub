@@ -2653,28 +2653,16 @@ A phone already paired over Wi-Fi comes back on its own.</value>
     <value>Fit left of the tablets</value>
   </data>
   <data name="PcGameFitLeftTip" xml:space="preserve">
-    <value>Puts PokeMMO in all the space left of the tablets' windows, full height, then back there at each opening</value>
-  </data>
-  <data name="PcGameRemember" xml:space="preserve">
-    <value>Keep this position</value>
-  </data>
-  <data name="PcGameRememberTip" xml:space="preserve">
-    <value>Remembers where PokeMMO is now, as you placed it, and puts it back there at each opening</value>
-  </data>
-  <data name="PcGameForget" xml:space="preserve">
-    <value>Release</value>
-  </data>
-  <data name="PcGameForgetTip" xml:space="preserve">
-    <value>Stop placing PokeMMO: it opens wherever it likes again</value>
+    <value>Puts PokeMMO in all the space left of the tablets' windows, full height. Close the padlock to keep it there.</value>
   </data>
   <data name="PcGameAutoLaunch" xml:space="preserve">
-    <value>Start PokeMMO on PC together with PkmHub</value>
+    <value>PokeMMO PC</value>
   </data>
   <data name="PcGameKeptAt" xml:space="preserve">
-    <value>Position kept: {0} × {1} at ({2}, {3})</value>
+    <value>Locked: PokeMMO stays in this place ({0} × {1}), even reopened</value>
   </data>
   <data name="PcGameNotKept" xml:space="preserve">
-    <value>Free position: PokeMMO opens wherever it likes</value>
+    <value>Free: PokeMMO can be moved and opens wherever it likes</value>
   </data>
   <data name="PcGameNeedsPath" xml:space="preserve">
     <value>PokeMMO.exe was not found: click "Choose…" in the Settings tab.</value>
@@ -2842,7 +2830,7 @@ A phone already paired over Wi-Fi comes back on its own.</value>
     <value>← Devices</value>
   </data>
   <data name="PcGameLockTip" xml:space="preserve">
-    <value>Padlock: closed, PokeMMO can no longer be moved nor resized (minimize, maximize and close still work). Click again to free it.</value>
+    <value>Padlock closed: PokeMMO stays where it is now, even reopened, and can no longer be moved nor resized (minimize, maximize and close still work). Open: it is free.</value>
   </data>
   <data name="GameSession" xml:space="preserve">
     <value>Session: {0}</value>
@@ -3185,5 +3173,14 @@ A phone already paired over Wi-Fi comes back on its own.</value>
   </data>
   <data name="UiCaptureResetTip" xml:space="preserve">
     <value>Reset every field</value>
+  </data>
+  <data name="StartupHeading" xml:space="preserve">
+    <value>When PkmHub starts</value>
+  </data>
+  <data name="StartupHint" xml:space="preserve">
+    <value>Tick what opens by itself. Nothing ticked: no window opens.</value>
+  </data>
+  <data name="PcGamePlaceLabel" xml:space="preserve">
+    <value>Position</value>
   </data>
 </root>

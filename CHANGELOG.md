@@ -4,6 +4,20 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.13] - 2026-12-17
+
+### Added
+
+- Settings: "When PkmHub starts" lets you tick each connected tablet and PokeMMO PC; nothing ticked opens no window.
+
+### Changed
+
+- PokeMMO PC: the padlock alone keeps the position (closed, PokeMMO stays in place; open, it is free); "Keep this position" and "Free" are gone.
+
+### Fixed
+
+- The PokeMMO PC padlock looked open at startup while it was closed.
+
 ## [1.1.12] - 2026-12-12
 
 ### Changed

@@ -4,6 +4,20 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.13] - 2026-12-17
+
+### Añadido
+
+- Ajustes: «Al iniciar PkmHub» permite marcar cada tableta conectada y PokeMMO PC; sin nada marcado, no se abre ninguna ventana.
+
+### Cambiado
+
+- PokeMMO PC: solo el candado guarda la posición (cerrado, PokeMMO se queda en su sitio; abierto, está libre); «Guardar esta posición» y «Liberar» se han quitado.
+
+### Corregido
+
+- El candado de PokeMMO PC parecía abierto al iniciar aunque estaba cerrado.
+
 ## [1.1.12] - 2026-12-12
 
 ### Cambiado

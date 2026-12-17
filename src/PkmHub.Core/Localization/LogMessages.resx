@@ -719,4 +719,7 @@
   <data name="Recherche de mise à jour impossible." xml:space="preserve">
     <value>Looking for an update failed.</value>
   </data>
+  <data name="Démarrage avec les comptes cochés dans les réglages : {Count} compte(s)." xml:space="preserve">
+    <value>Starting with the accounts ticked in the settings: {Count} account(s).</value>
+  </data>
 </root>

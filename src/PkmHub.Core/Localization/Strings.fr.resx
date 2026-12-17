@@ -2653,28 +2653,16 @@ Un téléphone déjà associé en Wi-Fi revient tout seul.</value>
     <value>Caler à gauche des tablettes</value>
   </data>
   <data name="PcGameFitLeftTip" xml:space="preserve">
-    <value>Met PokeMMO dans toute la place à gauche des fenêtres des tablettes, sur toute la hauteur, puis l'y remet à chaque ouverture</value>
-  </data>
-  <data name="PcGameRemember" xml:space="preserve">
-    <value>Garder cette position</value>
-  </data>
-  <data name="PcGameRememberTip" xml:space="preserve">
-    <value>Retient où PokeMMO est maintenant, tel que tu l'as placé, et l'y remet à chaque ouverture</value>
-  </data>
-  <data name="PcGameForget" xml:space="preserve">
-    <value>Libérer</value>
-  </data>
-  <data name="PcGameForgetTip" xml:space="preserve">
-    <value>Ne plus replacer PokeMMO : il s'ouvre de nouveau où il veut</value>
+    <value>Met PokeMMO dans toute la place à gauche des fenêtres des tablettes, sur toute la hauteur. Ferme le cadenas pour qu'il y reste.</value>
   </data>
   <data name="PcGameAutoLaunch" xml:space="preserve">
-    <value>Lancer PokeMMO PC en même temps que PkmHub</value>
+    <value>PokeMMO PC</value>
   </data>
   <data name="PcGameKeptAt" xml:space="preserve">
-    <value>Position gardée : {0} × {1} à ({2}, {3})</value>
+    <value>Verrouillé : PokeMMO reste à cette place ({0} × {1}), même rouvert</value>
   </data>
   <data name="PcGameNotKept" xml:space="preserve">
-    <value>Position libre : PokeMMO s'ouvre où il veut</value>
+    <value>Libre : PokeMMO se déplace et s'ouvre où il veut</value>
   </data>
   <data name="PcGameNeedsPath" xml:space="preserve">
     <value>PokeMMO.exe n'a pas été trouvé : clique sur « Choisir… » dans l'onglet Réglages.</value>
@@ -2842,7 +2830,7 @@ Un téléphone déjà associé en Wi-Fi revient tout seul.</value>
     <value>← Appareils</value>
   </data>
   <data name="PcGameLockTip" xml:space="preserve">
-    <value>Cadenas : fermé, PokeMMO ne peut plus être déplacé ni redimensionné (réduire, agrandir et fermer marchent toujours). Reclique pour le libérer.</value>
+    <value>Cadenas fermé : PokeMMO reste à sa place actuelle, même rouvert, et ne peut plus être déplacé ni redimensionné (réduire, agrandir et fermer marchent toujours). Ouvert : il est libre.</value>
   </data>
   <data name="GameSession" xml:space="preserve">
     <value>Session : {0}</value>
@@ -3185,5 +3173,14 @@ Un téléphone déjà associé en Wi-Fi revient tout seul.</value>
   </data>
   <data name="UiCaptureResetTip" xml:space="preserve">
     <value>Remettre tous les champs à zéro</value>
+  </data>
+  <data name="StartupHeading" xml:space="preserve">
+    <value>Au lancement de PkmHub</value>
+  </data>
+  <data name="StartupHint" xml:space="preserve">
+    <value>Coche ce qui s'ouvre tout seul. Rien de coché : aucune fenêtre ne s'ouvre.</value>
+  </data>
+  <data name="PcGamePlaceLabel" xml:space="preserve">
+    <value>Position</value>
   </data>
 </root>
