@@ -4,6 +4,12 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.20] - 2026-12-17
+
+### Fixed
+
+- A tablet made big over PokeMMO on PC goes back to its place when made small again, instead of the left edge.
+
 ## [1.1.19] - 2026-12-17
 
 ### Added

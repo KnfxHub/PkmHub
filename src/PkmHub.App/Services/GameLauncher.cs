@@ -5910,6 +5910,19 @@ public sealed partial class GameLauncher : IAsyncDisposable
     /// <summary>The windows made big over the PC game, with where each stood before.</summary>
     private readonly Dictionary<nint, ScreenRect> _bigOverPc = [];
 
+    /// <summary>
+    /// Where each tablet window last stood at its normal size, read every
+    /// pass: Windows' own memory of it came back wrong, and the window
+    /// went to the left edge on its way back (2026-12-17).
+    /// </summary>
+    private readonly Dictionary<nint, ScreenRect> _lastNormal = [];
+
+    /// <summary>
+    /// Windows on their way back from big, with the place they must reach
+    /// and the passes left: put there again while something moves them.
+    /// </summary>
+    private readonly Dictionary<nint, (ScreenRect Place, int Passes)> _goingBack = [];
+
     /// <summary>True when this account's window is padlocked in place.</summary>
     public bool IsWindowLocked(string key) => _unmanaged.Contains(key);
 
@@ -5943,37 +5956,60 @@ public sealed partial class GameLauncher : IAsyncDisposable
 
                 if (!controller.IsZoomed(handle))
                 {
+                    if (_goingBack.TryGetValue(handle, out var back))
+                    {
+                        if (controller.GetWindowRect(handle) is { } now && now != back.Place)
+                        {
+                            controller.MoveWindow(handle, back.Place);
+                        }
+
+                        if (back.Passes <= 1)
+                        {
+                            _ = _goingBack.Remove(handle);
+                        }
+                        else
+                        {
+                            _goingBack[handle] = (back.Place, back.Passes - 1);
+                        }
+                    }
+                    else if (!_bigOverPc.ContainsKey(handle)
+                        && controller.GetWindowRect(handle) is { Width: > 0, Height: > 0 } normal)
+                    {
+                        _lastNormal[handle] = normal;
+                    }
+
                     continue;
                 }
 
-                // Maximized again while big: back where it stood.
+                // Maximized again while big: back where it stood, and kept
+                // there a few passes while the window settles.
                 if (_bigOverPc.Remove(handle, out var before))
                 {
                     controller.Restore(handle);
                     controller.MoveWindow(handle, before);
+                    _goingBack[handle] = (before, 6);
                     continue;
                 }
 
                 pc ??= FindPcGameWindow();
 
                 if (pc == 0 || controller.IsZoomed(pc.Value) || controller.GetWindowRect(pc.Value) is not { Width: > 0, Height: > 0 } over
-                    || controller.GetPlacement(handle) is not { IsSized: true } placement)
+                    || !_lastNormal.TryGetValue(handle, out var stood))
                 {
                     continue;
                 }
 
                 controller.Restore(handle);
                 controller.MoveWindow(handle, over, bringToFront: true);
-                _bigOverPc[handle] = new ScreenRect(
-                    placement.Left,
-                    placement.Top,
-                    placement.Right - placement.Left,
-                    placement.Bottom - placement.Top);
+                _bigOverPc[handle] = stood;
+                _ = _goingBack.Remove(handle);
             }
 
-            foreach (var gone in _bigOverPc.Keys.Where(h => !alive.Contains(h)).ToList())
+            foreach (var gone in _bigOverPc.Keys.Concat(_lastNormal.Keys).Concat(_goingBack.Keys).Where(h => !alive.Contains(h)).ToList())
             {
                 _ = _bigOverPc.Remove(gone);
+                _ = _lastNormal.Remove(gone);
+                _ = _goingBack.Remove(gone);
             }
         }
         catch (Exception exception) when (exception is not OutOfMemoryException)

@@ -4,6 +4,12 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.20] - 2026-12-17
+
+### Corrigé
+
+- Une tablette agrandie par-dessus PokeMMO PC, remise en petit, revient à sa place au lieu d'aller sur le bord gauche.
+
 ## [1.1.19] - 2026-12-17
 
 ### Ajouté
