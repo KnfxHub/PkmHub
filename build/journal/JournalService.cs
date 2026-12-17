@@ -16,8 +16,10 @@ internal sealed class JournalService
     /// <summary>The battle's text box, at the bottom of the window.</summary>
     private static readonly Zone BattleBox = new(0.0, 0.76, 0.75, 0.995);
 
-    /// <summary>The labels' column of the summary and IV pages.</summary>
-    private static readonly Zone LabelColumn = new(0.02, 0.08, 0.235, 0.76);
+    /// <summary>The top of the IV page's first row (HP), and from one row to the next.</summary>
+    private const double IvFirstTop = 0.148;
+
+    private const double IvStep = 0.0805;
 
     /// <summary>The corner with "Niv. 52" on the summary and IV pages.</summary>
     private static readonly Zone LevelCorner = new(0.76, 0.08, 0.99, 0.22);
@@ -152,29 +154,31 @@ internal sealed class JournalService
                 zones.Add(battleRead);
                 lines.AddRange(battle.Select(l => l with { Text = "[combat] " + l.Text }));
 
-                // The labels' column: a summary or IV page, and where its rows stand.
-                var (labels, labelsRead) = await _reader.ReadZoneAsync(image, LabelColumn, Ink.Light).ConfigureAwait(false);
-                zones.Add(labelsRead);
-                lines.AddRange(labels.Select(l => l with { Text = "[libellé] " + l.Text }));
-                place = SheetLayout.Locate([.. labels.Select(l => (l.Text, l.Top))]);
+                // Only the lines needed (2026-12-18): the seven IV boxes, always
+                // in the same place. They are read every time, and kept only
+                // when they add up to the total: that alone tells an IV page.
+                var tops = Enumerable.Range(0, SheetLayout.IvRows).Select(i => IvFirstTop + (IvStep * i)).ToList();
+                var boxes = tops.Select(top => new Zone(SheetLayout.CellLeft, top - (IvStep * 0.3), SheetLayout.CellRight, top + (IvStep * 0.75))).ToList();
+                var (texts, cellsRead) = await _reader.ReadCellsAsync(image, boxes).ConfigureAwait(false);
+                place = new SheetPlace(SheetPage.Ivs, tops, IvStep);
+                cells = texts;
 
-                if (place is not null)
+                if (texts.Any(t => t.Length > 0))
                 {
-                    var (level, levelRead) = await _reader.ReadZoneAsync(image, LevelCorner, Ink.Light).ConfigureAwait(false);
-                    zones.Add(levelRead);
-                    lines.AddRange(level.Select(l => l with { Text = "[niveau] " + l.Text }));
-                    var boxes = place.Tops
-                        .Select(top => new Zone(SheetLayout.CellLeft, top - (place.RowHeight * 0.3), SheetLayout.CellRight, top + (place.RowHeight * 0.75)))
-                        .ToList();
-                    var (texts, cellsRead) = await _reader.ReadCellsAsync(image, boxes).ConfigureAwait(false);
-                    cells = texts;
                     zones.Add(cellsRead);
 
                     for (var i = 0; i < texts.Count; i++)
                     {
-                        lines.Add(new ReadLine(FormattableString.Invariant($"[{place.Page} case {i + 1}] {texts[i]}"), place.Tops[i], SheetLayout.CellLeft));
+                        lines.Add(new ReadLine(FormattableString.Invariant($"[IV case {i + 1}] {texts[i]}"), tops[i], SheetLayout.CellLeft));
                     }
+                }
 
+                // The level only once the IVs read right.
+                if (SheetReader.IvsFromCells(texts) is not null)
+                {
+                    var (level, levelRead) = await _reader.ReadZoneAsync(image, LevelCorner, Ink.Light).ConfigureAwait(false);
+                    zones.Add(levelRead);
+                    lines.AddRange(level.Select(l => l with { Text = "[niveau] " + l.Text }));
                 }
             }
             catch (Exception exception) when (exception is not OutOfMemoryException)
