@@ -41,7 +41,63 @@ internal sealed class WindowReader
     public bool IsReady => _engine is not null;
 
     /// <summary>An image of the window's inside, doubled; null when it cannot be had.</summary>
-    public static WindowImage? CaptureWindow(nint handle) => Capture(handle);
+    public static WindowImage? CaptureWindow(nint handle) => Capture(handle) is { } image ? WithoutBars(image) : null;
+
+    /// <summary>
+    /// The game's picture alone, without the black bars scrcpy adds when
+    /// the window is not the shape of the tablet's screen: the zones are
+    /// fractions of the picture, and a bar shifted them all (2026-12-18).
+    /// </summary>
+    private static WindowImage WithoutBars(WindowImage image)
+    {
+        bool Lit(int x, int y)
+        {
+            var at = ((y * image.Width) + x) * 4;
+            return image.Pixels[at] > 24 || image.Pixels[at + 1] > 24 || image.Pixels[at + 2] > 24;
+        }
+
+        bool RowLit(int y) => Enumerable.Range(0, image.Width).Count(x => Lit(x, y)) > image.Width / 20;
+        bool ColumnLit(int x) => Enumerable.Range(0, image.Height).Count(y => Lit(x, y)) > image.Height / 20;
+
+        int top = 0, bottom = image.Height - 1, left = 0, right = image.Width - 1;
+
+        while (top < bottom && !RowLit(top))
+        {
+            top++;
+        }
+
+        while (bottom > top && !RowLit(bottom))
+        {
+            bottom--;
+        }
+
+        while (left < right && !ColumnLit(left))
+        {
+            left++;
+        }
+
+        while (right > left && !ColumnLit(right))
+        {
+            right--;
+        }
+
+        int width = right - left + 1, height = bottom - top + 1;
+
+        // Nothing cut, or almost all: the picture as it was.
+        if ((width == image.Width && height == image.Height) || width < image.Width / 4 || height < image.Height / 4)
+        {
+            return image;
+        }
+
+        var pixels = new byte[width * height * 4];
+
+        for (var y = 0; y < height; y++)
+        {
+            Array.Copy(image.Pixels, (((top + y) * image.Width) + left) * 4, pixels, y * width * 4, width * 4);
+        }
+
+        return new WindowImage(pixels, width, height);
+    }
 
     private const int Margin = 24;
 
