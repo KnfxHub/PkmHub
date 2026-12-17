@@ -56,11 +56,13 @@ internal sealed class WindowReader
     /// some are green or red (31 and 0): any coloured or dark pixel is
     /// text (2026-12-17).
     /// </summary>
-    public async Task<string> ReadCellAsync(WindowImage image, double left, double top, double right, double bottom)
+    public async Task<(string Text, WindowImage Cell)> ReadCellAsync(WindowImage image, double left, double top, double right, double bottom)
     {
+        ArgumentNullException.ThrowIfNull(image);
+
         if (_engine is null)
         {
-            return string.Empty;
+            return (string.Empty, new WindowImage([], 0, 0));
         }
 
         var x0 = Math.Clamp((int)(left * image.Width), 0, image.Width - 1);
@@ -105,7 +107,7 @@ internal sealed class WindowReader
         using var bitmap = SoftwareBitmap.CreateCopyFromBuffer(
             pixels.AsBuffer(), BitmapPixelFormat.Bgra8, width, height, BitmapAlphaMode.Premultiplied);
         var result = await _engine.RecognizeAsync(bitmap).AsTask().ConfigureAwait(false);
-        return string.Join(' ', result.Lines.Select(l => l.Text));
+        return (string.Join(' ', result.Lines.Select(l => l.Text)), new WindowImage(pixels, width, height));
     }
 
     // The reader may cut a label from its value when they stand far apart,

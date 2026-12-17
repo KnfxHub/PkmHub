@@ -55,6 +55,9 @@ internal sealed class JournalService
     /// <summary>What was read last on each window, for checking the reading.</summary>
     public Dictionary<string, List<ReadLine>> LastRead { get; } = [];
 
+    /// <summary>The image each window was last read on, and its boxes as they were read.</summary>
+    public Dictionary<string, (WindowImage? Window, List<WindowImage>? Cells)> LastImages { get; } = [];
+
     public void Start()
     {
         if (_running || !CanRead)
@@ -123,6 +126,7 @@ internal sealed class JournalService
         {
             WindowSnapshot snapshot;
             List<string>? cells = null;
+            List<WindowImage>? cellImages = null;
             SheetPlace? place = null;
 
             try
@@ -135,15 +139,18 @@ internal sealed class JournalService
                 if (place is not null && snapshot.Image is { } image)
                 {
                     cells = [];
+                    cellImages = [];
 
                     foreach (var top in place.Tops)
                     {
-                        cells.Add(await _reader.ReadCellAsync(
+                        var (text, cell) = await _reader.ReadCellAsync(
                             image,
                             SheetLayout.CellLeft,
                             top - (place.RowHeight * 0.3),
                             SheetLayout.CellRight,
-                            top + (place.RowHeight * 0.75)).ConfigureAwait(false));
+                            top + (place.RowHeight * 0.75)).ConfigureAwait(false);
+                        cells.Add(text);
+                        cellImages.Add(cell);
                     }
                 }
             }
@@ -151,6 +158,11 @@ internal sealed class JournalService
             {
                 // A window closing while it was read: the next pass goes on without it.
                 continue;
+            }
+
+            lock (_gate)
+            {
+                LastImages[window.Key] = (snapshot.Image, cellImages);
             }
 
             changed |= Take(window, snapshot.Lines, place, cells);

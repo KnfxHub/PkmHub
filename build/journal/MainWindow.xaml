@@ -18,7 +18,8 @@
       <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
         <Button x:Name="StartButton" Content="Démarrer" Click="OnStart" />
         <Button Content="Remettre à zéro" Click="OnReset" />
-        <Button Content="Exporter (CSV)" Click="OnExport" Margin="0" />
+        <Button Content="Enregistrer la lecture" Click="OnSaveReading" Margin="0"
+                ToolTip="Enregistre ce que je lis et les images lues dans un fichier .zip, à envoyer pour régler la lecture." />
       </StackPanel>
     </Grid>
 

@@ -1,12 +1,13 @@
-﻿using System.Globalization;
+﻿using System.Diagnostics;
+using System.Globalization;
 using System.IO;
+using System.IO.Compression;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-
-using Microsoft.Win32;
+using System.Windows.Media.Imaging;
 
 using PkmHub.Core.Journal;
 
@@ -29,6 +30,7 @@ public partial class MainWindow : Window
     private static readonly CultureInfo French = CultureInfo.GetCultureInfo("fr-FR");
 
     private readonly JournalService _journal = new();
+    private string _seen = string.Empty;
 
     public MainWindow()
     {
@@ -96,6 +98,8 @@ public partial class MainWindow : Window
 
             seen = text.ToString();
         }
+
+        _seen = seen;
 
         // Not while a number is being typed in a card: it would be rebuilt under the cursor.
         if (!Tablets.IsKeyboardFocusWithin)
@@ -185,28 +189,63 @@ public partial class MainWindow : Window
         }
     }
 
-    private void OnExport(object sender, RoutedEventArgs e)
+    /// <summary>
+    /// What was read and the images it was read on, in one .zip in the
+    /// Documents folder, to send for tuning the reading (2026-12-17).
+    /// </summary>
+    private void OnSaveReading(object sender, RoutedEventArgs e)
     {
-        var dialog = new SaveFileDialog
-        {
-            FileName = string.Create(CultureInfo.InvariantCulture, $"journal-{DateTime.Now:yyyy-MM-dd}.csv"),
-            Filter = "CSV|*.csv",
-        };
+        var name = string.Create(CultureInfo.InvariantCulture, $"PkmJournal-lecture-{DateTime.Now:yyyyMMdd-HHmmss}.zip");
+        var path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), name);
 
-        if (dialog.ShowDialog(this) != true)
+        using (var zip = ZipFile.Open(path, ZipArchiveMode.Create))
+        {
+            var text = zip.CreateEntry("lecture.txt");
+
+            using (var writer = new StreamWriter(text.Open(), new UTF8Encoding(true)))
+            {
+                writer.Write(_seen);
+            }
+
+            lock (_journal.Gate)
+            {
+                var n = 0;
+
+                foreach (var (key, (window, cells)) in _journal.LastImages)
+                {
+                    n++;
+                    var tail = key.Length > 6 ? key[^6..] : key;
+
+                    if (window is not null)
+                    {
+                        AddPng(zip, string.Create(CultureInfo.InvariantCulture, $"tablette-{n}-{tail}.png"), window);
+                    }
+
+                    for (var i = 0; cells is not null && i < cells.Count; i++)
+                    {
+                        AddPng(zip, string.Create(CultureInfo.InvariantCulture, $"tablette-{n}-{tail}-case-{i + 1}.png"), cells[i]);
+                    }
+                }
+            }
+        }
+
+        // The file shown in its folder, ready to be attached.
+        Process.Start(new ProcessStartInfo("explorer.exe", "/select,\"" + path + "\"") { UseShellExecute = true })?.Dispose();
+    }
+
+    private static void AddPng(ZipArchive zip, string name, WindowImage image)
+    {
+        if (image.Width == 0 || image.Height == 0)
         {
             return;
         }
 
-        var csv = new StringBuilder("Tablette;Pokémon;Niveau;Nature;PV;Att;Déf;A.Spé;D.Spé;Vit;Total\r\n");
+        var bitmap = BitmapSource.Create(image.Width, image.Height, 96, 96, PixelFormats.Bgr32, null, image.Pixels, image.Width * 4);
+        var encoder = new PngBitmapEncoder();
+        encoder.Frames.Add(BitmapFrame.Create(bitmap));
 
-        foreach (RecordView r in Records.Items)
-        {
-            csv.AppendJoin(';', r.Tablet, r.Species, r.Level, r.Nature, r.Hp, r.Attack, r.Defense, r.SpAttack, r.SpDefense, r.Speed, r.Total).Append("\r\n");
-        }
-
-        // With its BOM, so Excel reads the accents.
-        File.WriteAllText(dialog.FileName, csv.ToString(), new UTF8Encoding(true));
+        using var stream = zip.CreateEntry(name, CompressionLevel.Fastest).Open();
+        encoder.Save(stream);
     }
 
     private void OnStartFilled(object sender, RoutedEventArgs e)
