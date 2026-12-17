@@ -13,8 +13,14 @@ namespace PkmHub.Journal;
 /// </summary>
 internal sealed class JournalService
 {
-    /// <summary>Where the battle's text box starts, from the top of the window.</summary>
-    private const double BattleBoxTop = 0.70;
+    /// <summary>The battle's text box, at the bottom of the window.</summary>
+    private static readonly Zone BattleBox = new(0.0, 0.76, 0.75, 0.995);
+
+    /// <summary>The labels' column of the summary and IV pages.</summary>
+    private static readonly Zone LabelColumn = new(0.02, 0.08, 0.235, 0.76);
+
+    /// <summary>The corner with "Niv. 52" on the summary and IV pages.</summary>
+    private static readonly Zone LevelCorner = new(0.76, 0.08, 0.99, 0.22);
 
     private static readonly JsonSerializerOptions Json = new() { WriteIndented = true };
 
@@ -124,34 +130,51 @@ internal sealed class JournalService
 
         foreach (var window in windows)
         {
-            WindowSnapshot snapshot;
+            WindowImage? image;
+            List<ReadLine> lines = [];
+            List<ReadLine> battle;
             List<string>? cells = null;
-            List<WindowImage>? cellImages = null;
-            SheetPlace? place = null;
+            List<WindowImage> zones = [];
+            SheetPlace? place;
 
             try
             {
-                snapshot = await _reader.ReadAsync(window.Handle).ConfigureAwait(false);
+                image = WindowReader.CaptureWindow(window.Handle);
 
-                // A summary or IV page: its boxes read one by one.
-                place = SheetLayout.Locate([.. snapshot.Lines.Select(l => (l.Text, l.Top))]);
-
-                if (place is not null && snapshot.Image is { } image)
+                if (image is null)
                 {
-                    cells = [];
-                    cellImages = [];
+                    continue;
+                }
 
-                    foreach (var top in place.Tops)
+                // The battle's text box: the ball's ending.
+                (battle, var battleRead) = await _reader.ReadZoneAsync(image, BattleBox, Ink.Light, 2).ConfigureAwait(false);
+                zones.Add(battleRead);
+                lines.AddRange(battle.Select(l => l with { Text = "[combat] " + l.Text }));
+
+                // The labels' column: a summary or IV page, and where its rows stand.
+                var (labels, labelsRead) = await _reader.ReadZoneAsync(image, LabelColumn, Ink.Light).ConfigureAwait(false);
+                zones.Add(labelsRead);
+                lines.AddRange(labels.Select(l => l with { Text = "[libellé] " + l.Text }));
+                place = SheetLayout.Locate([.. labels.Select(l => (l.Text, l.Top))]);
+
+                if (place is not null)
+                {
+                    var (level, levelRead) = await _reader.ReadZoneAsync(image, LevelCorner, Ink.Light).ConfigureAwait(false);
+                    zones.Add(levelRead);
+                    lines.AddRange(level.Select(l => l with { Text = "[niveau] " + l.Text }));
+                    cells = [];
+
+                    for (var i = 0; i < place.Tops.Count; i++)
                     {
-                        var (text, cell) = await _reader.ReadCellAsync(
-                            image,
-                            SheetLayout.CellLeft,
-                            top - (place.RowHeight * 0.3),
-                            SheetLayout.CellRight,
-                            top + (place.RowHeight * 0.75)).ConfigureAwait(false);
+                        var top = place.Tops[i];
+                        var cell = new Zone(SheetLayout.CellLeft, top - (place.RowHeight * 0.3), SheetLayout.CellRight, top + (place.RowHeight * 0.75));
+                        var (read, cellRead) = await _reader.ReadZoneAsync(image, cell, Ink.Dark).ConfigureAwait(false);
+                        var text = string.Join(' ', read.Select(l => l.Text));
                         cells.Add(text);
-                        cellImages.Add(cell);
+                        zones.Add(cellRead);
+                        lines.Add(new ReadLine(FormattableString.Invariant($"[{place.Page} case {i + 1}] {text}"), top, SheetLayout.CellLeft));
                     }
+
                 }
             }
             catch (Exception exception) when (exception is not OutOfMemoryException)
@@ -162,10 +185,10 @@ internal sealed class JournalService
 
             lock (_gate)
             {
-                LastImages[window.Key] = (snapshot.Image, cellImages);
+                LastImages[window.Key] = (image, zones);
             }
 
-            changed |= Take(window, snapshot.Lines, place, cells);
+            changed |= Take(window, lines, [.. battle.Select(l => l.Text)], place, cells);
         }
 
         foreach (var gone in _watchers.Keys.Where(h => windows.All(w => w.Handle != h)).ToList())
@@ -185,10 +208,9 @@ internal sealed class JournalService
     }
 
     // What one window's reading adds: a ball's ending, a summary page, an IV page.
-    private bool Take(GameWindow window, List<ReadLine> lines, SheetPlace? place, List<string>? cells)
+    private bool Take(GameWindow window, List<ReadLine> lines, List<string> box, SheetPlace? place, List<string>? cells)
     {
         var all = lines.Select(l => l.Text).ToList();
-        var box = lines.Where(l => l.Top >= BattleBoxTop).Select(l => l.Text).ToList();
         var now = DateTimeOffset.Now;
         var changed = false;
 
@@ -200,10 +222,7 @@ internal sealed class JournalService
 
         lock (_gate)
         {
-            LastRead[window.Key] = cells is null || place is null
-                ? lines
-                : [.. lines, .. cells.Select((c, i) => new ReadLine(
-                    FormattableString.Invariant($"[{place.Page} case {i + 1}] {c}"), place.Tops[i], SheetLayout.CellLeft))];
+            LastRead[window.Key] = lines;
 
             if (watcher.Next(box) is { } ending)
             {

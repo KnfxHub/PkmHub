@@ -13,13 +13,24 @@ internal sealed record ReadLine(string Text, double Top, double Left);
 /// <summary>A window's image, doubled, as 32-bit pixels.</summary>
 internal sealed record WindowImage(byte[] Pixels, int Width, int Height);
 
-/// <summary>One reading of a window: its lines, and the image they were read on.</summary>
-internal sealed record WindowSnapshot(List<ReadLine> Lines, WindowImage? Image);
+/// <summary>What a zone's text looks like: light on dark, or dark (or coloured) on a pale box.</summary>
+internal enum Ink
+{
+    /// <summary>White text on the game's dark bands: the battle box, the labels.</summary>
+    Light,
+
+    /// <summary>Dark or coloured text in a pale box: the values (31 green, 0 red).</summary>
+    Dark,
+}
+
+/// <summary>A zone of the window, in fractions of it.</summary>
+internal readonly record struct Zone(double Left, double Top, double Right, double Bottom);
 
 /// <summary>
-/// Reads the text on a window: an image of it, even behind another window,
-/// then the Windows reader, in French. The pixel font reads better twice
-/// as large, so the image is doubled first (2026-12-17).
+/// Reads the text of the game's windows, zone by zone. The game always
+/// puts its texts in the same places, so only those places are read, each
+/// cut out, made black on white and enlarged: the whole window read at
+/// once missed most values (2026-12-17).
 /// </summary>
 internal sealed class WindowReader
 {
@@ -29,49 +40,23 @@ internal sealed class WindowReader
     /// <summary>False when Windows has no reader for French nor for the user's languages.</summary>
     public bool IsReady => _engine is not null;
 
-    /// <summary>The window's lines, top to bottom, the words of one height joined left to right; empty when unreadable.</summary>
-    public async Task<WindowSnapshot> ReadAsync(nint handle)
-    {
-        if (_engine is null || Capture(handle) is not { } image)
-        {
-            return new WindowSnapshot([], null);
-        }
-
-        using var bitmap = SoftwareBitmap.CreateCopyFromBuffer(
-            image.Pixels.AsBuffer(), BitmapPixelFormat.Bgra8, image.Width, image.Height, BitmapAlphaMode.Premultiplied);
-        var result = await _engine.RecognizeAsync(bitmap).AsTask().ConfigureAwait(false);
-
-        var words = result.Lines
-            .SelectMany(l => l.Words)
-            .Select(w => (w.Text, Rect: w.BoundingRect))
-            .ToList();
-
-        return new WindowSnapshot(Rows(words, image.Width, image.Height), image);
-    }
+    /// <summary>An image of the window's inside, doubled; null when it cannot be had.</summary>
+    public static WindowImage? CaptureWindow(nint handle) => Capture(handle);
 
     /// <summary>
-    /// The text in one box of the image, given in fractions of it: cut
-    /// out, made black on white, three times as large, with a margin. The
-    /// values in their pale boxes are missed in the whole window, and
-    /// some are green or red (31 and 0): any coloured or dark pixel is
-    /// text (2026-12-17).
+    /// The lines in one zone of the image, their heights given on the
+    /// whole window, and the zone as it was read.
     /// </summary>
-    public async Task<(string Text, WindowImage Cell)> ReadCellAsync(WindowImage image, double left, double top, double right, double bottom)
+    public async Task<(List<ReadLine> Lines, WindowImage Read)> ReadZoneAsync(WindowImage image, Zone zone, Ink ink, int scale = 3)
     {
         ArgumentNullException.ThrowIfNull(image);
 
-        if (_engine is null)
-        {
-            return (string.Empty, new WindowImage([], 0, 0));
-        }
-
-        var x0 = Math.Clamp((int)(left * image.Width), 0, image.Width - 1);
-        var x1 = Math.Clamp((int)(right * image.Width), x0 + 1, image.Width);
-        var y0 = Math.Clamp((int)(top * image.Height), 0, image.Height - 1);
-        var y1 = Math.Clamp((int)(bottom * image.Height), y0 + 1, image.Height);
-        const int Scale = 3;
+        var x0 = Math.Clamp((int)(zone.Left * image.Width), 0, image.Width - 1);
+        var x1 = Math.Clamp((int)(zone.Right * image.Width), x0 + 1, image.Width);
+        var y0 = Math.Clamp((int)(zone.Top * image.Height), 0, image.Height - 1);
+        var y1 = Math.Clamp((int)(zone.Bottom * image.Height), y0 + 1, image.Height);
         const int Margin = 24;
-        int width = ((x1 - x0) * Scale) + (2 * Margin), height = ((y1 - y0) * Scale) + (2 * Margin);
+        int width = ((x1 - x0) * scale) + (2 * Margin), height = ((y1 - y0) * scale) + (2 * Margin);
         var pixels = new byte[width * height * 4];
         Array.Fill(pixels, (byte)255);
 
@@ -83,17 +68,18 @@ internal sealed class WindowReader
                 int b = image.Pixels[at], g = image.Pixels[at + 1], r = image.Pixels[at + 2];
                 var light = ((r * 299) + (g * 587) + (b * 114)) / 1000;
                 var colour = Math.Max(r, Math.Max(g, b)) - Math.Min(r, Math.Min(g, b));
+                var text = ink == Ink.Light ? light >= 175 && colour <= 60 : light < 150 || colour > 70;
 
-                if (light >= 150 && colour <= 70)
+                if (!text)
                 {
                     continue;
                 }
 
-                for (var dy = 0; dy < Scale; dy++)
+                for (var dy = 0; dy < scale; dy++)
                 {
-                    var row = ((((y - y0) * Scale) + dy + Margin) * width) + Margin + ((x - x0) * Scale);
+                    var row = ((((y - y0) * scale) + dy + Margin) * width) + Margin + ((x - x0) * scale);
 
-                    for (var dx = 0; dx < Scale; dx++)
+                    for (var dx = 0; dx < scale; dx++)
                     {
                         var to = (row + dx) * 4;
                         pixels[to] = 0;
@@ -104,10 +90,28 @@ internal sealed class WindowReader
             }
         }
 
+        var read = new WindowImage(pixels, width, height);
+
+        if (_engine is null)
+        {
+            return ([], read);
+        }
+
         using var bitmap = SoftwareBitmap.CreateCopyFromBuffer(
             pixels.AsBuffer(), BitmapPixelFormat.Bgra8, width, height, BitmapAlphaMode.Premultiplied);
         var result = await _engine.RecognizeAsync(bitmap).AsTask().ConfigureAwait(false);
-        return (string.Join(' ', result.Lines.Select(l => l.Text)), new WindowImage(pixels, width, height));
+
+        // Back to the whole window: a word's height in the zone, then in the window.
+        var words = result.Lines
+            .SelectMany(l => l.Words)
+            .Select(w => (w.Text, Rect: new Windows.Foundation.Rect(
+                x0 + ((w.BoundingRect.X - Margin) / scale),
+                y0 + ((w.BoundingRect.Y - Margin) / scale),
+                w.BoundingRect.Width / scale,
+                w.BoundingRect.Height / scale)))
+            .ToList();
+
+        return (Rows(words, image.Width, image.Height), read);
     }
 
     // The reader may cut a label from its value when they stand far apart,

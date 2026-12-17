@@ -195,6 +195,18 @@ public partial class MainWindow : Window
     /// </summary>
     private void OnSaveReading(object sender, RoutedEventArgs e)
     {
+        try
+        {
+            SaveReading();
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or InvalidOperationException or NotSupportedException or ArgumentException)
+        {
+            MessageBox.Show(this, "La lecture n'a pas pu être enregistrée : " + exception.Message, "Journal", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+    }
+
+    private void SaveReading()
+    {
         var name = string.Create(CultureInfo.InvariantCulture, $"PkmJournal-lecture-{DateTime.Now:yyyyMMdd-HHmmss}.zip");
         var path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), name);
 
