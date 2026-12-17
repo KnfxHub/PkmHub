@@ -4,6 +4,13 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.19] - 2026-12-17
+
+### Ajouté
+
+- Fenêtres des tablettes : un cadenas dans la barre de titre, à côté de l'icône USB ou Wi-Fi ; ouvert, la fenêtre se déplace à la souris, refermé, elle revient à sa place.
+- Agrandir une fenêtre de tablette (bouton carré) la met à la place et à la taille de PokeMMO PC, par-dessus ; l'agrandir de nouveau la remet où elle était. Sans PokeMMO PC ouvert, elle s'agrandit comme d'habitude.
+
 ## [1.1.18] - 2026-12-17
 
 ### Modifié

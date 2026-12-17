@@ -21,11 +21,15 @@ internal sealed class TitleRestartButtons
     private readonly Dictionary<nint, (Window Button, string Key)> _buttons = [];
     private readonly Dictionary<nint, (FrameworkElement Wifi, Path[] Arcs, FrameworkElement Usb)> _wifi = [];
     private readonly Dictionary<nint, (bool Wifi, int? Bars)> _links = [];
+    private readonly Dictionary<nint, (Path Closed, Path Open)> _locks = [];
+    private readonly Action<string> _toggleLock;
     private readonly DispatcherTimer _follow;
 
-    public TitleRestartButtons(GameLauncher launcher)
+    /// <param name="toggleLock">Locks or unlocks an account's window, as its row's padlock does.</param>
+    public TitleRestartButtons(GameLauncher launcher, Action<string> toggleLock)
     {
         _launcher = launcher;
+        _toggleLock = toggleLock;
 
         // Following the windows: often enough that a window being dragged
         // keeps its button, cheap enough to be forgotten.
@@ -64,6 +68,7 @@ internal sealed class TitleRestartButtons
             _buttons[gone].Button.Close();
             _buttons.Remove(gone);
             _wifi.Remove(gone);
+            _locks.Remove(gone);
         }
 
         foreach (var (handle, key) in wanted)
@@ -100,6 +105,7 @@ internal sealed class TitleRestartButtons
 
         _buttons.Clear();
         _wifi.Clear();
+        _locks.Clear();
     }
 
     private Window? Create(nint owner, string key)
@@ -213,8 +219,54 @@ internal sealed class TitleRestartButtons
         _wifi[owner] = (wifi, arcs, usb);
         _ = muted;
 
+        // Each window's own padlock, beside its link (2026-12-17): open, the
+        // window moves by hand; closed again, it goes back to its place.
+        var lockColour = Application.Current.TryFindResource("AccentBrush") as Brush ?? accent;
+        Path Padlock(string data, Brush stroke) => new()
+        {
+            Data = Geometry.Parse(data),
+            Stroke = stroke,
+            StrokeThickness = 1.15,
+            StrokeLineJoin = PenLineJoin.Round,
+            StrokeStartLineCap = PenLineCap.Round,
+            StrokeEndLineCap = PenLineCap.Round,
+            Width = 15,
+            Height = 15,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center,
+        };
+        var closed = Padlock("M 4.5,7.5 H 10.5 V 13 H 4.5 Z M 5.8,7.5 V 5.5 A 1.7,1.7 0 0 1 9.2,5.5 V 7.5", lockColour);
+        var open = Padlock("M 4.5,7.5 H 10.5 V 13 H 4.5 Z M 5.8,7.5 V 4.5 A 1.7,1.7 0 0 1 9.2,4.5 V 5", accent);
+        var padlock = new Grid();
+        padlock.Children.Add(closed);
+        padlock.Children.Add(open);
+        var lockFace = new Border
+        {
+            Background = Brushes.Transparent,
+            CornerRadius = new CornerRadius(4),
+            Width = 22,
+            Height = 22,
+            Child = padlock,
+            Cursor = System.Windows.Input.Cursors.Hand,
+            ToolTip = PkmHub.Core.Localization.Strings.Get("TitleLockTip"),
+            Margin = new Thickness(0, 0, 2, 0),
+        };
+        lockFace.MouseEnter += (_, _) => lockFace.Background = hover;
+        lockFace.MouseLeave += (_, _) => lockFace.Background = Brushes.Transparent;
+        lockFace.MouseLeftButtonUp += (_, e) =>
+        {
+            e.Handled = true;
+
+            if (_buttons.TryGetValue(owner, out var current))
+            {
+                _toggleLock(current.Key);
+            }
+        };
+        _locks[owner] = (closed, open);
+
         var row = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
         face.Width = 26;
+        row.Children.Add(lockFace);
         row.Children.Add(wifi);
         row.Children.Add(usb);
         row.Children.Add(face);
@@ -228,7 +280,7 @@ internal sealed class TitleRestartButtons
             ShowInTaskbar = false,
             ShowActivated = false,
             Topmost = false,
-            Width = 49,
+            Width = 73,
             Height = 22,
             Left = -20000,
             Top = -20000,
@@ -286,6 +338,7 @@ internal sealed class TitleRestartButtons
             }
 
             var shown = ShowWifi(owner);
+            ShowLock(owner);
             var scale = GetDpiForWindow(owner) / 96.0;
 
             if (scale <= 0)
@@ -295,7 +348,7 @@ internal sealed class TitleRestartButtons
 
             // Windows' title bar: an invisible 7-pixel border, then three
             // 46-pixel buttons, about 31 pixels high, all at 96 dpi.
-            var width = (int)Math.Round((shown ? 49 : 28) * scale);
+            var width = (int)Math.Round(((shown ? 49 : 28) + 24) * scale);
             var height = (int)Math.Round(22 * scale);
             var zoomed = IsZoomed(owner);
             var border = zoomed ? 0 : (int)Math.Round(7 * scale);
@@ -307,6 +360,19 @@ internal sealed class TitleRestartButtons
 
             _ = SetWindowPos(handle, 0, x, y, width, height, SwpNoActivate | SwpNoZOrder | SwpShowWindow);
         }
+    }
+
+    /// <summary>The padlock drawn closed or open, as the window is.</summary>
+    private void ShowLock(nint owner)
+    {
+        if (!_locks.TryGetValue(owner, out var padlock) || !_buttons.TryGetValue(owner, out var current))
+        {
+            return;
+        }
+
+        var locked = _launcher.IsWindowLocked(current.Key);
+        padlock.Closed.Visibility = locked ? Visibility.Visible : Visibility.Collapsed;
+        padlock.Open.Visibility = locked ? Visibility.Collapsed : Visibility.Visible;
     }
 
     /// <summary>Shows the USB plug or the Wi-Fi fan, lit to its strength; true while one is shown.</summary>

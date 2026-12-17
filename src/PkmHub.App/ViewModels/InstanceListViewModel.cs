@@ -2406,6 +2406,18 @@ public sealed partial class InstanceListViewModel : ObservableObject
         await RefreshAsync().ConfigureAwait(true);
     }
 
+    /// <summary>
+    /// The padlock in a game window's title bar: the same as the row's, for
+    /// that window alone (2026-12-17).
+    /// </summary>
+    public void ToggleWindowLock(string key)
+    {
+        if (Rows.FirstOrDefault(r => string.Equals(r.Key, key, StringComparison.Ordinal)) is { } row)
+        {
+            row.IsLocked = !row.IsLocked;
+        }
+    }
+
     /// <summary>The screen button on a phone's line: its real screen in a window.</summary>
     [RelayCommand]
     private async Task MirrorDeviceAsync(DeviceGroupViewModel? device)

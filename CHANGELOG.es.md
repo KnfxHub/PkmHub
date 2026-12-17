@@ -4,6 +4,13 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.19] - 2026-12-17
+
+### Añadido
+
+- Ventanas de las tabletas: un candado en la barra de título, junto al icono USB o Wi-Fi; abierto, la ventana se mueve con el ratón, cerrado de nuevo, vuelve a su sitio.
+- Maximizar una ventana de tableta (botón cuadrado) la pone en el sitio y tamaño de PokeMMO en PC, encima; maximizarla otra vez la devuelve a su sitio. Sin PokeMMO en PC abierto, se maximiza como siempre.
+
 ## [1.1.18] - 2026-12-17
 
 ### Cambiado

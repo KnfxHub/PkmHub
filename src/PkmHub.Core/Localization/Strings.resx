@@ -3192,4 +3192,7 @@ A phone already paired over Wi-Fi comes back on its own.</value>
   <data name="RenameDeviceAccept" xml:space="preserve">
     <value>Rename</value>
   </data>
+  <data name="TitleLockTip" xml:space="preserve">
+    <value>This window's padlock: open, you can move it with the mouse; closed again, it goes back to its place.</value>
+  </data>
 </root>

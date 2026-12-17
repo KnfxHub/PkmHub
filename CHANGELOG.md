@@ -4,6 +4,13 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.19] - 2026-12-17
+
+### Added
+
+- Tablet windows: a padlock in the title bar, beside the USB or Wi-Fi icon; open, the window moves with the mouse, closed again, it goes back to its place.
+- Maximizing a tablet window (square button) puts it at PokeMMO on PC's place and size, on top of it; maximizing again puts it back. Without PokeMMO on PC open, it maximizes as usual.
+
 ## [1.1.18] - 2026-12-17
 
 ### Changed

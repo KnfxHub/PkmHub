@@ -108,6 +108,14 @@ public sealed partial class Win32WindowController : IWindowController
 
     public bool IsZoomed(nint handle) => handle != 0 && IsZoomedCore(handle);
 
+    public void Restore(nint handle)
+    {
+        if (handle != 0)
+        {
+            _ = ShowWindow(handle, SwShowNoActivate);
+        }
+    }
+
     public int GetWindowProcessId(nint handle)
     {
         if (handle == 0)

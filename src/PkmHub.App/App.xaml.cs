@@ -285,7 +285,9 @@ public partial class App : Application, IDisposable
             launcher.Watch();
 
             // The restart button in each game window's title bar.
-            _titleButtons ??= new Windows.TitleRestartButtons(launcher);
+            _titleButtons ??= new Windows.TitleRestartButtons(
+                launcher,
+                key => services.GetRequiredService<ViewModels.InstanceListViewModel>().ToggleWindowLock(key));
             _titleButtons.Refresh();
         };
 

@@ -25,6 +25,11 @@ public interface IWindowController
     /// <summary>True if the window is maximized; only Windows knows.</summary>
     bool IsZoomed(nint handle) => false;
 
+    /// <summary>Takes a maximized window back to its normal size, without activating it.</summary>
+    void Restore(nint handle)
+    {
+    }
+
     /// <summary>
     /// Where a window is, as Windows remembers it. Returns
     /// <c>null</c> if the window no longer exists.

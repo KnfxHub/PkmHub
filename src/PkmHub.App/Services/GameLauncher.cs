@@ -4519,7 +4519,7 @@ public sealed partial class GameLauncher : IAsyncDisposable
 
         var controller = _windows.Controller;
 
-        foreach (var window in AllWindows.Where(w => w.IsAlive && w.WindowHandle != 0))
+        foreach (var window in AllWindows.Where(w => w.IsAlive && w.WindowHandle != 0 && !_bigOverPc.ContainsKey(w.WindowHandle)))
         {
             if (!_lockedSizes.TryGetValue(window.Key, out var size))
             {
@@ -5904,6 +5904,84 @@ public sealed partial class GameLauncher : IAsyncDisposable
         return _pcLocked && _pcRect is not null && handle == FindPcGameWindow();
     }
 
+    /// <summary>Where each window unlocked from its title bar stood, to go back there once locked again.</summary>
+    private readonly Dictionary<nint, ScreenRect> _heldPlaces = [];
+
+    /// <summary>The windows made big over the PC game, with where each stood before.</summary>
+    private readonly Dictionary<nint, ScreenRect> _bigOverPc = [];
+
+    /// <summary>True when this account's window is padlocked in place.</summary>
+    public bool IsWindowLocked(string key) => _unmanaged.Contains(key);
+
+    /// <summary>True when this window stands big over the PC game.</summary>
+    public bool IsBigOverPcGame(nint handle) => _bigOverPc.ContainsKey(handle);
+
+    /// <summary>
+    /// A tablet's window maximized by its square takes the PC game's place
+    /// and size, above it, so the other tablets stay in sight; maximized
+    /// again, it goes back where it stood (2026-12-17). Without the PC game
+    /// open, it maximizes as usual. Never throws.
+    /// </summary>
+    private void KeepBigOverPcGame()
+    {
+        try
+        {
+            var controller = _windows.Controller;
+            nint? pc = null;
+            var alive = new HashSet<nint>();
+
+            foreach (var window in AllWindows)
+            {
+                var handle = window.WindowHandle;
+
+                if (handle == 0 || !window.IsAlive || _tabbed.Contains(window.Key) || controller.IsDocked(handle))
+                {
+                    continue;
+                }
+
+                _ = alive.Add(handle);
+
+                if (!controller.IsZoomed(handle))
+                {
+                    continue;
+                }
+
+                // Maximized again while big: back where it stood.
+                if (_bigOverPc.Remove(handle, out var before))
+                {
+                    controller.Restore(handle);
+                    controller.MoveWindow(handle, before);
+                    continue;
+                }
+
+                pc ??= FindPcGameWindow();
+
+                if (pc == 0 || controller.IsZoomed(pc.Value) || controller.GetWindowRect(pc.Value) is not { Width: > 0, Height: > 0 } over
+                    || controller.GetPlacement(handle) is not { IsSized: true } placement)
+                {
+                    continue;
+                }
+
+                controller.Restore(handle);
+                controller.MoveWindow(handle, over, bringToFront: true);
+                _bigOverPc[handle] = new ScreenRect(
+                    placement.Left,
+                    placement.Top,
+                    placement.Right - placement.Left,
+                    placement.Bottom - placement.Top);
+            }
+
+            foreach (var gone in _bigOverPc.Keys.Where(h => !alive.Contains(h)).ToList())
+            {
+                _ = _bigOverPc.Remove(gone);
+            }
+        }
+        catch (Exception exception) when (exception is not OutOfMemoryException)
+        {
+            LogPcPlacementSkipped(exception);
+        }
+    }
+
     /// <summary>What each game window was last set to: movable by hand or not.</summary>
     private readonly Dictionary<nint, bool> _movable = [];
 
@@ -5935,6 +6013,19 @@ public sealed partial class GameLauncher : IAsyncDisposable
                 if (_movable.TryGetValue(handle, out var was) ? was != movable : !movable)
                 {
                     _windows.Controller.SetMovable(handle, movable);
+
+                    // Unlocked from its title bar to be moved for a while:
+                    // its place is kept, and locking it again puts it back
+                    // there (2026-12-17).
+                    if (_movable.ContainsKey(handle) && movable
+                        && _windows.Controller.GetWindowRect(handle) is { Width: > 0, Height: > 0 } place)
+                    {
+                        _heldPlaces[handle] = place;
+                    }
+                    else if (!movable && _heldPlaces.Remove(handle, out var back))
+                    {
+                        _windows.Controller.MoveWindow(handle, back);
+                    }
                 }
 
                 _movable[handle] = movable;
@@ -5943,6 +6034,7 @@ public sealed partial class GameLauncher : IAsyncDisposable
             foreach (var gone in _movable.Keys.Where(h => !seen.Contains(h)).ToList())
             {
                 _ = _movable.Remove(gone);
+                _ = _heldPlaces.Remove(gone);
             }
         }
         catch (Exception exception) when (exception is not OutOfMemoryException)
@@ -5959,6 +6051,7 @@ public sealed partial class GameLauncher : IAsyncDisposable
     {
         KeepPcGamePlaced();
         HoldLockedInPlace();
+        KeepBigOverPcGame();
 
         // Tracking looks at every window: knowing which one is
         // active also applies to those housed in the frame.

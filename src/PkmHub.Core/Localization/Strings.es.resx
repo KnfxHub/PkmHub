@@ -3192,4 +3192,7 @@ Un teléfono ya vinculado por Wi-Fi vuelve solo.</value>
   <data name="RenameDeviceAccept" xml:space="preserve">
     <value>Renombrar</value>
   </data>
+  <data name="TitleLockTip" xml:space="preserve">
+    <value>Candado de esta ventana: abierto, puedes moverla con el ratón; cerrado de nuevo, vuelve a su sitio.</value>
+  </data>
 </root>
