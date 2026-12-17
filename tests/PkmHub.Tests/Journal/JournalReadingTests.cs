@@ -104,7 +104,8 @@ public class JournalReadingTests
             "IV Déf. Spé: 8", "IV Vitesse: l4", "Total: 85 / l86",
         ]);
 
-        Assert.Equal([8, 18, 23, 14, 8, 14], sheet?.ToArray());
+        Assert.NotNull(sheet);
+        Assert.Equal([8, 18, 23, 14, 8, 14], sheet.ToArray());
     }
 
     [Fact]

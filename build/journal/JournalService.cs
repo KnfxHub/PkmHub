@@ -1,4 +1,5 @@
-﻿using System.Text.Json;
+﻿using System.IO;
+using System.Text.Json;
 
 using PkmHub.Core;
 using PkmHub.Core.Journal;
@@ -20,7 +21,8 @@ internal sealed class JournalService
     private readonly WindowReader _reader = new();
     private readonly Dictionary<nint, ThrowWatcher> _watchers = [];
     private readonly Lock _gate = new();
-    private CancellationTokenSource? _running;
+    private int _generation;
+    private bool _running;
 
     public JournalService()
     {
@@ -45,7 +47,7 @@ internal sealed class JournalService
     /// <summary>False when Windows has no text reader for French.</summary>
     public bool CanRead => _reader.IsReady;
 
-    public bool IsRunning => _running is not null;
+    public bool IsRunning => _running;
 
     /// <summary>How many tablet windows were found at the last pass.</summary>
     public int WindowCount { get; private set; }
@@ -55,26 +57,26 @@ internal sealed class JournalService
 
     public void Start()
     {
-        if (_running is not null || !CanRead)
+        if (_running || !CanRead)
         {
             return;
         }
 
-        _running = new CancellationTokenSource();
-        _ = RunAsync(_running.Token);
+        _running = true;
+        _ = RunAsync(++_generation);
         Changed?.Invoke(this, EventArgs.Empty);
     }
 
     public void Stop()
     {
-        if (_running is null)
+        if (!_running)
         {
             return;
         }
 
-        _running.Cancel();
-        _running.Dispose();
-        _running = null;
+        // The loop sees its generation is over and ends after its pass.
+        _running = false;
+        _generation++;
         Changed?.Invoke(this, EventArgs.Empty);
     }
 
@@ -102,21 +104,12 @@ internal sealed class JournalService
         Changed?.Invoke(this, EventArgs.Empty);
     }
 
-    private async Task RunAsync(CancellationToken token)
+    private async Task RunAsync(int generation)
     {
-        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(1));
-
-        try
+        while (generation == _generation)
         {
-            do
-            {
-                await PassAsync().ConfigureAwait(false);
-            }
-            while (await timer.WaitForNextTickAsync(token).ConfigureAwait(false));
-        }
-        catch (OperationCanceledException)
-        {
-            // Stopped from the window.
+            await PassAsync().ConfigureAwait(false);
+            await Task.Delay(TimeSpan.FromSeconds(1)).ConfigureAwait(false);
         }
     }
 

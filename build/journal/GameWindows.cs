@@ -36,7 +36,7 @@ internal static class GameWindows
         }
 
         _ = EnumWindows(
-            (handle, _) =>
+            (handle, parameter) =>
             {
                 if (!IsWindowVisible(handle) || IsIconic(handle))
                 {
