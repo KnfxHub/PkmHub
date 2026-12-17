@@ -1,0 +1,60 @@
+﻿# Builds the screen journal, apart from PkmHub for now (2026-12-17), and
+# leaves it in a draft release seen by the owner alone. Run by hand from the
+# Actions tab, with a version.
+#
+# The draft is never set as the latest release: PkmHub's updates read the
+# latest, and must keep finding PkmHub there.
+name: Journal
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version du journal (0.1.0)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  journal:
+    runs-on: windows-latest
+
+    env:
+      VERSION: ${{ inputs.version }}
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Test
+        run: dotnet test tests/PkmHub.Tests --configuration Release --nologo --filter "FullyQualifiedName~Journal"
+
+      - name: Publish
+        shell: pwsh
+        run: >
+          dotnet publish build/journal
+          --configuration Release
+          --runtime win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          "-p:Version=$env:VERSION"
+          --output publication
+          --nologo
+
+      - name: Draft release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "journal-v$env:VERSION" `
+            publication/PkmJournal.exe `
+            --draft `
+            --latest=false `
+            --target $env:GITHUB_SHA `
+            --title "Journal $env:VERSION (test)" `
+            --notes "Journal des captures, à part de PkmHub. Brouillon de test : ne pas publier."
