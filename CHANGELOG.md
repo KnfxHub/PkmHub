@@ -6,9 +6,14 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [1.1.14] - 2026-12-17
 
+### Added
+
+- Devices: a pencil beside each tablet gives it a name of your choice.
+
 ### Changed
 
-- Settings: "When PkmHub starts" and PokeMMO on PC share one card; "Launch PokeMMO" and the padlock sit on one line.
+- Settings: "When PkmHub starts" and PokeMMO on PC share one card.
+- Window placement: two columns, PokeMMO on PC on the left (padlock, move and size arrows, its own step) and the tablets on the right as before; the Settings tab widens to show them.
 
 ## [1.1.13] - 2026-12-17
 

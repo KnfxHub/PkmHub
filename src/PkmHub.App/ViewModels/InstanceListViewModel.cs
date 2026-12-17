@@ -2374,6 +2374,38 @@ public sealed partial class InstanceListViewModel : ObservableObject
         row.IsSizeLocked = locking;
     }
 
+    /// <summary>
+    /// The pencil on a phone's line: a name of the player's own, in place
+    /// of "samsung SM-X130 (1)" (2026-12-17). Empty gives back the model's.
+    /// </summary>
+    [RelayCommand]
+    private async Task RenameDeviceAsync(DeviceGroupViewModel? device)
+    {
+        if (device is null)
+        {
+            return;
+        }
+
+        if (_dialogs.PromptText(
+                Strings.Get("RenameDeviceQuestion"),
+                device.Name,
+                Strings.Get("RenameDeviceTitle"),
+                Strings.Get("RenameDeviceDetails"),
+                Strings.Get("RenameDeviceAccept")) is not { } typed)
+        {
+            return;
+        }
+
+        await _launcher.RenameDeviceAsync(device.DeviceId, typed).ConfigureAwait(true);
+
+        if (!string.IsNullOrWhiteSpace(typed))
+        {
+            device.Name = typed.Trim();
+        }
+
+        await RefreshAsync().ConfigureAwait(true);
+    }
+
     /// <summary>The screen button on a phone's line: its real screen in a window.</summary>
     [RelayCommand]
     private async Task MirrorDeviceAsync(DeviceGroupViewModel? device)

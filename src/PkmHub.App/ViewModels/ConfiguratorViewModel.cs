@@ -908,6 +908,7 @@ public sealed partial class ConfiguratorViewModel : ObservableObject
             SharpImage = settings.SharpImage;
             FreeWindowShape = settings.FreeWindowShape;
             NudgeStep = Math.Clamp(settings.NudgeStep, 2, 16);
+            PcGameStep = Math.Clamp(settings.PcGameStep, 2, 16);
             ResizeStep = Math.Clamp(settings.ResizeStep, 2, 16);
             Guides.Restore(settings.GuidesDone, settings.GuideDone);
             Berries.Restore(settings.Berries, settings.BerryFavorites);
@@ -1285,6 +1286,52 @@ public sealed partial class ConfiguratorViewModel : ObservableObject
 
         _ = SaveAsync(s => s.NudgeStep = Math.Clamp(value, 2, 16));
     }
+
+    /// <summary>One step of the PC game's own arrows, apart from the tablets' (2026-12-17).</summary>
+    [ObservableProperty]
+    private int _pcGameStep = 10;
+
+    partial void OnPcGameStepChanged(int value)
+    {
+        if (_loading)
+        {
+            return;
+        }
+
+        _ = SaveAsync(s => s.PcGameStep = Math.Clamp(value, 2, 16));
+    }
+
+    private async Task ShiftPcGameAsync(int dx, int dy, int dw, int dh)
+    {
+        if (await _launcher.ShiftPcGameAsync(dx, dy, dw, dh).ConfigureAwait(true) == GameLauncher.PcGameResult.NotOpen)
+        {
+            Instances.ShowBanner(Strings.Get("PcGameNotOpen"));
+        }
+    }
+
+    [RelayCommand]
+    private Task PcGameUpAsync() => ShiftPcGameAsync(0, -PcGameStep, 0, 0);
+
+    [RelayCommand]
+    private Task PcGameDownAsync() => ShiftPcGameAsync(0, PcGameStep, 0, 0);
+
+    [RelayCommand]
+    private Task PcGameLeftAsync() => ShiftPcGameAsync(-PcGameStep, 0, 0, 0);
+
+    [RelayCommand]
+    private Task PcGameRightAsync() => ShiftPcGameAsync(PcGameStep, 0, 0, 0);
+
+    [RelayCommand]
+    private Task PcGameWiderAsync() => ShiftPcGameAsync(0, 0, PcGameStep, 0);
+
+    [RelayCommand]
+    private Task PcGameNarrowerAsync() => ShiftPcGameAsync(0, 0, -PcGameStep, 0);
+
+    [RelayCommand]
+    private Task PcGameTallerAsync() => ShiftPcGameAsync(0, 0, 0, PcGameStep);
+
+    [RelayCommand]
+    private Task PcGameShorterAsync() => ShiftPcGameAsync(0, 0, 0, -PcGameStep);
 
     [RelayCommand]
     private Task NudgeUpAsync() => NudgeAsync(0, -NudgeStep);

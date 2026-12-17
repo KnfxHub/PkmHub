@@ -4929,6 +4929,56 @@ public sealed partial class GameLauncher : IAsyncDisposable
         }
     }
 
+    /// <summary>
+    /// Moves the PC game by (dx, dy) and stretches its right and bottom
+    /// edges by (dw, dh), from its own arrows (2026-12-17). Padlocked, it
+    /// is kept at its new place. A maximized game is left as it is.
+    /// </summary>
+    public async Task<PcGameResult> ShiftPcGameAsync(int dx, int dy, int dw, int dh)
+    {
+        ScreenRect? moved = null;
+        var open = false;
+
+        await OnUiAsync(() =>
+        {
+            var handle = FindPcGameWindow();
+            var controller = _windows.Controller;
+
+            if (handle == 0 || controller.GetWindowRect(handle) is not { } rect)
+            {
+                return;
+            }
+
+            open = true;
+
+            if (controller.IsZoomed(handle))
+            {
+                return;
+            }
+
+            var target = new ScreenRect(
+                rect.X + dx,
+                rect.Y + dy,
+                Math.Max(320, rect.Width + dw),
+                Math.Max(240, rect.Height + dh));
+            controller.MoveWindow(handle, target);
+            moved = target;
+        }).ConfigureAwait(false);
+
+        if (!open)
+        {
+            return PcGameResult.NotOpen;
+        }
+
+        if (moved is { } kept && _pcLocked)
+        {
+            await KeepPcGameAtAsync(kept).ConfigureAwait(false);
+            PcGamePlaceChanged?.Invoke(this, EventArgs.Empty);
+        }
+
+        return PcGameResult.Done;
+    }
+
     /// <summary>Keeps the PC game where it is now, as the player put it.</summary>
     public async Task<PcGameResult> RememberPcGameAsync()
     {
@@ -5354,6 +5404,13 @@ public sealed partial class GameLauncher : IAsyncDisposable
         await Task.Delay(TimeSpan.FromSeconds(1.5)).ConfigureAwait(false);
         await DarkenIfLitAsync(deviceId).ConfigureAwait(false);
     }
+
+    /// <summary>
+    /// Gives a tablet the player's own name, shown everywhere in PkmHub;
+    /// empty gives back the model's (2026-12-17).
+    /// </summary>
+    public Task RenameDeviceAsync(string deviceId, string? name, CancellationToken cancellationToken = default) =>
+        _registry.RenameAsync(deviceId, name, cancellationToken);
 
     /// <summary>The tablets whose on-screen keyboard was put away in this run.</summary>
     private readonly System.Collections.Concurrent.ConcurrentDictionary<string, byte> _keyboardHidden = new(StringComparer.Ordinal);

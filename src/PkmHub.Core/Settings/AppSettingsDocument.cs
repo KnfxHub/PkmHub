@@ -253,6 +253,9 @@ public sealed class AppSettingsDocument
     /// <summary>Pixels per click of the arrows that move the windows, 2 to 16.</summary>
     public int NudgeStep { get; set; } = 10;
 
+    /// <summary>One step of the PC game's own arrows, move and size, in pixels (2026-12-17).</summary>
+    public int PcGameStep { get; set; } = 10;
+
     /// <summary>One step of the resize arrows, in pixels.</summary>
     public int ResizeStep { get; set; } = 10;
 

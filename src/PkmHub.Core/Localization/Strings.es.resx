@@ -3177,4 +3177,40 @@ Un teléfono ya vinculado por Wi-Fi vuelve solo.</value>
   <data name="PcGameSubheading" xml:space="preserve">
     <value>PokeMMO en PC</value>
   </data>
+  <data name="RenameDeviceTip" xml:space="preserve">
+    <value>Renombrar esta tableta</value>
+  </data>
+  <data name="RenameDeviceTitle" xml:space="preserve">
+    <value>Renombrar la tableta</value>
+  </data>
+  <data name="RenameDeviceQuestion" xml:space="preserve">
+    <value>Nombre de la tableta:</value>
+  </data>
+  <data name="RenameDeviceDetails" xml:space="preserve">
+    <value>Este nombre se muestra en todo PkmHub. Déjalo vacío para recuperar el nombre original.</value>
+  </data>
+  <data name="RenameDeviceAccept" xml:space="preserve">
+    <value>Renombrar</value>
+  </data>
+  <data name="PlacePcColumn" xml:space="preserve">
+    <value>PokeMMO en PC</value>
+  </data>
+  <data name="PlaceTabletsColumn" xml:space="preserve">
+    <value>Tabletas</value>
+  </data>
+  <data name="PcGameMoveLabel" xml:space="preserve">
+    <value>Mover</value>
+  </data>
+  <data name="PcGameSizeLabel" xml:space="preserve">
+    <value>Tamaño</value>
+  </data>
+  <data name="PcGameMoveTip" xml:space="preserve">
+    <value>Mueve PokeMMO en PC un paso</value>
+  </data>
+  <data name="PcGameSizeTip" xml:space="preserve">
+    <value>← → mueven el borde derecho de PokeMMO en PC, ↑ ↓ el borde inferior, un paso</value>
+  </data>
+  <data name="PcGameStepTip" xml:space="preserve">
+    <value>El paso de las flechas de PokeMMO en PC, aparte del de las tabletas</value>
+  </data>
 </root>

@@ -120,6 +120,23 @@
                              Style="{StaticResource DeviceHeader}" VerticalAlignment="Center"
                              ToolTip="{Binding Device.StatusText}" />
 
+                  <!-- A name of the player's own (2026-12-17). -->
+                  <Button Style="{StaticResource IconButton}" Margin="6,0,0,0" VerticalAlignment="Center"
+                        ToolTip="{loc:T RenameDeviceTip}"
+                        Command="{Binding DataContext.RenameDeviceCommand,
+                                          RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        CommandParameter="{Binding Device}">
+                    <Path Data="M 10,2.5 L 12.5,5 L 5,12.5 H 2.5 V 10 Z M 8.5,4 L 11,6.5"
+                        Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                        StrokeThickness="1.2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                    <Button.Visibility>
+                      <MultiBinding Converter="{StaticResource AllTrue}">
+                        <Binding Path="ShowActions" RelativeSource="{RelativeSource AncestorType=UserControl}" />
+                        <Binding Path="IsFirstOfDevice" />
+                      </MultiBinding>
+                    </Button.Visibility>
+                  </Button>
+
                   <!-- The device's real screen in a window of its own. -->
                   <Button Style="{StaticResource IconButton}" Margin="8,0,0,0" VerticalAlignment="Center"
                         ToolTip="{loc:T DeviceScreenTip}"

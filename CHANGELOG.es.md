@@ -6,9 +6,14 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [1.1.14] - 2026-12-17
 
+### Añadido
+
+- Dispositivos: un lápiz junto a cada tableta permite darle el nombre que quieras.
+
 ### Cambiado
 
-- Ajustes: «Al iniciar PkmHub» y PokeMMO en PC comparten un solo recuadro; «Abrir PokeMMO» y el candado están en la misma línea.
+- Ajustes: «Al iniciar PkmHub» y PokeMMO en PC comparten un solo recuadro.
+- Colocación de ventanas: dos columnas, PokeMMO en PC a la izquierda (candado, flechas de movimiento y tamaño, paso propio) y las tabletas a la derecha como antes; la pestaña Ajustes se ensancha para mostrarlas.
 
 ## [1.1.13] - 2026-12-17
 
