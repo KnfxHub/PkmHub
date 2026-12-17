@@ -163,17 +163,16 @@ internal sealed class JournalService
                     var (level, levelRead) = await _reader.ReadZoneAsync(image, LevelCorner, Ink.Light).ConfigureAwait(false);
                     zones.Add(levelRead);
                     lines.AddRange(level.Select(l => l with { Text = "[niveau] " + l.Text }));
-                    cells = [];
+                    var boxes = place.Tops
+                        .Select(top => new Zone(SheetLayout.CellLeft, top - (place.RowHeight * 0.3), SheetLayout.CellRight, top + (place.RowHeight * 0.75)))
+                        .ToList();
+                    var (texts, cellsRead) = await _reader.ReadCellsAsync(image, boxes).ConfigureAwait(false);
+                    cells = texts;
+                    zones.Add(cellsRead);
 
-                    for (var i = 0; i < place.Tops.Count; i++)
+                    for (var i = 0; i < texts.Count; i++)
                     {
-                        var top = place.Tops[i];
-                        var cell = new Zone(SheetLayout.CellLeft, top - (place.RowHeight * 0.3), SheetLayout.CellRight, top + (place.RowHeight * 0.75));
-                        var (read, cellRead) = await _reader.ReadZoneAsync(image, cell, Ink.Dark).ConfigureAwait(false);
-                        var text = string.Join(' ', read.Select(l => l.Text));
-                        cells.Add(text);
-                        zones.Add(cellRead);
-                        lines.Add(new ReadLine(FormattableString.Invariant($"[{place.Page} case {i + 1}] {text}"), top, SheetLayout.CellLeft));
+                        lines.Add(new ReadLine(FormattableString.Invariant($"[{place.Page} case {i + 1}] {texts[i]}"), place.Tops[i], SheetLayout.CellLeft));
                     }
 
                 }

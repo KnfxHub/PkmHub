@@ -45,7 +45,7 @@ public static partial class ScreenText
         {
             digits.Append(c switch
             {
-                'O' or 'o' => '0',
+                'O' or 'o' or 'D' => '0',
                 'l' or 'I' or '|' or 'i' => '1',
                 'S' or 's' => '5',
                 'B' or 'b' => '8',
