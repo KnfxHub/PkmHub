@@ -190,6 +190,7 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
         foreach (var call in Calls.Where(c => c.Kind == kind).ToList())
         {
             Calls.Remove(call);
+            Unannounce(call);
         }
 
         Save();
@@ -317,18 +318,46 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
         Save();
     }
 
-    /// <summary>The tab opened: what came is seen.</summary>
-    public void MarkSeen() => Unseen = 0;
+    /// <summary>The callouts on the badge, one by one, so one gone from the game leaves it too.</summary>
+    private readonly HashSet<ulong> _unseenIds = [];
 
-    /// <summary>One notice put away with a right click: one callout fewer on the badge.</summary>
-    public void MarkOneSeen() => Unseen = Math.Max(0, Unseen - 1);
+    /// <summary>The tab opened: what came is seen.</summary>
+    public void MarkSeen()
+    {
+        _unseenIds.Clear();
+        Unseen = 0;
+    }
+
+    /// <summary>One notice put away with a right click: that callout off the badge.</summary>
+    public void MarkOneSeen(ulong id)
+    {
+        _unseenIds.Remove(id);
+        Unseen = _unseenIds.Count;
+    }
+
+    /// <summary>
+    /// A callout gone, despawned or taken back by the site: off the badge,
+    /// and its notice off the screen if it is still there (2026-12-17).
+    /// </summary>
+    private void Unannounce(SwarmCall call)
+    {
+        if (_unseenIds.Remove(call.Post.Id))
+        {
+            Unseen = _unseenIds.Count;
+        }
+
+        CalloutGone?.Invoke(call.Post.Id);
+    }
+
+    /// <summary>A callout gone from the game or taken back: its notice goes too.</summary>
+    public event Action<ulong>? CalloutGone;
 
     /// <summary>
     /// A new callout, for a notice on screen: its kind ("Essaim"), then
     /// "Morphéo · Route 210 · Sinnoh". Raised once per callout, after the
     /// twins are merged, never on the first read.
     /// </summary>
-    public event Action<string, string>? CalloutArrived;
+    public event Action<ulong, string, string>? CalloutArrived;
 
     /// <summary>Places already said to have no French name, so each is said once a session.</summary>
     private readonly HashSet<string> _untranslated = new(StringComparer.OrdinalIgnoreCase);
@@ -422,6 +451,7 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
                     {
                         _gone.Add(withdrawn.Post.Id);
                         Calls.Remove(withdrawn);
+                        Unannounce(withdrawn);
                     }
 
                     foreach (var post in posts)
@@ -461,6 +491,7 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
             {
                 _gone.Add(replaced.Post.Id);
                 Calls.Remove(replaced);
+                Unannounce(replaced);
             }
 
             // The same callout posted twice (a short line and a card): one kept, with the end time either gives.
@@ -480,9 +511,10 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
             }
 
             // Newest first across the two topics, at most 60, those gone from the game left out.
-            foreach (var over in Calls.Where(c => c.IsOver))
+            foreach (var over in Calls.Where(c => c.IsOver).ToList())
             {
                 _gone.Add(over.Post.Id);
+                Unannounce(over);
             }
 
             var ordered = Calls.Where(c => !c.IsOver).OrderByDescending(c => c.Post.Id).Take(60).ToList();
@@ -500,12 +532,17 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
 
             if (fresh > 0)
             {
-                Unseen += fresh;
+                foreach (var call in news)
+                {
+                    _unseenIds.Add(call.Post.Id);
+                }
+
+                Unseen = _unseenIds.Count;
 
                 // Oldest first, so the newest ends at the bottom of the stack, as the berries' do.
                 foreach (var call in Enumerable.Reverse(news))
                 {
-                    CalloutArrived?.Invoke(call.Kind, call.HasWhere ? call.Pokemon + " · " + call.Where : call.Pokemon);
+                    CalloutArrived?.Invoke(call.Post.Id, call.Kind, call.HasWhere ? call.Pokemon + " · " + call.Where : call.Pokemon);
                 }
 
                 if (SoundOn)
@@ -548,6 +585,7 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
         {
             _gone.Add(call.Post.Id);
             Calls.Remove(call);
+            Unannounce(call);
         }
 
         OnPropertyChanged(nameof(HasCalls));

@@ -47,7 +47,8 @@ internal static class BerryToast
     /// settings, and once for several callouts).
     /// </param>
     /// <param name="onDismiss">On a right click: the notice is put away as read.</param>
-    public static void Show(string title, string text, Action? onClick = null, bool sound = true, Action? onDismiss = null)
+    /// <returns>Takes the notice off the screen, if it is still there.</returns>
+    public static Action Show(string title, string text, Action? onClick = null, bool sound = true, Action? onDismiss = null)
     {
         var surface = Application.Current.TryFindResource("SurfaceBrush") as Brush ?? new SolidColorBrush(Color.FromRgb(0x22, 0x24, 0x28));
         var border = Application.Current.TryFindResource("AccentBrush") as Brush ?? Brushes.SteelBlue;
@@ -134,6 +135,7 @@ internal static class BerryToast
             window.BeginAnimation(UIElement.OpacityProperty, fade);
         };
         timer.Start();
+        return Close;
     }
 
     /// <summary>Stacks the notices upward from the bottom right corner.</summary>

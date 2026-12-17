@@ -127,10 +127,21 @@ public partial class ConfiguratorWindow : Window
 
         // The berries' clock: their cooldowns, and a notice when one comes due,
         // whether this window shows or not.
-        _viewModel.Berries.Notify += (title, text) => BerryToast.Show(title, text, ShowBerries);
+        _viewModel.Berries.Notify += (title, text) => _ = BerryToast.Show(title, text, ShowBerries);
 
         // A new swarm, alpha or pheno: a notice too, without a second sound.
-        _swarms.CalloutArrived += (kind, text) => BerryToast.Show(kind, text, ShowEvent, sound: false, onDismiss: _swarms.MarkOneSeen);
+        // Each Event notice kept by its callout, so one gone from the game
+        // (despawned, or taken back by the site) leaves the screen too.
+        Dictionary<ulong, Action> notices = [];
+        _swarms.CalloutArrived += (id, kind, text) =>
+            notices[id] = BerryToast.Show(kind, text, ShowEvent, sound: false, onDismiss: () => _swarms.MarkOneSeen(id));
+        _swarms.CalloutGone += id =>
+        {
+            if (notices.Remove(id, out var close))
+            {
+                close();
+            }
+        };
         var berryClock = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
         berryClock.Tick += (_, _) => TickBerries();
         berryClock.Start();

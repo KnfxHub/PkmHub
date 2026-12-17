@@ -4,6 +4,12 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.17] - 2026-12-17
+
+### Changed
+
+- Event: when a swarm or an alpha is gone (over, or taken back by the site), its unread notification goes too, from the screen and from the counter.
+
 ## [1.1.16] - 2026-12-17
 
 ### Changed

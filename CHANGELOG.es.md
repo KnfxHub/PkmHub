@@ -4,6 +4,12 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.17] - 2026-12-17
+
+### Cambiado
+
+- Event: cuando un enjambre o un alfa desaparece (terminado, o retirado por el sitio), su notificación sin leer desaparece también, de la pantalla y del contador.
+
 ## [1.1.16] - 2026-12-17
 
 ### Cambiado
