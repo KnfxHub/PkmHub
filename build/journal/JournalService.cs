@@ -26,6 +26,7 @@ internal sealed class JournalService
 
     private readonly WindowReader _reader = new();
     private readonly Dictionary<nint, ThrowWatcher> _watchers = [];
+    private readonly Dictionary<nint, string> _sheetSeen = [];
     private readonly Lock _gate = new();
     private int _generation;
     private bool _running;
@@ -232,23 +233,18 @@ internal sealed class JournalService
 
             var level = SheetReader.ReadLevel(all);
 
-            // The boxes read one by one first; the whole window's lines when
-            // they happened to carry the values.
-            var summary = place?.Page == SheetPage.Summary && cells is not null ? SheetReader.SummaryFromCells(cells) : null;
-
-            if (summary is { } fromCells)
+            // A page is kept once it was read the same twice in a row: one
+            // bad reading made a trainer called "Kh'*Oiteol" (2026-12-17).
+            if (place?.Page == SheetPage.Summary && cells is not null
+                && SheetReader.SummaryFromCells(cells) is { } summary
+                && IsName(summary.Sheet.Trainer) && IsName(summary.Sheet.Nature)
+                && Confirmed(window.Handle, FormattableString.Invariant($"S|{level}|{summary.Sheet.Nature}|{summary.Sheet.Trainer}")))
             {
-                changed |= JournalBook.AddSummary(Document, window.Key, fromCells.Name, level, fromCells.Sheet, now);
+                changed |= JournalBook.AddSummary(Document, window.Key, summary.Name, level, summary.Sheet, now);
             }
-            else if (SheetReader.ReadSummary(all) is { } fromLines)
-            {
-                changed |= JournalBook.AddSummary(Document, window.Key, SheetReader.ReadName(all), level, fromLines, now);
-            }
-
-            var ivs = (place?.Page == SheetPage.Ivs && cells is not null ? SheetReader.IvsFromCells(cells) : null)
-                ?? SheetReader.ReadIvs(all);
-
-            if (ivs is not null)
+            else if (place?.Page == SheetPage.Ivs && cells is not null
+                && SheetReader.IvsFromCells(cells) is { } ivs
+                && Confirmed(window.Handle, FormattableString.Invariant($"I|{level}|{string.Join(',', ivs.ToArray())}")))
             {
                 changed |= JournalBook.AddIvs(Document, window.Key, null, level, ivs, now);
             }
@@ -256,6 +252,22 @@ internal sealed class JournalService
 
         return changed;
     }
+
+    // True the second time running the same page is read on this window.
+    private bool Confirmed(nint handle, string reading)
+    {
+        if (_sheetSeen.TryGetValue(handle, out var before) && before == reading)
+        {
+            return true;
+        }
+
+        _sheetSeen[handle] = reading;
+        return false;
+    }
+
+    // A trainer's name or a nature: letters and digits only, as the game allows.
+    private static bool IsName(string text) =>
+        text.Length is >= 3 and <= 16 && text.All(char.IsLetterOrDigit);
 
     private void Save()
     {

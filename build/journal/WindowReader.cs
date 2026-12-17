@@ -60,15 +60,25 @@ internal sealed class WindowReader
         var pixels = new byte[width * height * 4];
         Array.Fill(pixels, (byte)255);
 
+        // A pale box: only what lies inside it is text. The game's olive
+        // background around it read as black, and framed the digits in a
+        // thick border the reader could not see through (2026-12-17).
+        var (bx0, by0, bx1, by1) = ink == Ink.Dark ? PaleBox(image, x0, y0, x1, y1) : (x0, y0, x1, y1);
+
         for (var y = y0; y < y1; y++)
         {
             for (var x = x0; x < x1; x++)
             {
+                if (x < bx0 || x >= bx1 || y < by0 || y >= by1)
+                {
+                    continue;
+                }
+
                 var at = ((y * image.Width) + x) * 4;
                 int b = image.Pixels[at], g = image.Pixels[at + 1], r = image.Pixels[at + 2];
                 var light = ((r * 299) + (g * 587) + (b * 114)) / 1000;
                 var colour = Math.Max(r, Math.Max(g, b)) - Math.Min(r, Math.Min(g, b));
-                var text = ink == Ink.Light ? light >= 175 && colour <= 60 : light < 150 || colour > 70;
+                var text = ink == Ink.Light ? light >= 175 && colour <= 60 : !IsPale(r, g, b);
 
                 if (!text)
                 {
@@ -112,6 +122,47 @@ internal sealed class WindowReader
             .ToList();
 
         return (Rows(words, image.Width, image.Height), read);
+    }
+
+    // The box's light grey: bright and nearly without colour.
+    private static bool IsPale(int r, int g, int b)
+    {
+        var light = ((r * 299) + (g * 587) + (b * 114)) / 1000;
+        var colour = Math.Max(r, Math.Max(g, b)) - Math.Min(r, Math.Min(g, b));
+        return light >= 185 && colour <= 40;
+    }
+
+    // The rows and columns mostly pale in the zone: the box, a little
+    // inside its rounded edge.
+    private static (int X0, int Y0, int X1, int Y1) PaleBox(WindowImage image, int x0, int y0, int x1, int y1)
+    {
+        bool Pale(int x, int y)
+        {
+            var at = ((y * image.Width) + x) * 4;
+            return IsPale(image.Pixels[at + 2], image.Pixels[at + 1], image.Pixels[at]);
+        }
+
+        var rows = Enumerable.Range(y0, y1 - y0)
+            .Where(y => Enumerable.Range(x0, x1 - x0).Count(x => Pale(x, y)) > (x1 - x0) * 0.4)
+            .ToList();
+
+        if (rows.Count == 0)
+        {
+            return (x0, y0, x1, y1);
+        }
+
+        int top = rows.Min(), bottom = rows.Max() + 1;
+        var columns = Enumerable.Range(x0, x1 - x0)
+            .Where(x => Enumerable.Range(top, bottom - top).Count(y => Pale(x, y)) > (bottom - top) * 0.4)
+            .ToList();
+
+        if (columns.Count == 0)
+        {
+            return (x0, top, x1, bottom);
+        }
+
+        const int Inset = 3;
+        return (columns.Min() + Inset, top + Inset, columns.Max() + 1 - Inset, bottom - Inset);
     }
 
     // The reader may cut a label from its value when they stand far apart,
