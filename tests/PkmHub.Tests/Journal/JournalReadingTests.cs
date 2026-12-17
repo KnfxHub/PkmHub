@@ -157,6 +157,7 @@ public class JournalReadingTests
         JournalBook.AddThrow(document, "a", new ThrowResult(ThrowOutcome.Escaped, null));
 
         var boxes = JournalBook.Boxes(tally);
+        Assert.Equal(25, document.Catches.Count);
         Assert.Equal(26, tally.Throws);
         Assert.Equal(25, tally.Caught);
         Assert.Equal(2, boxes.FullBoxes);

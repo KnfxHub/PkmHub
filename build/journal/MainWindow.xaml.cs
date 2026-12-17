@@ -14,11 +14,14 @@ namespace PkmHub.Journal;
 
 /// <summary>A tablet's card: its balls, its catches and its boxes.</summary>
 internal sealed record TabletView(
-    string Key, string Name, string Serial, string Balls, string Catches, string Rate, string Box, string BoxDetail, Brush BoxBrush, int StartFilled);
+    string Key, string Name, string Serial, string Balls, string Catches, string Rate, string Species, string Box, string BoxDetail, Brush BoxBrush, int StartFilled);
+
+/// <summary>A line of the catches: when, on which tablet, what.</summary>
+internal sealed record CatchView(string Time, string Tablet, string Species);
 
 /// <summary>A line of the table: one Pokémon whose pages were read.</summary>
 internal sealed record RecordView(
-    string Tablet, string Species, int? Level, string Nature, int? Hp, int? Attack, int? Defense, int? SpAttack, int? SpDefense, int? Speed, int? Total, string Time);
+    string Tablet, string Species, int? Level, string Nature, int? Hp, int? Attack, int? Defense, int? SpAttack, int? SpDefense, int? Speed, int? Total);
 
 /// <summary>The journal's only window: start, pause, and what was counted.</summary>
 public partial class MainWindow : Window
@@ -46,6 +49,8 @@ public partial class MainWindow : Window
 
         List<TabletView> tablets;
         List<RecordView> records;
+        List<CatchView> catches;
+        string totals;
         string seen;
 
         lock (_journal.Gate)
@@ -56,6 +61,23 @@ public partial class MainWindow : Window
                 .ToDictionary(g => g.Key, g => g.Last().Trainer!, StringComparer.Ordinal);
 
             tablets = [.. _journal.Document.Tallies.Select(t => Card(t, trainers.GetValueOrDefault(t.Key)))];
+            catches = [.. _journal.Document.Catches
+                .AsEnumerable()
+                .Reverse()
+                .Select(c => new CatchView(
+                    c.At.ToString("dd/MM HH:mm", French),
+                    trainers.GetValueOrDefault(c.Key) ?? TabletName(c.Key),
+                    c.Species))];
+
+            var bySpecies = _journal.Document.Catches
+                .GroupBy(c => c.Species, StringComparer.OrdinalIgnoreCase)
+                .OrderByDescending(g => g.Count())
+                .Select(g => string.Create(French, $"{g.Count()} {g.Key}"))
+                .ToList();
+            totals = bySpecies.Count == 0
+                ? "Aucune capture pour l'instant."
+                : string.Create(French, $"Total : {_journal.Document.Catches.Count} capture(s), ") + string.Join(", ", bySpecies);
+
             records = [.. _journal.Document.Records
                 .OrderByDescending(r => r.Total ?? -1)
                 .Select(r => Line(r, trainers.GetValueOrDefault(r.Key)))];
@@ -83,6 +105,8 @@ public partial class MainWindow : Window
 
         NoTablet.Visibility = tablets.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         Records.ItemsSource = records;
+        Catches.ItemsSource = catches;
+        CatchTotals.Text = totals;
 
         if (!Seen.IsKeyboardFocusWithin)
         {
@@ -99,23 +123,30 @@ public partial class MainWindow : Window
             ? "Les 11 boîtes sont pleines"
             : string.Create(French, $"Boîte {boxes.CurrentBox}/{BoxFill.BoxCount} · {boxes.InCurrentBox}/{BoxFill.PerBox}");
         var detail = string.Create(French, $"{boxes.FullBoxes} boîte(s) pleine(s) · {boxes.Left} place(s) libre(s)");
-        var serial = tally.Key.Length > 6 ? "…" + tally.Key[^6..] : tally.Key;
+        var serial = TabletName(tally.Key);
+        var species = tally.BySpecies.Count == 0
+            ? string.Empty
+            : string.Join(", ", tally.BySpecies.OrderByDescending(p => p.Value).Select(p => string.Create(French, $"{p.Key} ×{p.Value}")));
         var brush = boxes.IsFull || boxes.Left < BoxFill.PerBox
             ? (Brush)Application.Current.FindResource("Accent")
             : (Brush)Application.Current.FindResource("Text");
 
         return new TabletView(
             tally.Key,
-            trainer ?? "Tablette " + serial,
-            trainer is null ? "Ouvre la fiche d'un Pokémon pour voir son DO" : serial,
+            trainer ?? serial,
+            trainer is null ? "DO inconnu : ouvre la fiche d'un Pokémon" : serial,
             string.Create(French, $"Balls lancées : {tally.Throws}"),
             string.Create(French, $"Captures : {tally.Caught}"),
             rate + perCatch,
+            species,
             box,
             detail,
             brush,
             tally.StartFilled);
     }
+
+    /// <summary>A tablet named by the end of its serial, until its DO is known.</summary>
+    private static string TabletName(string key) => "Tablette " + (key.Length > 6 ? "…" + key[^6..] : key);
 
     private static RecordView Line(CaughtRecord record, string? trainer)
     {
@@ -126,8 +157,7 @@ public partial class MainWindow : Window
             record.Level,
             record.Nature ?? "?",
             ivs?[0], ivs?[1], ivs?[2], ivs?[3], ivs?[4], ivs?[5],
-            record.Total,
-            record.At.ToString("dd/MM HH:mm", French));
+            record.Total);
     }
 
     private void OnStart(object sender, RoutedEventArgs e)
@@ -168,11 +198,11 @@ public partial class MainWindow : Window
             return;
         }
 
-        var csv = new StringBuilder("Tablette;Pokémon;Niveau;Nature;PV;Att;Déf;A.Spé;D.Spé;Vit;Total;Heure\r\n");
+        var csv = new StringBuilder("Tablette;Pokémon;Niveau;Nature;PV;Att;Déf;A.Spé;D.Spé;Vit;Total\r\n");
 
         foreach (RecordView r in Records.Items)
         {
-            csv.AppendJoin(';', r.Tablet, r.Species, r.Level, r.Nature, r.Hp, r.Attack, r.Defense, r.SpAttack, r.SpDefense, r.Speed, r.Total, r.Time).Append("\r\n");
+            csv.AppendJoin(';', r.Tablet, r.Species, r.Level, r.Nature, r.Hp, r.Attack, r.Defense, r.SpAttack, r.SpDefense, r.Speed, r.Total).Append("\r\n");
         }
 
         // With its BOM, so Excel reads the accents.

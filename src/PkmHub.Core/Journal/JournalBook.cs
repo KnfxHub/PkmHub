@@ -11,6 +11,20 @@ public sealed class JournalDocument
 
     /// <summary>Each Pokémon whose pages were read.</summary>
     public List<CaughtRecord> Records { get; set; } = [];
+
+    /// <summary>Each catch, in order: when, on which tablet, what (2026-12-17).</summary>
+    public List<CatchEntry> Catches { get; set; } = [];
+}
+
+/// <summary>One catch: when, on which tablet, and which Pokémon.</summary>
+public sealed class CatchEntry
+{
+    public DateTimeOffset At { get; set; }
+
+    /// <summary>The tablet's key.</summary>
+    public string Key { get; set; } = string.Empty;
+
+    public string Species { get; set; } = string.Empty;
 }
 
 /// <summary>One tablet's balls and catches since the last reset.</summary>
@@ -112,8 +126,13 @@ public static class JournalBook
     }
 
     /// <summary>A ball's ending: one throw, and one catch when it caught.</summary>
-    public static void AddThrow(JournalDocument document, string key, ThrowResult result)
+    public static void AddThrow(JournalDocument document, string key, ThrowResult result) =>
+        AddThrow(document, key, result, DateTimeOffset.Now);
+
+    /// <summary>A ball's ending at this time: one throw, and one catch when it caught.</summary>
+    public static void AddThrow(JournalDocument document, string key, ThrowResult result, DateTimeOffset now)
     {
+        ArgumentNullException.ThrowIfNull(document);
         ArgumentNullException.ThrowIfNull(result);
 
         var tally = TallyOf(document, key);
@@ -124,6 +143,7 @@ public static class JournalBook
             tally.Caught++;
             var species = result.Species ?? "?";
             tally.BySpecies[species] = tally.BySpecies.GetValueOrDefault(species) + 1;
+            document.Catches.Add(new CatchEntry { At = now, Key = key, Species = species });
         }
     }
 
@@ -221,6 +241,7 @@ public static class JournalBook
         }
 
         document.Records.Clear();
+        document.Catches.Clear();
         document.Since = now;
     }
 
