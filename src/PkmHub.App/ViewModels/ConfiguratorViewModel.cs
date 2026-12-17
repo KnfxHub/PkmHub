@@ -93,7 +93,6 @@ public sealed partial class ConfiguratorViewModel : ObservableObject
             {
                 OnPropertyChanged(nameof(PcGameKept));
                 OnPropertyChanged(nameof(PcGameLocked));
-            OnPropertyChanged(nameof(PcGameLockShownTip));
                 OnPropertyChanged(nameof(PcGameLockShownTip));
             });
     }

@@ -9,6 +9,7 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 ### Modifié
 
 - Réglages : PokeMMO PC a son propre cadre de placement (cadenas et pas, déplacer, taille ; la position gardée s'affiche au survol du cadenas), à part des tablettes ; les outils des tablettes sont centrés.
+- Capture : l'onglet garde la taille des autres tant qu'aucun Pokémon n'est choisi, s'agrandit quand les taux des Poké Balls s'affichent et se réduit à la remise à zéro.
 
 ## [1.1.14] - 2026-12-17
 

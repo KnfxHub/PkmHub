@@ -9,6 +9,7 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 ### Cambiado
 
 - Ajustes: PokeMMO en PC tiene su propio recuadro de colocación (candado y paso, mover, tamaño; la posición guardada se ve al pasar sobre el candado), aparte de las tabletas; las herramientas de las tabletas están centradas.
+- Captura: la pestaña conserva el tamaño de las demás mientras no se elige ningún Pokémon, crece cuando se ven las tasas de las Poké Balls y se reduce al restablecer.
 
 ## [1.1.14] - 2026-12-17
 

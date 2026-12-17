@@ -9,6 +9,7 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 ### Changed
 
 - Settings: PokeMMO on PC has its own placement card (padlock and step, move, size; the kept position shows when hovering the padlock), apart from the tablets; the tablets' tools are centred.
+- Capture: the tab keeps the other tabs' size while no Pokémon is chosen, grows when the Poké Balls' rates show and shrinks back on reset.
 
 ## [1.1.14] - 2026-12-17
 

@@ -55,7 +55,18 @@ public partial class ConfiguratorWindow : Window
         DataContext = viewModel;
 
         // The Capture tab: a calculator, with nothing to read or save.
-        CapturePage.DataContext = new CaptureViewModel();
+        var capture = new CaptureViewModel();
+        CapturePage.DataContext = capture;
+
+        // The Capture tab grows once a Pokémon is chosen and the balls'
+        // rates show, and shrinks back when it is reset (2026-12-17).
+        capture.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(CaptureViewModel.HasSpecies) && TabCapture.IsChecked == true)
+            {
+                FitCaptureHeight(capture.HasSpecies);
+            }
+        };
 
         // The Essaims tab: its own model, reading from the start so the sound
         // and the badge come wherever the player is in the app.
@@ -188,15 +199,7 @@ public partial class ConfiguratorWindow : Window
         {
             _captureBase ??= new Size(ActualWidth, ActualHeight);
             _heightBeforeCatalog = null;
-
-            var area = SystemParameters.WorkArea;
-            var wanted = Math.Min(Math.Min(MaxHeight, area.Height), _captureBase.Value.Height + 320);
-            Height = wanted;
-
-            if (Top + wanted > area.Bottom)
-            {
-                Top = Math.Max(area.Top, area.Bottom - wanted);
-            }
+            FitCaptureHeight(capture.HasSpecies);
         };
         TabCapture.Unchecked += (_, _) =>
         {
@@ -805,6 +808,27 @@ public partial class ConfiguratorWindow : Window
 
     /// <summary>The window's size before the Capture tab, given back on leaving it.</summary>
     private Size? _captureBase;
+
+    /// <summary>
+    /// The Capture tab's height: as the other tabs while no Pokémon is
+    /// chosen, 320 px taller once the balls' rates show.
+    /// </summary>
+    private void FitCaptureHeight(bool tall)
+    {
+        if (_captureBase is not { } size)
+        {
+            return;
+        }
+
+        var area = SystemParameters.WorkArea;
+        var wanted = Math.Min(Math.Min(MaxHeight, area.Height), size.Height + (tall ? 320 : 0));
+        Height = wanted;
+
+        if (Top + wanted > area.Bottom)
+        {
+            Top = Math.Max(area.Top, area.Bottom - wanted);
+        }
+    }
 
 
     /// <summary>
