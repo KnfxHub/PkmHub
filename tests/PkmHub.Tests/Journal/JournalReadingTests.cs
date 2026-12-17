@@ -171,6 +171,52 @@ public class JournalReadingTests
     }
 
     [Fact]
+    public void Les_libelles_lus_situent_les_cases_de_la_page_iv()
+    {
+        // What the reader saw on a real IV page: the labels, hardly any value.
+        var place = SheetLayout.Locate(
+        [
+            ("IVPV:", 0.14),
+            ("Métamorph Niv-52", 0.16),
+            ("IV Attaque:", 0.23),
+            ("IV Défense;", 0.30),
+            ("14", 0.47),
+            ("IV Vitesse;", 0.55),
+            ("Total: 114 \\", 0.63),
+            ("Que sont les IVs? o", 0.67),
+            ("Objet Tenu: Aucun", 0.76),
+        ]);
+
+        Assert.NotNull(place);
+        Assert.Equal(SheetPage.Ivs, place.Page);
+        Assert.Equal(7, place.Tops.Count);
+        Assert.InRange(place.Tops[3], 0.36, 0.42);
+        Assert.InRange(place.Tops[4], 0.44, 0.50);
+        Assert.Equal(52, SheetReader.ReadLevel(["Métamorph Niv-52"]));
+    }
+
+    [Fact]
+    public void Les_cases_lues_une_a_une_donnent_les_iv()
+    {
+        var sheet = SheetReader.IvsFromCells(["18", "31", "31", "0", "14", "20", "114 / 186"]);
+
+        Assert.NotNull(sheet);
+        Assert.Equal([18, 31, 31, 0, 14, 20], sheet.ToArray());
+        Assert.Null(SheetReader.IvsFromCells(["18", "31", "31", string.Empty, "14", "20", "114 / 186"]));
+    }
+
+    [Fact]
+    public void Les_cases_de_la_page_resume_donnent_nature_et_dresseur()
+    {
+        var place = SheetLayout.Locate([("Pokédex:", 0.14), ("Nom:", 0.22), ("Nature:", 0.30), ("DO:", 0.38)]);
+        var summary = SheetReader.SummaryFromCells(["132", "Métamorph", "Malin", "KnfxDittoIII", "125 000", "7 651"]);
+
+        Assert.Equal(SheetPage.Summary, place?.Page);
+        Assert.Equal(new SummarySheet(132, "Malin", "KnfxDittoIII"), summary?.Sheet);
+        Assert.Equal("Métamorph", summary?.Name);
+    }
+
+    [Fact]
     public void Onze_boites_pleines_font_six_cent_soixante()
     {
         var full = new BoxFill(660);

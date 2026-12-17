@@ -121,11 +121,31 @@ internal sealed class JournalService
 
         foreach (var window in windows)
         {
-            List<ReadLine> lines;
+            WindowSnapshot snapshot;
+            List<string>? cells = null;
+            SheetPlace? place = null;
 
             try
             {
-                lines = await _reader.ReadAsync(window.Handle).ConfigureAwait(false);
+                snapshot = await _reader.ReadAsync(window.Handle).ConfigureAwait(false);
+
+                // A summary or IV page: its boxes read one by one.
+                place = SheetLayout.Locate([.. snapshot.Lines.Select(l => (l.Text, l.Top))]);
+
+                if (place is not null && snapshot.Image is { } image)
+                {
+                    cells = [];
+
+                    foreach (var top in place.Tops)
+                    {
+                        cells.Add(await _reader.ReadCellAsync(
+                            image,
+                            SheetLayout.CellLeft,
+                            top - (place.RowHeight * 0.3),
+                            SheetLayout.CellRight,
+                            top + (place.RowHeight * 0.75)).ConfigureAwait(false));
+                    }
+                }
             }
             catch (Exception exception) when (exception is not OutOfMemoryException)
             {
@@ -133,7 +153,7 @@ internal sealed class JournalService
                 continue;
             }
 
-            changed |= Take(window, lines);
+            changed |= Take(window, snapshot.Lines, place, cells);
         }
 
         foreach (var gone in _watchers.Keys.Where(h => windows.All(w => w.Handle != h)).ToList())
@@ -153,7 +173,7 @@ internal sealed class JournalService
     }
 
     // What one window's reading adds: a ball's ending, a summary page, an IV page.
-    private bool Take(GameWindow window, List<ReadLine> lines)
+    private bool Take(GameWindow window, List<ReadLine> lines, SheetPlace? place, List<string>? cells)
     {
         var all = lines.Select(l => l.Text).ToList();
         var box = lines.Where(l => l.Top >= BattleBoxTop).Select(l => l.Text).ToList();
@@ -168,7 +188,10 @@ internal sealed class JournalService
 
         lock (_gate)
         {
-            LastRead[window.Key] = lines;
+            LastRead[window.Key] = cells is null || place is null
+                ? lines
+                : [.. lines, .. cells.Select((c, i) => new ReadLine(
+                    FormattableString.Invariant($"[{place.Page} case {i + 1}] {c}"), place.Tops[i], SheetLayout.CellLeft))];
 
             if (watcher.Next(box) is { } ending)
             {
@@ -178,12 +201,23 @@ internal sealed class JournalService
 
             var level = SheetReader.ReadLevel(all);
 
-            if (SheetReader.ReadSummary(all) is { } summary)
+            // The boxes read one by one first; the whole window's lines when
+            // they happened to carry the values.
+            var summary = place?.Page == SheetPage.Summary && cells is not null ? SheetReader.SummaryFromCells(cells) : null;
+
+            if (summary is { } fromCells)
             {
-                changed |= JournalBook.AddSummary(Document, window.Key, SheetReader.ReadName(all), level, summary, now);
+                changed |= JournalBook.AddSummary(Document, window.Key, fromCells.Name, level, fromCells.Sheet, now);
+            }
+            else if (SheetReader.ReadSummary(all) is { } fromLines)
+            {
+                changed |= JournalBook.AddSummary(Document, window.Key, SheetReader.ReadName(all), level, fromLines, now);
             }
 
-            if (SheetReader.ReadIvs(all) is { } ivs)
+            var ivs = (place?.Page == SheetPage.Ivs && cells is not null ? SheetReader.IvsFromCells(cells) : null)
+                ?? SheetReader.ReadIvs(all);
+
+            if (ivs is not null)
             {
                 changed |= JournalBook.AddIvs(Document, window.Key, null, level, ivs, now);
             }

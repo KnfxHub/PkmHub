@@ -132,6 +132,71 @@ public static partial class SheetReader
         return nature is { Length: > 0 } && trainer is { Length: > 0 } ? new SummarySheet(dex, nature, trainer) : null;
     }
 
+    /// <summary>
+    /// The six IVs from their boxes read one by one, then the total's box:
+    /// kept only when they add up to it.
+    /// </summary>
+    public static IvSheet? IvsFromCells(IReadOnlyList<string> cells)
+    {
+        ArgumentNullException.ThrowIfNull(cells);
+
+        if (cells.Count < SheetLayout.IvRows)
+        {
+            return null;
+        }
+
+        var values = new int[6];
+
+        for (var i = 0; i < 6; i++)
+        {
+            if (FirstNumber(cells[i]) is not { } value || value > 31)
+            {
+                return null;
+            }
+
+            values[i] = value;
+        }
+
+        var sheet = new IvSheet(values[0], values[1], values[2], values[3], values[4], values[5]);
+        return FirstNumber(cells[6]) == sheet.Total ? sheet : null;
+    }
+
+    /// <summary>The summary from its boxes read one by one: Pokédex, name, nature, original trainer.</summary>
+    public static (SummarySheet Sheet, string? Name)? SummaryFromCells(IReadOnlyList<string> cells)
+    {
+        ArgumentNullException.ThrowIfNull(cells);
+
+        if (cells.Count < 4)
+        {
+            return null;
+        }
+
+        var nature = cells[2].Trim();
+        var trainer = cells[3].Trim();
+
+        if (nature.Length < 3 || trainer.Length < 2)
+        {
+            return null;
+        }
+
+        var name = cells[1].Trim();
+        return (new SummarySheet(FirstNumber(cells[0]), nature, trainer), name.Length == 0 ? null : name);
+    }
+
+    // The first number in a box: "97 / 186" gives 97, "l8" gives 18.
+    private static int? FirstNumber(string cell)
+    {
+        foreach (var token in cell.Split([' ', '/', '\\'], StringSplitOptions.RemoveEmptyEntries))
+        {
+            if (ScreenText.Number(token) is { } number)
+            {
+                return number;
+            }
+        }
+
+        return null;
+    }
+
     /// <summary>The name on the summary page's "Nom:" (or "Name:") line.</summary>
     public static string? ReadName(IReadOnlyList<string> lines)
     {
@@ -204,6 +269,6 @@ public static partial class SheetReader
     [GeneratedRegex(@"\s+\S+$")]
     private static partial Regex TrailingValue();
 
-    [GeneratedRegex(@"(?:niv|lv)\.?\s*(?<level>[0-9olisb|]{1,3})\b")]
+    [GeneratedRegex(@"(?:niv|lv)[.\-:,]?\s*(?<level>[0-9olisb|]{1,3})\b")]
     private static partial Regex LevelValue();
 }
