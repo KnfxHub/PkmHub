@@ -1766,14 +1766,6 @@ public sealed partial class ConfiguratorViewModel : ObservableObject
         }
     }
 
-    [RelayCommand]
-    private async Task FitPcGameLeftAsync()
-    {
-        if (await _launcher.FitPcGameLeftAsync().ConfigureAwait(true) == GameLauncher.PcGameResult.NotOpen)
-        {
-            Instances.ShowBanner(Strings.Get("PcGameNotOpen"));
-        }
-
         OnPropertyChanged(nameof(PcGameKept));
     }
 

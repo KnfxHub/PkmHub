@@ -1236,7 +1236,6 @@
                     <Grid.ColumnDefinitions>
                       <ColumnDefinition Width="Auto" />
                       <ColumnDefinition Width="*" />
-                      <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <Button Grid.Column="0" Style="{StaticResource IconButton}" Width="30" Height="26" VerticalAlignment="Center"
                             Command="{Binding TogglePcGameLockCommand}" ToolTip="{loc:T PcGameLockTip}">
@@ -1251,8 +1250,6 @@
                     </Button>
                     <TextBlock Grid.Column="1" Text="{Binding PcGameKept}" Style="{StaticResource Muted}" Margin="8,0,8,0"
                                TextWrapping="Wrap" VerticalAlignment="Center" />
-                    <Button Grid.Column="2" Content="{loc:T PcGameFitLeft}" Padding="10,3" Style="{StaticResource OutlineButton}"
-                            VerticalAlignment="Center" Command="{Binding FitPcGameLeftCommand}" ToolTip="{loc:T PcGameFitLeftTip}" />
                   </Grid>
                   <CheckBox Content="{loc:T PcGameCloseOnQuit}" Margin="0,12,0,0" IsChecked="{Binding PcGameCloseOnQuit}" />
                 </StackPanel>

@@ -12,7 +12,7 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ### Cambiado
 
-- PokeMMO PC: solo el candado guarda la posición (cerrado, PokeMMO se queda en su sitio; abierto, está libre); «Guardar esta posición» y «Liberar» se han quitado.
+- PokeMMO PC: solo el candado guarda la posición (cerrado, PokeMMO se queda en su sitio; abierto, está libre); «Guardar esta posición», «Liberar» y «Ajustar a la izquierda de las tabletas» se han quitado.
 
 ### Corregido
 

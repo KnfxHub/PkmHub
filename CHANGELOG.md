@@ -12,7 +12,7 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ### Changed
 
-- PokeMMO PC: the padlock alone keeps the position (closed, PokeMMO stays in place; open, it is free); "Keep this position" and "Free" are gone.
+- PokeMMO PC: the padlock alone keeps the position (closed, PokeMMO stays in place; open, it is free); "Keep this position", "Free" and "Fit left of the tablets" are gone.
 
 ### Fixed
 

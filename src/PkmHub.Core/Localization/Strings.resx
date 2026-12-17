@@ -2649,12 +2649,6 @@ A phone already paired over Wi-Fi comes back on its own.</value>
   <data name="PcGameLaunchTip" xml:space="preserve">
     <value>Opens the official PokeMMO on this PC, unless it is already open</value>
   </data>
-  <data name="PcGameFitLeft" xml:space="preserve">
-    <value>Fit left of the tablets</value>
-  </data>
-  <data name="PcGameFitLeftTip" xml:space="preserve">
-    <value>Puts PokeMMO in all the space left of the tablets' windows, full height. Close the padlock to keep it there.</value>
-  </data>
   <data name="PcGameAutoLaunch" xml:space="preserve">
     <value>PokeMMO PC</value>
   </data>

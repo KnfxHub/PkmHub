@@ -2649,12 +2649,6 @@ Un teléfono ya vinculado por Wi-Fi vuelve solo.</value>
   <data name="PcGameLaunchTip" xml:space="preserve">
     <value>Abre el PokeMMO oficial en este PC, si no está ya abierto</value>
   </data>
-  <data name="PcGameFitLeft" xml:space="preserve">
-    <value>Ajustar a la izquierda de las tabletas</value>
-  </data>
-  <data name="PcGameFitLeftTip" xml:space="preserve">
-    <value>Pone PokeMMO en todo el espacio a la izquierda de las ventanas de las tabletas, a toda altura. Cierra el candado para que se quede ahí.</value>
-  </data>
   <data name="PcGameAutoLaunch" xml:space="preserve">
     <value>PokeMMO PC</value>
   </data>

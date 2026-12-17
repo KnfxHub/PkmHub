@@ -12,7 +12,7 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ### Modifié
 
-- PokeMMO PC : le cadenas seul garde la position (fermé, PokeMMO reste à sa place ; ouvert, il est libre) ; « Garder cette position » et « Libérer » sont retirés.
+- PokeMMO PC : le cadenas seul garde la position (fermé, PokeMMO reste à sa place ; ouvert, il est libre) ; « Garder cette position », « Libérer » et « Caler à gauche des tablettes » sont retirés.
 
 ### Corrigé
 
