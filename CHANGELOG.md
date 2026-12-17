@@ -4,11 +4,11 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
-## [1.1.15] - 2026-12-17
+## [1.1.16] - 2026-12-17
 
 ### Changed
 
-- Settings: PokeMMO on PC has its own placement card (position, move, size, step), apart from the tablets; the tablets' tools are centred.
+- Settings: PokeMMO on PC has its own placement card (padlock and step, move, size; the kept position shows when hovering the padlock), apart from the tablets; the tablets' tools are centred.
 
 ## [1.1.14] - 2026-12-17
 

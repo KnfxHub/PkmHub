@@ -93,6 +93,8 @@ public sealed partial class ConfiguratorViewModel : ObservableObject
             {
                 OnPropertyChanged(nameof(PcGameKept));
                 OnPropertyChanged(nameof(PcGameLocked));
+            OnPropertyChanged(nameof(PcGameLockShownTip));
+                OnPropertyChanged(nameof(PcGameLockShownTip));
             });
     }
 
@@ -925,6 +927,7 @@ public sealed partial class ConfiguratorViewModel : ObservableObject
             PcGameCloseOnQuit = settings.PcGameCloseOnQuit;
             OnPropertyChanged(nameof(PcGameKept));
             OnPropertyChanged(nameof(PcGameLocked));
+            OnPropertyChanged(nameof(PcGameLockShownTip));
             ReadCustomQuality(settings);
 
             SizePercent = settings.CustomSizePercent > 0
@@ -1816,6 +1819,9 @@ public sealed partial class ConfiguratorViewModel : ObservableObject
     /// <summary>True when the PC game is padlocked in place.</summary>
     public bool PcGameLocked => _launcher.IsPcGameLocked;
 
+    /// <summary>The padlock's tooltip: where the game is kept, then what the padlock does.</summary>
+    public string PcGameLockShownTip => PcGameKept + "\n\n" + Strings.Get("PcGameLockTip");
+
     /// <summary>Closes or opens the PC game's padlock.</summary>
     [RelayCommand]
     private async Task TogglePcGameLockAsync()
@@ -1827,6 +1833,7 @@ public sealed partial class ConfiguratorViewModel : ObservableObject
 
         OnPropertyChanged(nameof(PcGameKept));
         OnPropertyChanged(nameof(PcGameLocked));
+        OnPropertyChanged(nameof(PcGameLockShownTip));
     }
 
     /// <summary>Back to placing all the windows together.</summary>
