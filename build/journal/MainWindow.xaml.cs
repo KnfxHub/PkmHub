@@ -93,7 +93,7 @@ public partial class MainWindow : Window
     private static TabletView Card(JournalTally tally, string? trainer)
     {
         var boxes = JournalBook.Boxes(tally);
-        var rate = tally.Throws == 0 ? "Réussite : —" : string.Create(French, $"Réussite : {(double)tally.Caught / tally.Throws:P0}");
+        var rate = tally.Throws == 0 ? "Réussite : pas encore de lancer" : string.Create(French, $"Réussite : {(double)tally.Caught / tally.Throws:P0}");
         var perCatch = tally.Caught == 0 ? string.Empty : string.Create(French, $" · {(double)tally.Throws / tally.Caught:0.0} ball(s) par capture");
         var box = boxes.IsFull
             ? "Les 11 boîtes sont pleines"
