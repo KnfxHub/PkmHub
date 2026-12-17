@@ -216,6 +216,19 @@ public class JournalReadingTests
         Assert.Equal("Métamorph", summary?.Name);
     }
 
+    [Theory]
+    [InlineData("Malin", "Malin")]
+    [InlineData("Ma1in", "Malin")]
+    [InlineData("Naif", "Naïf")]
+    [InlineData("Serieux", "Sérieux")]
+    [InlineData("Jolly", "Jolly")]
+    [InlineData("Aucun", null)]
+    [InlineData("12", null)]
+    public void La_nature_lue_est_ramenee_a_une_des_25(string read, string? expected)
+    {
+        Assert.Equal(expected, Natures.Match(read));
+    }
+
     [Fact]
     public void Onze_boites_pleines_font_six_cent_soixante()
     {

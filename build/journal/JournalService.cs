@@ -21,6 +21,12 @@ internal sealed class JournalService
 
     private const double IvStep = 0.0805;
 
+    /// <summary>
+    /// The summary page's nature box: the third row, where the IV page has
+    /// its Defense. The same seven boxes serve both pages (2026-12-18).
+    /// </summary>
+    private const int NatureRow = 2;
+
     /// <summary>The corner with "Niv. 52" on the summary and IV pages.</summary>
     private static readonly Zone LevelCorner = new(0.76, 0.08, 0.99, 0.22);
 
@@ -173,8 +179,8 @@ internal sealed class JournalService
                     }
                 }
 
-                // The level only once the IVs read right.
-                if (SheetReader.IvsFromCells(texts) is not null)
+                // The level only once the IVs, or a nature, read right.
+                if (SheetReader.IvsFromCells(texts) is not null || Natures.Match(texts[NatureRow]) is not null)
                 {
                     var (level, levelRead) = await _reader.ReadZoneAsync(image, LevelCorner, Ink.Light).ConfigureAwait(false);
                     zones.Add(levelRead);
@@ -238,12 +244,12 @@ internal sealed class JournalService
 
             // A page is kept once it was read the same twice in a row: one
             // bad reading made a trainer called "Kh'*Oiteol" (2026-12-17).
-            if (place?.Page == SheetPage.Summary && cells is not null
-                && SheetReader.SummaryFromCells(cells) is { } summary
-                && IsName(summary.Sheet.Trainer) && IsName(summary.Sheet.Nature)
-                && Confirmed(window.Handle, FormattableString.Invariant($"S|{level}|{summary.Sheet.Nature}|{summary.Sheet.Trainer}")))
+            // The summary page: its nature, one of the 25 (the trainer comes later).
+            if (cells is not null && cells.Count > NatureRow
+                && Natures.Match(cells[NatureRow]) is { } nature
+                && Confirmed(window.Handle, FormattableString.Invariant($"N|{level}|{nature}")))
             {
-                changed |= JournalBook.AddSummary(Document, window.Key, summary.Name, level, summary.Sheet, now);
+                changed |= JournalBook.AddSummary(Document, window.Key, null, level, new SummarySheet(null, nature, string.Empty), now);
             }
             else if (place?.Page == SheetPage.Ivs && cells is not null
                 && SheetReader.IvsFromCells(cells) is { } ivs
@@ -267,10 +273,6 @@ internal sealed class JournalService
         _sheetSeen[handle] = reading;
         return false;
     }
-
-    // A trainer's name or a nature: letters and digits only, as the game allows.
-    private static bool IsName(string text) =>
-        text.Length is >= 3 and <= 16 && text.All(char.IsLetterOrDigit);
 
     private void Save()
     {

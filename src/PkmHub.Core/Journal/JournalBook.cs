@@ -170,12 +170,12 @@ public static class JournalBook
         if (open is not null)
         {
             open.Nature = sheet.Nature;
-            open.Trainer = sheet.Trainer;
+            open.Trainer = sheet.Trainer.Length == 0 ? null : sheet.Trainer;
             return true;
         }
 
         // The same page looked at again: nothing new.
-        if (Pending(document, key, species, level, now, r => r.Nature == sheet.Nature && r.Trainer == sheet.Trainer) is not null)
+        if (Pending(document, key, species, level, now, r => r.Nature == sheet.Nature) is not null)
         {
             return false;
         }
@@ -187,7 +187,7 @@ public static class JournalBook
             Species = species,
             Level = level,
             Nature = sheet.Nature,
-            Trainer = sheet.Trainer,
+            Trainer = sheet.Trainer.Length == 0 ? null : sheet.Trainer,
         });
         return true;
     }
