@@ -5,6 +5,7 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 ## [Unreleased]
 
 ## [1.1.17] - 2026-12-17
+- Header: "by Knifx" beside PkmHub, in place of "for Android".
 
 ### Changed
 
