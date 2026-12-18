@@ -10,7 +10,6 @@
        five that were still waiting for it, and to the launcher the desktop
        shortcut now depends on. -->
   <Folder Name="/build/">
-    <Project Path="build/journal/journal.csproj" />
     <Project Path="build/lanceur/lanceur.csproj" />
     <Project Path="build/sonde-bordure/sonde-bordure.csproj" />
     <Project Path="build/sonde-focus/sonde-focus.csproj" />
