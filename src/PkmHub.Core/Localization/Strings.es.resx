@@ -3219,4 +3219,10 @@ Un teléfono ya vinculado por Wi-Fi vuelve solo.</value>
   <data name="UpdateCheckFailed" xml:space="preserve">
     <value>No se pudo buscar, revisa tu conexión.</value>
   </data>
+  <data name="SoftwareDecoding" xml:space="preserve">
+    <value>Decodificar el vídeo con el procesador</value>
+  </data>
+  <data name="SoftwareDecodingTip" xml:space="preserve">
+    <value>Decodifica el vídeo de las tabletas con el procesador del PC en lugar de su tarjeta gráfica. Márcalo si una ventana a veces se vuelve toda verde. Exige más al procesador del PC. Se aplica al reabrir las ventanas.</value>
+  </data>
 </root>

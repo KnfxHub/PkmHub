@@ -882,6 +882,10 @@ public sealed partial class ConfiguratorViewModel : ObservableObject
     [ObservableProperty]
     private bool _sharpImage;
 
+    /// <summary>The video decoded on the processor, not the graphics card.</summary>
+    [ObservableProperty]
+    private bool _softwareDecoding;
+
     /// <summary>The app windows resize freely, width and height apart.</summary>
     [ObservableProperty]
     private bool _freeWindowShape;
@@ -919,6 +923,7 @@ public sealed partial class ConfiguratorViewModel : ObservableObject
             Language = settings.Language;
             AudioEnabled = settings.AudioEnabled;
             SharpImage = settings.SharpImage;
+            SoftwareDecoding = settings.SoftwareDecoding;
             FreeWindowShape = settings.FreeWindowShape;
             NudgeStep = Math.Clamp(settings.NudgeStep, 2, 16);
             ResizeStep = Math.Clamp(settings.ResizeStep, 2, 16);
@@ -2305,6 +2310,16 @@ public sealed partial class ConfiguratorViewModel : ObservableObject
         }
 
         _ = ApplyStartupSettingAsync(() => _settings.SetSharpImageAsync(value));
+    }
+
+    partial void OnSoftwareDecodingChanged(bool value)
+    {
+        if (_loading)
+        {
+            return;
+        }
+
+        _ = ApplyStartupSettingAsync(() => _settings.SetSoftwareDecodingAsync(value));
     }
 
     /// <summary>

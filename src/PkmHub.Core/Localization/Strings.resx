@@ -3219,4 +3219,10 @@ A phone already paired over Wi-Fi comes back on its own.</value>
   <data name="UpdateCheckFailed" xml:space="preserve">
     <value>Could not check, look at your connection.</value>
   </data>
+  <data name="SoftwareDecoding" xml:space="preserve">
+    <value>Decode the video on the processor</value>
+  </data>
+  <data name="SoftwareDecodingTip" xml:space="preserve">
+    <value>Decodes the tablets' video on the PC's processor instead of its graphics card. Tick it if a window sometimes turns all green. Uses more of the PC's processor. Applies when the windows reopen.</value>
+  </data>
 </root>

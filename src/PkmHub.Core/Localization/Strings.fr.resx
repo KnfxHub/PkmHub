@@ -3219,4 +3219,10 @@ Un téléphone déjà associé en Wi-Fi revient tout seul.</value>
   <data name="UpdateCheckFailed" xml:space="preserve">
     <value>Recherche impossible, vérifie ta connexion.</value>
   </data>
+  <data name="SoftwareDecoding" xml:space="preserve">
+    <value>Décoder la vidéo sur le processeur</value>
+  </data>
+  <data name="SoftwareDecodingTip" xml:space="preserve">
+    <value>Décode la vidéo des tablettes avec le processeur du PC au lieu de sa carte graphique. À cocher si une fenêtre devient parfois toute verte. Demande plus d'effort au processeur du PC. S'applique à la réouverture des fenêtres.</value>
+  </data>
 </root>

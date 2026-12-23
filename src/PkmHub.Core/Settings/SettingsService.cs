@@ -349,6 +349,7 @@ public sealed class SettingsService : IDisposable
             VirtualDisplayWidth = settings.VirtualDisplayWidth,
             VirtualDisplayHeight = settings.VirtualDisplayHeight,
             VirtualDisplayDpi = settings.VirtualDisplayDpi,
+            SoftwareDecoding = settings.SoftwareDecoding,
 
             // The codec is only chosen at the custom tier. Elsewhere
             // it stays null, and scrcpy decides: it is the one that
@@ -393,6 +394,10 @@ public sealed class SettingsService : IDisposable
 
     public Task SetSharpImageAsync(bool enabled, CancellationToken cancellationToken = default) =>
         UpdateAsync(settings => settings.SharpImage = enabled, cancellationToken);
+
+    /// <summary>Remembers whether the video is decoded on the processor.</summary>
+    public Task SetSoftwareDecodingAsync(bool enabled, CancellationToken cancellationToken = default) =>
+        UpdateAsync(settings => settings.SoftwareDecoding = enabled, cancellationToken);
 
     /// <summary>
     /// Remembers whether the phone's screen goes dark during the game.

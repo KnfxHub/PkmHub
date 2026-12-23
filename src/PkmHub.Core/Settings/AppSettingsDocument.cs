@@ -231,6 +231,13 @@ public sealed class AppSettingsDocument
     public bool SharpImage { get; set; }
 
     /// <summary>
+    /// Decodes the video on the processor rather than the graphics card.
+    /// Off by default: scrcpy 5 picks the card, which costs ten times less.
+    /// On for a card whose driver turns some frames green.
+    /// </summary>
+    public bool SoftwareDecoding { get; set; }
+
+    /// <summary>
     /// Apparent distance in the game. Like quality, it is fixed when a
     /// session opens: changing it reopens the windows.
     /// </summary>

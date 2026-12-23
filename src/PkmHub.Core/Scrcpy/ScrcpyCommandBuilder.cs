@@ -186,6 +186,11 @@ public static class ScrcpyCommandBuilder
             arguments.Add(Option("video-codec", sanitized.VideoCodec));
         }
 
+        if (sanitized.SoftwareDecoding)
+        {
+            arguments.Add(Option("hwdec", "disabled"));
+        }
+
         // After the codec, and only when the device would put a
         // software encoder ahead of a hardware one. See
         // "ScrcpyEncoders.Force".

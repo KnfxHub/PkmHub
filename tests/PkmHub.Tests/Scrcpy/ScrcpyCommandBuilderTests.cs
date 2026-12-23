@@ -541,6 +541,24 @@ public class ScrcpyCommandBuilderTests
     }
 
     [Fact]
+    public void Le_decodage_sur_le_processeur_desactive_la_carte_graphique()
+    {
+        var options = ScrcpyOptions.Default with { SoftwareDecoding = true };
+
+        var arguments = ScrcpyCommandBuilder.BuildMirrorArguments("USB0001", "T", options);
+
+        Assert.Equal("disabled", ValueOf(arguments, "--hwdec"));
+    }
+
+    [Fact]
+    public void Par_defaut_scrcpy_choisit_le_decodage()
+    {
+        var arguments = ScrcpyCommandBuilder.BuildMirrorArguments("USB0001", "T", ScrcpyOptions.Default);
+
+        Assert.DoesNotContain(arguments, a => a.StartsWith("--hwdec", StringComparison.Ordinal));
+    }
+
+    [Fact]
     public void Un_codec_inconnu_est_ecarte_plutot_que_transmis()
     {
         // A name scrcpy does not recognize makes it exit right away, in

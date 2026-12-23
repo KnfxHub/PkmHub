@@ -4,6 +4,12 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.25] - 2026-12-23
+
+### Añadido
+
+- Ajustes de imagen: «Decodificar el vídeo con el procesador», para una ventana que a veces se vuelve toda verde.
+
 ## [1.1.24] - 2026-12-23
 
 ### Añadido

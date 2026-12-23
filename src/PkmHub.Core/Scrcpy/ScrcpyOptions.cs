@@ -210,6 +210,13 @@ public sealed record ScrcpyOptions
     /// </summary>
     public bool TurnScreenOff { get; init; }
 
+    /// <summary>
+    /// Decoding on the PC's processor, "--hwdec=disabled", rather than on
+    /// its graphics card, which scrcpy 5 uses by default. A frame the card
+    /// decodes wrong comes out all green, with nothing in scrcpy's output.
+    /// </summary>
+    public bool SoftwareDecoding { get; init; }
+
     /// <summary>Video codec, <c>null</c> to let scrcpy decide.</summary>
     public string? VideoCodec { get; init; }
 
