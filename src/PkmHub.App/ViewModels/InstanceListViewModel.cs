@@ -2407,6 +2407,18 @@ public sealed partial class InstanceListViewModel : ObservableObject
     }
 
     /// <summary>
+    /// The padlock on a tablet's line of the devices page (2026-12-23).
+    /// </summary>
+    [RelayCommand]
+    private void ToggleRowLock(InstanceRowViewModel? row)
+    {
+        if (row is not null)
+        {
+            row.IsLocked = !row.IsLocked;
+        }
+    }
+
+    /// <summary>
     /// The padlock in a game window's title bar: the same as the row's, for
     /// that window alone (2026-12-17).
     /// </summary>

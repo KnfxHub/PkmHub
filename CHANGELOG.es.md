@@ -10,6 +10,7 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 - Guía de Terrakion actualizada según las builds del 19/12/2026 de «Lucid Clay»: Hidrobomba para el Samurott de P3 en T3, Otra Vez para Jirachi en T3, Descanso para el Claydol de P4 en T5, y nota sobre Explosión.
 - Ajustes: se quitan «Abrir PokeMMO» y el candado de PokeMMO en PC; están en la tarjeta de PokeMMO en PC de la página Dispositivos.
+- Dispositivos: un candado en la línea de cada tableta, el mismo que en la barra de título de su ventana.
 
 ## [1.1.21] - 2026-12-17
 

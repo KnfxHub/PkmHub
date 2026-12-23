@@ -3204,4 +3204,7 @@ A phone already paired over Wi-Fi comes back on its own.</value>
   <data name="PcCardHeader" xml:space="preserve">
     <value>Computer</value>
   </data>
+  <data name="RowLockTip" xml:space="preserve">
+    <value>This window's padlock: closed, it stays in place; open, you can move it with the mouse.</value>
+  </data>
 </root>

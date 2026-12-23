@@ -709,6 +709,24 @@
                         </Popup>
                       </Grid>
 
+                      <!-- The window's padlock, the same as in its title bar
+                           (2026-12-23): closed, it stays where it is; open,
+                           it moves with the mouse. -->
+                      <Button Style="{StaticResource IconButton}" Margin="0,0,6,0" VerticalAlignment="Center"
+                              ToolTip="{loc:T RowLockTip}"
+                              Command="{Binding DataContext.ToggleRowLockCommand,
+                                                RelativeSource={RelativeSource AncestorType=UserControl}}"
+                              CommandParameter="{Binding}">
+                        <Grid>
+                          <Path Data="M 4.5,7.5 H 10.5 V 13 H 4.5 Z M 5.8,7.5 V 5.5 A 1.7,1.7 0 0 1 9.2,5.5 V 7.5" StrokeThickness="1.3" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                Stroke="{DynamicResource AccentBrush}"
+                                Visibility="{Binding IsLocked, Converter={StaticResource BoolToVisibility}}" />
+                          <Path Data="M 4.5,7.5 H 10.5 V 13 H 4.5 Z M 5.8,7.5 V 4.5 A 1.7,1.7 0 0 1 9.2,4.5 V 5" StrokeThickness="1.3" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                Visibility="{Binding IsLocked, Converter={StaticResource InverseBoolToVisibility}}" />
+                        </Grid>
+                      </Button>
+
                       <Grid Margin="0,0,10,0" VerticalAlignment="Center">
                         <ToggleButton x:Name="Reglages" Padding="6,3"
                                       FontSize="{StaticResource FontSmall}"

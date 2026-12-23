@@ -3204,4 +3204,7 @@ Un teléfono ya vinculado por Wi-Fi vuelve solo.</value>
   <data name="PcCardHeader" xml:space="preserve">
     <value>Ordenador</value>
   </data>
+  <data name="RowLockTip" xml:space="preserve">
+    <value>Candado de esta ventana: cerrado, se queda en su sitio; abierto, puedes moverla con el ratón.</value>
+  </data>
 </root>
