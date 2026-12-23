@@ -647,6 +647,18 @@ public sealed partial class ConfiguratorViewModel : ObservableObject
     private string _updateText = string.Empty;
 
     /// <summary>
+    /// Outcome of a search asked by hand: up to date, searching, or
+    /// unreachable. Empty, nothing is shown.
+    /// </summary>
+    [ObservableProperty]
+    private string _updateCheckText = string.Empty;
+
+    /// <summary>True while a search asked by hand is running.</summary>
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(CheckUpdatesCommand))]
+    private bool _isCheckingUpdates;
+
+    /// <summary>
     /// True when the application updates itself on its own. It then
     /// downloads the release in the background and installs it on
     /// quitting, never in the middle of a session.
@@ -2034,6 +2046,18 @@ public sealed partial class ConfiguratorViewModel : ObservableObject
 
     /// <summary>Requested from the update banner, same reason.</summary>
     public event EventHandler? UpdateNotesRequested;
+
+    /// <summary>
+    /// Searches for a new version now, rather than waiting for the next
+    /// pass, up to six hours later.
+    /// </summary>
+    [RelayCommand(CanExecute = nameof(CanCheckUpdates))]
+    private void CheckUpdates() => CheckUpdatesRequested?.Invoke(this, EventArgs.Empty);
+
+    private bool CanCheckUpdates() => !IsCheckingUpdates;
+
+    /// <summary>Handled by the application, which owns the update service.</summary>
+    public event EventHandler? CheckUpdatesRequested;
 
     [RelayCommand]
     private void OpenLogs() => _dialogs.OpenFolder(_paths.LogsDirectory);

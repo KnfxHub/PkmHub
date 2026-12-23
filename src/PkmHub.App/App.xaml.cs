@@ -357,6 +357,8 @@ public partial class App : Application, IDisposable
                 installed);
         }
 
+        configuratorModel.CheckUpdatesRequested += (_, _) => _ = CheckUpdatesNowAsync(updates, configuratorModel);
+
         _ = CheckUpdatesAsync(updates, configuratorModel);
 
         // Only from here on does hiding the panel count as the
@@ -1083,6 +1085,45 @@ public partial class App : Application, IDisposable
             // No network, no release yet: the version in hand keeps going.
             Log.Warning(exception, "Recherche de mise à jour impossible.");
         }
+    }
+
+    /// <summary>
+    /// The search asked by the button: the same as the timed one, with
+    /// its outcome said even when there is nothing new. With the box
+    /// ticked, the download is awaited too, so the banner then says the
+    /// version is ready.
+    /// </summary>
+    private async Task CheckUpdatesNowAsync(UpdateService updates, ConfiguratorViewModel model)
+    {
+        if (model.IsCheckingUpdates)
+        {
+            return;
+        }
+
+        model.IsCheckingUpdates = true;
+        model.UpdateCheckText = Strings.Get("UpdateChecking");
+
+        try
+        {
+            await updates.CheckAsync(model.UpdatesAutomatic).ConfigureAwait(true);
+
+            model.UpdateCheckText = updates.Available is null
+                ? Strings.Format("UpdateUpToDate", updates.Running)
+                : string.Empty;
+        }
+        catch (Exception exception) when (exception is not OutOfMemoryException)
+        {
+            // No network, GitHub out of reach: said under the button,
+            // the version in hand keeps going.
+            Log.Warning(exception, "Recherche de mise à jour impossible.");
+            model.UpdateCheckText = Strings.Get("UpdateCheckFailed");
+        }
+        finally
+        {
+            model.IsCheckingUpdates = false;
+        }
+
+        ShowUpdateState(updates, model);
     }
 
     /// <summary>

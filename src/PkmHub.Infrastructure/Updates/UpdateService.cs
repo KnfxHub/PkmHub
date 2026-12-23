@@ -240,7 +240,11 @@ public sealed partial class UpdateService(
             var actual = await Task.Run(
                 async () =>
                 {
-                    File.Copy(staged, incoming, overwrite: true);
+                    // A hidden file is refused as a copy's target: the
+                    // previous copy goes first.
+                    Delete(incoming);
+                    File.Copy(staged, incoming);
+                    SetHidden(incoming, true);
 
                     return await Sha256Async(incoming, cancellationToken).ConfigureAwait(false);
                 },
@@ -304,10 +308,15 @@ public sealed partial class UpdateService(
         {
             Delete(retired);
             File.Move(current, retired);
+            SetHidden(retired, true);
 
             try
             {
                 File.Move(incoming, current);
+
+                // The attribute travels with the file: hidden, the new
+                // executable would vanish from the desktop.
+                SetHidden(current, false);
             }
             // Denied too, by an antivirus blocking the new executable: the
             // old one must come back, or nothing would be left to start.
@@ -316,6 +325,7 @@ public sealed partial class UpdateService(
                 try
                 {
                     File.Move(retired, current);
+                    SetHidden(current, false);
                 }
                 // Refused twice: a copy back still leaves something to start,
                 // the Sweep that would mend it only runs at startup.
@@ -455,6 +465,34 @@ public sealed partial class UpdateService(
         var hash = await SHA256.HashDataAsync(stream, cancellationToken).ConfigureAwait(false);
 
         return Convert.ToHexStringLower(hash);
+    }
+
+    /// <summary>
+    /// Hides, or shows again, a file of the update.
+    ///
+    /// The copy waiting beside the executable and the old one set aside
+    /// sit in the player's folder, often the desktop: shown, they read as
+    /// a second PkmHub with a blank icon.
+    /// </summary>
+    private static void SetHidden(string path, bool hidden)
+    {
+        try
+        {
+            var attributes = File.GetAttributes(path);
+            var wanted = hidden
+                ? attributes | FileAttributes.Hidden
+                : attributes & ~FileAttributes.Hidden;
+
+            if (wanted != attributes)
+            {
+                File.SetAttributes(path, wanted);
+            }
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            // Only how the folder looks: the update works the same with
+            // the file shown.
+        }
     }
 
     private static void Delete(string path)

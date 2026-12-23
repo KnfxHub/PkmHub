@@ -4,6 +4,16 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.24] - 2026-12-23
+
+### Added
+
+- Settings: a "Check for updates" button, to look for a new version right away instead of waiting.
+
+### Fixed
+
+- Updates: the new version waiting and the old one set aside are now hidden files, instead of a second PkmHub with a blank icon beside the real one.
+
 ## [1.1.23] - 2026-12-23
 
 ### Added

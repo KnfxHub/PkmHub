@@ -2049,6 +2049,12 @@
                             ToolTip="{loc:T UiUpdatesAutomaticTip}" />
                   <CheckBox Content="{loc:T ShowNotesAtStartup}" IsChecked="{Binding ShowNotesAtStartup}" Margin="0,6,0,0" />
                   <TextBlock Text="{loc:T UiUpdatesAutomaticTip}" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,8,0,0" />
+                  <!-- A search right now, without waiting for the next pass. -->
+                  <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <Button Content="{loc:T CheckUpdates}" Padding="10,3" Style="{StaticResource OutlineButton}"
+                            Command="{Binding CheckUpdatesCommand}" />
+                    <TextBlock Text="{Binding UpdateCheckText}" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="12,0,0,0" />
+                  </StackPanel>
                   <!-- Only when a newer version was found. -->
                   <StackPanel Orientation="Horizontal" Margin="0,8,0,0"
                               Visibility="{Binding UpdateText, Converter={StaticResource EmptyToVisibility}, ConverterParameter=inverse}">

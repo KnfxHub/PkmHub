@@ -4,6 +4,16 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.24] - 2026-12-23
+
+### Ajouté
+
+- Réglages : un bouton « Rechercher des mises à jour », pour chercher une nouvelle version tout de suite au lieu d'attendre.
+
+### Corrigé
+
+- Mises à jour : la nouvelle version en attente et l'ancienne mise de côté sont désormais des fichiers cachés, au lieu d'un second PkmHub à l'icône blanche à côté du vrai.
+
 ## [1.1.23] - 2026-12-23
 
 ### Ajouté

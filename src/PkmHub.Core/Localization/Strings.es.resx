@@ -3207,4 +3207,16 @@ Un teléfono ya vinculado por Wi-Fi vuelve solo.</value>
   <data name="RowLockTip" xml:space="preserve">
     <value>Candado de esta ventana: cerrado, se queda en su sitio; abierto, puedes moverla con el ratón.</value>
   </data>
+  <data name="CheckUpdates" xml:space="preserve">
+    <value>Buscar actualizaciones</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Buscando...</value>
+  </data>
+  <data name="UpdateUpToDate" xml:space="preserve">
+    <value>PkmHub está actualizado ({0}).</value>
+  </data>
+  <data name="UpdateCheckFailed" xml:space="preserve">
+    <value>No se pudo buscar, revisa tu conexión.</value>
+  </data>
 </root>

@@ -3207,4 +3207,16 @@ A phone already paired over Wi-Fi comes back on its own.</value>
   <data name="RowLockTip" xml:space="preserve">
     <value>This window's padlock: closed, it stays in place; open, you can move it with the mouse.</value>
   </data>
+  <data name="CheckUpdates" xml:space="preserve">
+    <value>Check for updates</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Checking...</value>
+  </data>
+  <data name="UpdateUpToDate" xml:space="preserve">
+    <value>PkmHub is up to date ({0}).</value>
+  </data>
+  <data name="UpdateCheckFailed" xml:space="preserve">
+    <value>Could not check, look at your connection.</value>
+  </data>
 </root>
