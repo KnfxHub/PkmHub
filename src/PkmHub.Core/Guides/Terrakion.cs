@@ -5,12 +5,18 @@
 /// Veldmuus and Rainer (The Council), its turn table and explanations
 /// translated into French with the game's French names; boss and allies
 /// from its "Opponent Info" tab (2026-11-25). Four players, P1 to P4.
+///
+/// Brought in line with its builds of 2026-12-19 ("Re-Solved"), which its
+/// own turn table had not followed yet: P3's Samurott wears Choice Specs
+/// and only has Hydro Pump, P4's Jirachi has Encore in place of Wish, P4's
+/// Claydol Rest in place of Safeguard, and Explosion (2026-12-23).
 /// </summary>
 public static class Terrakion
 {
     public const string Text = """
         # Terrakium 6☆
         > Guide « Lucid Clay » de Jejgunz, Chaz, Veldmuus et Rainer ( The Council ), traduit en français
+        > Mis à jour d'après les builds du 19/12/2026 : Clamiral de P3 avec Lunettes Choix ( Hydrocanon seulement ), Jirachi avec Encore au lieu de Vœu, Kaorine de P4 avec Baie Prine, Repos et Explosion au lieu de Rune Protect
         > Équipe P1 : Cerfrousse, Clamiral, Tartard, Kaorine, Ténéfix, Torterra
         > Équipe P2 : Cerfrousse, Clamiral, Kaorine, Noacier, Ténéfix, Torterra
         > Équipe P3 : Cornèbre, Clamiral, Kaorine, Noacier, Charmina, Carchacrok
@@ -53,17 +59,19 @@ public static class Terrakion
         i Ce qui doit arriver : Terrakium reste à -2 en Attaque à la fin du tour.
         i
         i Attention : le Clamiral de P3 doit être le plus rapide des trois, ceux de P1 et P2 doivent finir dans la zone de Torrent.
-        T3 : Clamiral | Hydroblast sur Terrakium / Clamiral | Hydroblast sur Terrakium / Clamiral | Hydroblast sur Terrakium / Jirachi | Vœu sur lui-même
+        T3 : Clamiral | Hydroblast sur Terrakium / Clamiral | Hydroblast sur Terrakium / Clamiral | Hydrocanon sur Terrakium / Jirachi | Encore sur Terrakium
         i Terrakium : ~74 %.
         i
         i Ce que fait chaque joueur :
         i P1 · Clamiral : Hydroblast sur Terrakium.
         i P2 · Clamiral : Hydroblast sur Terrakium.
-        i P3 · Clamiral : Hydroblast sur Terrakium.
-        i P4 · Jirachi : Vœu (soigne le Kaorine qui le remplace au tour suivant).
+        i P3 · Clamiral : Hydrocanon sur Terrakium (Lunettes Choix : c'est sa seule attaque).
+        i P4 · Jirachi : Encore sur Terrakium (le bloque sur sa dernière action, Danse-Lames, pendant les tours suivants).
         i
         i Résumé du tour :
         i Le Clamiral de P3 agit en premier. Ceux de P1 et P2 sont sous 33 % de PV, Torrent renforce leur attaque. Terrakium lance Danse-Lames après le deuxième Hydroblast, mais l'Intimidation du T1 l'annule.
+        i
+        i Attention : la cible d'Encore n'est pas écrite dans le guide du 19/12. Vérifie-la dans sa vidéo de mise à jour.
         i
         i Bon à savoir : Mastouffe sera à +2 en Attaque, on s'en occupe au tour suivant.
         T4 : Tartard | Cognobidon sur lui-même / Kaorine | Boost sur le Tartard de P1 / Kaorine | Distorsion sur tout le terrain / Kaorine | Permuforce sur Mastouffe
@@ -77,15 +85,15 @@ public static class Terrakion
         i
         i Ce qui doit arriver : le Kaorine de P2 est à +6, Mastouffe n'a plus de bonus.
         i
-        i Bon à savoir : Tartard doit être le plus rapide. Qu'il tombe en un ou deux coups ne change rien, le Vœu soigne le Kaorine de P4.
-        T5 : Kaorine | Boost sur le Kaorine de P2 / Kaorine | Psykoud'Boul sur Terrakium / Kaorine | Boost sur le Kaorine de P2 / Kaorine | Rune Protect sur ton équipe
+        i Bon à savoir : Tartard doit être le plus rapide. Qu'il tombe en un ou deux coups ne change rien.
+        T5 : Kaorine | Boost sur le Kaorine de P2 / Kaorine | Psykoud'Boul sur Terrakium / Kaorine | Boost sur le Kaorine de P2 / Kaorine | Repos sur lui-même
         i Terrakium : ~68 %.
         i
         i Ce que fait chaque joueur :
         i P1 · Kaorine : Boost sur le Kaorine de P2 (copie son +6).
         i P2 · Kaorine : Psykoud'Boul sur Terrakium.
         i P3 · Kaorine : Boost sur le Kaorine de P2 (copie son +6).
-        i P4 · Kaorine : Rune Protect, sur ton équipe (protège du poison et des brûlures).
+        i P4 · Kaorine : Repos, sur lui-même (récupère tous ses PV ; sa Baie Prine le réveille aussitôt).
         i
         i Ce qui doit arriver : les Kaorine de P1 et P3 sont à +6.
         i
@@ -102,6 +110,8 @@ public static class Terrakion
         i Attention : le Kaorine de P4 doit agir en premier sous Distorsion.
         i
         i Bon à savoir : Gravité aide aussi les Kaorine à perdre des PV, pour qu'ils tombent au tour suivant.
+        i
+        i Bon à savoir : depuis le 19/12, le Kaorine de P4 a aussi Explosion (pour attirer le Crocs Feu de Mastouffe). Le guide ne dit pas à quel tour la lancer : vérifie dans sa vidéo de mise à jour.
         T7 : Kaorine | Tunnelier sur Terrakium / Kaorine | Tunnelier sur Terrakium / Kaorine | Tunnelier sur Terrakium / Queulorior | Air Veinard sur ton équipe
         i Terrakium : ~48,2 %.
         i

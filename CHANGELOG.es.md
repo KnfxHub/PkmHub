@@ -4,6 +4,12 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.22] - 2026-12-23
+
+### Cambiado
+
+- Guía de Terrakion actualizada según las builds del 19/12/2026 de «Lucid Clay»: Hidrobomba para el Samurott de P3 en T3, Otra Vez para Jirachi en T3, Descanso para el Claydol de P4 en T5, y nota sobre Explosión.
+
 ## [1.1.21] - 2026-12-17
 
 ### Añadido

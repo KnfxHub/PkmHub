@@ -4,6 +4,12 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.22] - 2026-12-23
+
+### Modifié
+
+- Guide Terrakium mis à jour d'après les builds du 19/12/2026 de « Lucid Clay » : Hydrocanon pour le Clamiral de P3 au T3, Encore pour Jirachi au T3, Repos pour le Kaorine de P4 au T5, et mention d'Explosion.
+
 ## [1.1.21] - 2026-12-17
 
 ### Ajouté
