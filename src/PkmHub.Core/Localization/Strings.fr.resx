@@ -2643,12 +2643,6 @@ Un téléphone déjà associé en Wi-Fi revient tout seul.</value>
   <data name="PcGameFileFilter" xml:space="preserve">
     <value>PokeMMO|PokeMMO.exe|Programmes|*.exe</value>
   </data>
-  <data name="PcGameLaunch" xml:space="preserve">
-    <value>Lancer PokeMMO</value>
-  </data>
-  <data name="PcGameLaunchTip" xml:space="preserve">
-    <value>Ouvre le PokeMMO officiel sur ce PC, s'il n'est pas déjà ouvert</value>
-  </data>
   <data name="PcGameAutoLaunch" xml:space="preserve">
     <value>PokeMMO PC</value>
   </data>

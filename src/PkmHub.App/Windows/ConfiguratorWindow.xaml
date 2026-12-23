@@ -1163,9 +1163,9 @@
 
                   <Border Height="1" Background="{DynamicResource BorderBrush}" Margin="0,12,0,12" />
 
-                  <!-- The official PokeMMO on the PC: started from here, and
-                       kept in its place by the padlock. -->
-                  <TextBlock Text="{loc:T PcGameSubheading}" FontWeight="SemiBold" />
+                  <!-- The official PokeMMO on the PC: launched and padlocked from
+                       its card on the devices page since 2026-12-23; here, only
+                       its path the first time, and closing it with PkmHub. -->
                   <!-- The game's path and "Choisir…": hidden once the game is found,
                        shown only while no path is set, to pick it the first time. -->
                   <Grid Margin="0,8,0,0">
@@ -1192,26 +1192,7 @@
                     <Button Grid.Column="1" Content="{loc:T PcGameChoose}" Margin="8,0,0,0" Padding="10,3"
                             Style="{StaticResource OutlineButton}" Command="{Binding ChoosePcGameCommand}" />
                   </Grid>
-                  <!-- Launch, and the padlock that keeps its place: closed, it
-                       stays where it is, even reopened; open, it is free. Where
-                       it is kept shows on the padlock's tooltip. Moved and sized
-                       with the mouse (2026-12-17). -->
-                  <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
-                    <Button Content="{loc:T PcGameLaunch}" Padding="10,3" VerticalAlignment="Center"
-                            Command="{Binding LaunchPcGameCommand}" ToolTip="{loc:T PcGameLaunchTip}" />
-                    <Button Style="{StaticResource IconButton}" Width="30" Height="26" VerticalAlignment="Center" Margin="8,0,0,0"
-                            Command="{Binding TogglePcGameLockCommand}" ToolTip="{Binding PcGameLockShownTip}">
-                      <Grid>
-                        <Path Data="M 4.5,7.5 H 10.5 V 13 H 4.5 Z M 5.8,7.5 V 5.5 A 1.7,1.7 0 0 1 9.2,5.5 V 7.5" StrokeThickness="1.4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
-                              Stroke="{DynamicResource AccentBrush}"
-                              Visibility="{Binding PcGameLocked, Converter={StaticResource BoolToVisibility}}" />
-                        <Path Data="M 4.5,7.5 H 10.5 V 13 H 4.5 Z M 5.8,7.5 V 4.5 A 1.7,1.7 0 0 1 9.2,4.5 V 5" StrokeThickness="1.4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
-                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                              Visibility="{Binding PcGameLocked, Converter={StaticResource InverseBoolToVisibility}}" />
-                      </Grid>
-                    </Button>
-                  </StackPanel>
-                  <CheckBox Content="{loc:T PcGameCloseOnQuit}" Margin="0,10,0,0" IsChecked="{Binding PcGameCloseOnQuit}" />
+                  <CheckBox Content="{loc:T PcGameCloseOnQuit}" Margin="0,4,0,0" IsChecked="{Binding PcGameCloseOnQuit}" />
                 </StackPanel>
               </Border>
 

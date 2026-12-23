@@ -9,6 +9,7 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 ### Changed
 
 - Terrakion guide updated from the 2026-12-19 builds of "Lucid Clay": Hydro Pump for P3's Samurott on T3, Encore for Jirachi on T3, Rest for P4's Claydol on T5, and a note on Explosion.
+- Settings: "Launch PokeMMO" and PokeMMO on PC's padlock are gone; they are on the PokeMMO on PC card of the Devices page.
 
 ## [1.1.21] - 2026-12-17
 

@@ -9,6 +9,7 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 ### Modifié
 
 - Guide Terrakium mis à jour d'après les builds du 19/12/2026 de « Lucid Clay » : Hydrocanon pour le Clamiral de P3 au T3, Encore pour Jirachi au T3, Repos pour le Kaorine de P4 au T5, et mention d'Explosion.
+- Réglages : « Lancer PokeMMO » et le cadenas de PokeMMO PC sont retirés ; ils sont sur la carte PokeMMO PC de la page Appareils.
 
 ## [1.1.21] - 2026-12-17
 
