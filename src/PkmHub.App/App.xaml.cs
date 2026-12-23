@@ -1093,7 +1093,7 @@ public partial class App : Application, IDisposable
     /// ticked, the download is awaited too, so the banner then says the
     /// version is ready.
     /// </summary>
-    private async Task CheckUpdatesNowAsync(UpdateService updates, ConfiguratorViewModel model)
+    private static async Task CheckUpdatesNowAsync(UpdateService updates, ConfiguratorViewModel model)
     {
         if (model.IsCheckingUpdates)
         {
