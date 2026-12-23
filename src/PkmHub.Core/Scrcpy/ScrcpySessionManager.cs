@@ -1923,6 +1923,11 @@ public sealed class ScrcpySessionManager : IAsyncDisposable
             {
                 session.Record(line.Text);
 
+                if (ScrcpyOutputParser.IsWarningOrError(line.Text))
+                {
+                    session.NoteWarning(line.Text);
+                }
+
                 if (expectVirtualDisplay
                     && !displayReady.Task.IsCompleted
                     && ScrcpyOutputParser.TryParseVirtualDisplayId(line.Text) is { } displayId)

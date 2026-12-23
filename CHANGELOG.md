@@ -4,6 +4,12 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.23] - 2026-12-23
+
+### Added
+
+- Log: warnings and errors from scrcpy (video, decoding, link) are now written to the log, to find the cause of a picture that turns green.
+
 ## [1.1.22] - 2026-12-23
 
 ### Changed

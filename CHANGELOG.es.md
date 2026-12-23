@@ -4,6 +4,12 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.23] - 2026-12-23
+
+### Añadido
+
+- Registro: las advertencias y errores de scrcpy (vídeo, decodificación, enlace) ahora se escriben en el registro, para encontrar la causa de una imagen que se vuelve verde.
+
 ## [1.1.22] - 2026-12-23
 
 ### Cambiado

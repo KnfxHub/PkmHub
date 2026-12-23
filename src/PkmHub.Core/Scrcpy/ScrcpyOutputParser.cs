@@ -297,6 +297,21 @@ public static partial class ScrcpyOutputParser
     public static bool IsFirstImage(string? line) =>
         !string.IsNullOrWhiteSpace(line) && FirstImage().IsMatch(line);
 
+    /// <summary>
+    /// True for a warning or an error from scrcpy, its server on the
+    /// phone or the video decoder it relays.
+    ///
+    /// Run at the "debug" level, scrcpy writes hundreds of lines; only
+    /// these say that something went wrong. A picture that turns green
+    /// or freezes for a moment leaves no other trace: the session goes
+    /// on, nothing fails, and the log stayed silent.
+    /// </summary>
+    public static bool IsWarningOrError(string? line) =>
+        !string.IsNullOrWhiteSpace(line) && WarningOrError().IsMatch(line);
+
+    [GeneratedRegex(@"^\s*(?:\[server\]\s*)?(?:WARN|ERROR):", RegexOptions.IgnoreCase)]
+    private static partial Regex WarningOrError();
+
     [GeneratedRegex(@"New display:.*?\(id=(\d+)\)", RegexOptions.IgnoreCase)]
     private static partial Regex NewDisplay();
 

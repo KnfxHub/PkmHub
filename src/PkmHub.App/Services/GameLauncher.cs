@@ -6135,6 +6135,8 @@ public sealed partial class GameLauncher : IAsyncDisposable
 
         ReportFirstImages();
 
+        ReportScrcpyWarnings();
+
         SampleInBackground();
 
         if (AwaitsPhone)
@@ -6328,6 +6330,31 @@ public sealed partial class GameLauncher : IAsyncDisposable
     /// reader runs on a pool thread, and the log is not what it is
     /// there for.
     /// </summary>
+    private void ReportScrcpyWarnings()
+    {
+        foreach (var session in _sessions.ActiveSessions)
+        {
+            var (lines, dropped) = session.TakeWarnings();
+
+            // The same line repeated is written once, with its count: a
+            // decoder in trouble repeats itself every frame.
+            foreach (var group in lines.GroupBy(l => l, StringComparer.Ordinal).Take(MaxWarningKindsPerPass))
+            {
+                LogScrcpyWarning(session.DisplayName, group.Key, group.Count());
+            }
+
+            var rest = lines.GroupBy(l => l, StringComparer.Ordinal).Skip(MaxWarningKindsPerPass).Sum(g => g.Count()) + dropped;
+
+            if (rest > 0)
+            {
+                LogScrcpyWarningsSkipped(session.DisplayName, rest);
+            }
+        }
+    }
+
+    /// <summary>Distinct scrcpy warnings written per session and per pass.</summary>
+    private const int MaxWarningKindsPerPass = 5;
+
     private void ReportFirstImages()
     {
         foreach (var session in _sessions.ActiveSessions)
@@ -8283,6 +8310,16 @@ public sealed partial class GameLauncher : IAsyncDisposable
         Level = LogLevel.Information,
         Message = "{instance} : première image en {firstImageMs} ms, fenêtre noire jusque-là.")]
     private partial void LogFirstImage(string instance, long firstImageMs);
+
+    [LoggerMessage(
+        Level = LogLevel.Warning,
+        Message = "{instance} : scrcpy signale {line} ({count} fois).")]
+    private partial void LogScrcpyWarning(string instance, string line, int count);
+
+    [LoggerMessage(
+        Level = LogLevel.Warning,
+        Message = "{instance} : {count} autre(s) message(s) de scrcpy non écrits.")]
+    private partial void LogScrcpyWarningsSkipped(string instance, int count);
 
     [LoggerMessage(
         Level = LogLevel.Information,

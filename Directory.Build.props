@@ -28,7 +28,7 @@
   </PropertyGroup>
 
   <PropertyGroup Label="Version">
-    <VersionPrefix>1.1.22</VersionPrefix>
+    <VersionPrefix>1.1.23</VersionPrefix>
   </PropertyGroup>
 
   <PropertyGroup Label="Language">

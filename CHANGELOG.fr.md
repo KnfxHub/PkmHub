@@ -4,6 +4,12 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.23] - 2026-12-23
+
+### Ajouté
+
+- Journal : les avertissements et erreurs de scrcpy (vidéo, décodage, liaison) sont désormais écrits dans le journal, pour trouver la cause d'une image qui devient verte.
+
 ## [1.1.22] - 2026-12-23
 
 ### Modifié

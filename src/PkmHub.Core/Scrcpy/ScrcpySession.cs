@@ -230,5 +230,46 @@ public sealed class ScrcpySession : IGameWindow
         }
     }
 
+    /// <summary>
+    /// At most this many warnings wait between two reads; beyond, they
+    /// are only counted. A decoder in trouble can write one per frame.
+    /// </summary>
+    private const int MaxPendingWarnings = 50;
+
+    private readonly Queue<string> _warnings = new();
+
+    private int _droppedWarnings;
+
+    internal void NoteWarning(string line)
+    {
+        lock (_warnings)
+        {
+            if (_warnings.Count < MaxPendingWarnings)
+            {
+                _warnings.Enqueue(line.Trim());
+            }
+            else
+            {
+                _droppedWarnings++;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Takes the warnings and errors scrcpy wrote since the last call,
+    /// with the number of those that did not fit.
+    /// </summary>
+    public (IReadOnlyList<string> Lines, int Dropped) TakeWarnings()
+    {
+        lock (_warnings)
+        {
+            var lines = _warnings.ToArray();
+            var dropped = _droppedWarnings;
+            _warnings.Clear();
+            _droppedWarnings = 0;
+            return (lines, dropped);
+        }
+    }
+
     internal IProcessSession Process { get; }
 }

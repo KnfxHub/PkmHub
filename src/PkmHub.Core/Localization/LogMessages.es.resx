@@ -722,4 +722,10 @@
   <data name="Démarrage avec les comptes cochés dans les réglages : {Count} compte(s)." xml:space="preserve">
     <value>Inicio con las cuentas marcadas en los ajustes: {Count} cuenta(s).</value>
   </data>
+  <data name="{instance} : scrcpy signale {line} ({count} fois)." xml:space="preserve">
+    <value>{instance}: scrcpy informa {line} ({count} veces).</value>
+  </data>
+  <data name="{instance} : {count} autre(s) message(s) de scrcpy non écrits." xml:space="preserve">
+    <value>{instance}: {count} mensaje(s) más de scrcpy no escritos.</value>
+  </data>
 </root>
