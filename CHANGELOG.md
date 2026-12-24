@@ -4,6 +4,12 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.26] - 2026-12-24
+
+### Changed
+
+- Updates: PkmHub looks for a new version a few seconds after launch, then every hour, instead of after a minute then every six hours.
+
 ## [1.1.25] - 2026-12-23
 
 ### Added

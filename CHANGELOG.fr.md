@@ -4,6 +4,12 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.26] - 2026-12-24
+
+### Modifié
+
+- Mises à jour : PkmHub cherche une nouvelle version quelques secondes après le lancement, puis toutes les heures, au lieu d'attendre une minute puis six heures.
+
 ## [1.1.25] - 2026-12-23
 
 ### Ajouté

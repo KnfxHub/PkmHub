@@ -1064,26 +1064,35 @@ public partial class App : Application, IDisposable
     }
 
     /// <summary>
-    /// Looks for a newer release a minute after startup, then every six
-    /// hours. With the box ticked it downloads in the background and
+    /// Looks for a newer release a few seconds after startup, then every
+    /// hour. With the box ticked it downloads in the background and
     /// installs on quitting; unticked, the banner only says it exists.
+    ///
+    /// It waited a minute, then six hours: a version published while the
+    /// player was away was only seen after a minute's play, and missed
+    /// altogether by a launch quit sooner. The few seconds leave the
+    /// windows' opening alone; one question to GitHub an hour costs
+    /// nothing.
     /// </summary>
     private async Task CheckUpdatesAsync(UpdateService updates, ConfiguratorViewModel model)
     {
-        try
-        {
-            await Task.Delay(TimeSpan.FromMinutes(1)).ConfigureAwait(true);
+        await Task.Delay(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
 
-            while (!_quitting)
+        while (!_quitting)
+        {
+            try
             {
                 await updates.CheckAsync(model.UpdatesAutomatic).ConfigureAwait(true);
-                await Task.Delay(TimeSpan.FromHours(6)).ConfigureAwait(true);
             }
-        }
-        catch (Exception exception) when (exception is not OutOfMemoryException)
-        {
-            // No network, no release yet: the version in hand keeps going.
-            Log.Warning(exception, "Recherche de mise à jour impossible.");
+            catch (Exception exception) when (exception is not OutOfMemoryException)
+            {
+                // No network, no release yet: the version in hand keeps
+                // going, and the next hour tries again. A failure used to
+                // end the searches until the next launch.
+                Log.Warning(exception, "Recherche de mise à jour impossible.");
+            }
+
+            await Task.Delay(TimeSpan.FromHours(1)).ConfigureAwait(true);
         }
     }
 
