@@ -38,11 +38,16 @@ public sealed partial record MemoryReading(MemoryPressure Level, long AvailableB
     /// <summary>
     /// Share available below which, lacking Android's verdict, the memory
     /// is taken for low. Only Android 11 lacks it.
+    ///
+    /// It was 10 %: a Galaxy Tab A (SM-T515, 2 GB) running one game and
+    /// nothing else sits at 9 to 10 % all day without lagging, and was
+    /// told to restart at every test (2026-12-25). On so little memory
+    /// the system and one game simply fill it.
     /// </summary>
-    public const double LowShare = 0.10;
+    public const double LowShare = 0.06;
 
     /// <summary>The same, for critical.</summary>
-    public const double CriticalShare = 0.05;
+    public const double CriticalShare = 0.03;
 
     /// <summary>
     /// Share available above which even Android's verdict is not believed.

@@ -4,6 +4,12 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.30] - 2026-12-25
+
+### Fixed
+
+- Performance test: a 2 GB tablet on Android 11 running a single game is no longer reported as having saturated memory.
+
 ## [1.1.29] - 2026-12-25
 
 ### Fixed

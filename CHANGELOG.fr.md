@@ -4,6 +4,12 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.30] - 2026-12-25
+
+### Corrigé
+
+- Test de performance : une tablette de 2 Go sous Android 11 qui ne fait tourner qu'un jeu n'est plus signalée comme ayant la mémoire saturée.
+
 ## [1.1.29] - 2026-12-25
 
 ### Corrigé

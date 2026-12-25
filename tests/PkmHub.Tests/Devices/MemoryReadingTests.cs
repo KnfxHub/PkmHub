@@ -87,8 +87,9 @@ public class MemoryReadingTests
 
     [Theory]
     [InlineData(20, MemoryPressure.Normal)]
-    [InlineData(8, MemoryPressure.Low)]
-    [InlineData(3, MemoryPressure.Critical)]
+    [InlineData(9, MemoryPressure.Normal)]
+    [InlineData(5, MemoryPressure.Low)]
+    [InlineData(2, MemoryPressure.Critical)]
     public void Sans_verdict_d_android_la_part_disponible_tranche(int percentFree, MemoryPressure expected)
     {
         // Android 11 has no "am memory-factor": it answers with an error
