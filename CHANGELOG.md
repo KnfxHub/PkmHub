@@ -4,6 +4,12 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.33] - 2026-12-25
+
+### Changed
+
+- Tablets: the first game after PkmHub starts wakes the tablet for three seconds again, so the game has time to show.
+
 ## [1.1.32] - 2026-12-25
 
 ### Changed

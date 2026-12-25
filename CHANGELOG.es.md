@@ -4,6 +4,12 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.33] - 2026-12-25
+
+### Cambiado
+
+- Tabletas: el primer juego tras iniciar PkmHub vuelve a despertar la tableta tres segundos, para dar tiempo a que el juego se muestre.
+
 ## [1.1.32] - 2026-12-25
 
 ### Cambiado

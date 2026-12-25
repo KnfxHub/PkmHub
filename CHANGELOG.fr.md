@@ -4,6 +4,12 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.33] - 2026-12-25
+
+### Modifié
+
+- Tablettes : le premier jeu après le lancement de PkmHub réveille de nouveau la tablette trois secondes, pour laisser au jeu le temps de s'afficher.
+
 ## [1.1.32] - 2026-12-25
 
 ### Modifié

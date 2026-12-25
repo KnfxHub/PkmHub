@@ -2208,7 +2208,9 @@ public sealed partial class GameLauncher : IAsyncDisposable
     private static bool AutomaticScreenOff => false;
 
     /// <summary>How long a tablet woken for a window stays lit before going dark again.</summary>
-    private static readonly TimeSpan WakeAtStartup = TimeSpan.FromMilliseconds(700);
+    // Back to three seconds (2026-12-25): with 700 ms the game had not
+    // always drawn before the screen went dark again.
+    private static readonly TimeSpan WakeAtStartup = TimeSpan.FromSeconds(3);
 
     /// <summary>
     /// Once everything has opened at startup, every sleeping tablet is woken
@@ -2353,7 +2355,7 @@ public sealed partial class GameLauncher : IAsyncDisposable
 
             // A plain wake, then dark again at once by the hold: a sleeping
             // Android lights its screen as it wakes, nothing avoids that,
-            // but it now lasts about a second instead of three. Only the
+            // but it lasts only three seconds. Only the
             // first opening after PkmHub starts finds the tablet asleep:
             // the hold then keeps it awake, screen dark, between windows.
             _ = await _devices.WakeAsync(serial).ConfigureAwait(false);
