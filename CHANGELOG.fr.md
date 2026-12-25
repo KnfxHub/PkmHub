@@ -4,6 +4,12 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.31] - 2026-12-25
+
+### Corrigé
+
+- Tablettes : à la fermeture de la dernière fenêtre de jeu d'une tablette, son écran reste éteint au lieu de se rallumer, ce qui laissait parfois l'une d'elles noire. Un écran allumé avec l'ampoule avant la fermeture reste allumé.
+
 ## [1.1.30] - 2026-12-25
 
 ### Corrigé

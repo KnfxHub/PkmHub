@@ -4,6 +4,12 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.31] - 2026-12-25
+
+### Corregido
+
+- Tabletas: al cerrarse la última ventana de juego de una tableta, su pantalla se queda apagada en lugar de volver a encenderse, lo que a veces dejaba una de ellas negra. Una pantalla encendida con la bombilla antes del cierre sigue encendida.
+
 ## [1.1.30] - 2026-12-25
 
 ### Corregido

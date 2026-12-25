@@ -4,6 +4,12 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.31] - 2026-12-25
+
+### Fixed
+
+- Tablets: when the last game window of a tablet closes, its screen stays off instead of lighting up again, where one of them sometimes stayed dark. A screen lit with the bulb before closing stays lit.
+
 ## [1.1.30] - 2026-12-25
 
 ### Fixed

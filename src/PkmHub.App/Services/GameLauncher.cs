@@ -149,6 +149,11 @@ public sealed partial class GameLauncher : IAsyncDisposable
                 release.ExitCode,
                 release.LastLines);
             LitPanelsChanged?.Invoke(this, EventArgs.Empty);
+
+            if (!release.OnItsOwn)
+            {
+                _ = SleepAfterLastWindowAsync(device);
+            }
         };
 
         // Whether to stop the game on close is decided at the moment
@@ -2309,6 +2314,41 @@ public sealed partial class GameLauncher : IAsyncDisposable
         catch (Exception exception) when (exception is not OutOfMemoryException)
         {
             LogScreenNotChecked(exception, deviceId);
+        }
+    }
+
+    /// <summary>Set once the application's last close has begun.</summary>
+    private volatile bool _quittingAll;
+
+    /// <summary>
+    /// The last game window of a tablet whose screen was held dark has
+    /// closed: the tablet is put to sleep, as its bulb would.
+    ///
+    /// Stopping the screen-off session relit the screens, and one of three
+    /// often stayed dark while Android read it lit (2026-12-25), the defect
+    /// the quit already works around. The screens now stay off, as the
+    /// player asked; the bulb lights them. A screen lit by the bulb before
+    /// the close has no screen-off session left, so it never comes here
+    /// and stays lit. Not during a reopen, which closes windows only to
+    /// open them again, nor on quitting, which does its own.
+    /// </summary>
+    private async Task SleepAfterLastWindowAsync(string deviceId)
+    {
+        try
+        {
+            // The closed windows hand the screen back first.
+            await Task.Delay(TimeSpan.FromSeconds(2)).ConfigureAwait(false);
+
+            if (_quittingAll || _reopening.CurrentCount == 0 || IsPlaying(deviceId))
+            {
+                return;
+            }
+
+            await SwitchPanelAsync(deviceId, light: false).ConfigureAwait(false);
+        }
+        catch (Exception exception) when (exception is not OutOfMemoryException)
+        {
+            LogScreenNotOff(exception, deviceId);
         }
     }
 
@@ -5824,6 +5864,8 @@ public sealed partial class GameLauncher : IAsyncDisposable
     /// </summary>
     public async Task CloseAllForQuitAsync(CancellationToken cancellationToken = default)
     {
+        _quittingAll = true;
+
         var tablets = _serials.Keys.ToList();
 
         // The PC game alongside the tablets' windows, not after them: the
