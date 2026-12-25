@@ -6,6 +6,10 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [1.1.37] - 2026-12-25
 
+### Cambiado
+
+- Barra superior: al pasar el ratón por una pestaña se muestra su nombre, como en la elegida. El menú «…» se ha rediseñado: cada herramienta con su icono en un cuadrado teñido y una breve explicación.
+
 ### Corregido
 
 - Dispositivos: tras renombrar una cuenta, Intro, Escape o un clic en otro sitio terminan la edición; el cursor ya no se queda en el campo hasta cambiar de pestaña.

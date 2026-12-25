@@ -3231,4 +3231,10 @@ Un teléfono ya vinculado por Wi-Fi vuelve solo.</value>
   <data name="ToolOptimize" xml:space="preserve">
     <value>Optimizar las tabletas</value>
   </data>
+  <data name="ToolPerformanceHint" xml:space="preserve">
+    <value>Respuesta, memoria, temperatura, con consejos</value>
+  </data>
+  <data name="ToolOptimizeHint" xml:space="preserve">
+    <value>Menos animaciones, apps en segundo plano cerradas</value>
+  </data>
 </root>

@@ -6,6 +6,10 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [1.1.37] - 2026-12-25
 
+### Changed
+
+- Top bar: hovering a tab shows its name, as on the chosen one. The "..." menu is redrawn: each tool with its icon in a tinted square and a short hint.
+
 ### Fixed
 
 - Devices: after renaming an account, Enter, Escape or a click elsewhere now ends the edit; the cursor no longer stays in the field until another tab is opened.

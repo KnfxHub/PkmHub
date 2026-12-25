@@ -6,6 +6,10 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [1.1.37] - 2026-12-25
 
+### Modifié
+
+- Barre du haut : survoler un onglet affiche son nom, comme sur l'onglet choisi. Le menu « … » est redessiné : chaque outil avec son icône dans un carré teinté et une courte explication.
+
 ### Corrigé
 
 - Appareils : après avoir renommé un compte, Entrée, Échap ou un clic ailleurs termine la modification ; le curseur ne reste plus dans le champ jusqu'au changement d'onglet.

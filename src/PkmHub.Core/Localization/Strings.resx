@@ -3231,4 +3231,10 @@ A phone already paired over Wi-Fi comes back on its own.</value>
   <data name="ToolOptimize" xml:space="preserve">
     <value>Optimize the tablets</value>
   </data>
+  <data name="ToolPerformanceHint" xml:space="preserve">
+    <value>Responsiveness, memory, temperature, with advice</value>
+  </data>
+  <data name="ToolOptimizeHint" xml:space="preserve">
+    <value>Fewer animations, background apps closed</value>
+  </data>
 </root>
