@@ -4,6 +4,12 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.32] - 2026-12-25
+
+### Changed
+
+- Tablets: closing their game windows no longer lights their screens, even for a moment: the tablet stays awake with its screen off, so the next game opens without waking it. Only the first game after PkmHub starts wakes the tablet, for about a second instead of three.
+
 ## [1.1.31] - 2026-12-25
 
 ### Fixed

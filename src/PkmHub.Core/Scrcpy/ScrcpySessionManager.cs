@@ -177,6 +177,15 @@ public sealed class ScrcpySessionManager : IAsyncDisposable
     private readonly SemaphoreSlim _screenKeepersLock = new(1, 1);
 
     /// <summary>
+    /// When true, the screen-off and keep-awake sessions outlive the
+    /// phone's last game window: closing it then does not relight the
+    /// screen, and the phone stays awake for the next opening, which so
+    /// needs no wake. They end with the application, or when the bulb
+    /// lights the screen.
+    /// </summary>
+    public bool KeepScreenAfterLastWindow { get; set; }
+
+    /// <summary>
     /// Windowless sessions carrying a phone's sound, by device id, once the
     /// window that carried it has closed. See <see cref="PassSoundOnAsync" />.
     /// </summary>
@@ -757,6 +766,15 @@ public sealed class ScrcpySessionManager : IAsyncDisposable
                 return;
             }
 
+            // Kept holding the screen dark and the phone awake: stopping
+            // them relit the screen at every close, and one tablet of three
+            // often stayed black while Android read it lit (2026-12-25).
+            if (KeepScreenAfterLastWindow
+                && _screenKeepers.TryGetValue(deviceId, out var holding) && !holding.HasExited)
+            {
+                return;
+            }
+
             _ = _screenKeepers.TryRemove(deviceId, out keeper);
             _ = _awakeKeepers.TryRemove(deviceId, out awake);
         }
@@ -773,6 +791,47 @@ public sealed class ScrcpySessionManager : IAsyncDisposable
         if (awake is not null)
         {
             await StopKeeperAsync(awake).ConfigureAwait(false);
+        }
+    }
+
+    /// <summary>
+    /// Stops the screen-off and keep-awake sessions of every phone with no
+    /// game window left, those <see cref="KeepScreenAfterLastWindow" /> kept.
+    /// </summary>
+    public async Task ReleaseIdleHoldsAsync()
+    {
+        List<IProcessSession> stopping = [];
+
+        await _screenKeepersLock.WaitAsync().ConfigureAwait(false);
+
+        try
+        {
+            foreach (var deviceId in _screenKeepers.Keys.Concat(_awakeKeepers.Keys).Distinct(StringComparer.Ordinal).ToList())
+            {
+                if (HasLiveSessionOn(deviceId, except: null))
+                {
+                    continue;
+                }
+
+                if (_screenKeepers.TryRemove(deviceId, out var keeper))
+                {
+                    stopping.Add(keeper);
+                }
+
+                if (_awakeKeepers.TryRemove(deviceId, out var awake))
+                {
+                    stopping.Add(awake);
+                }
+            }
+        }
+        finally
+        {
+            _screenKeepersLock.Release();
+        }
+
+        foreach (var keeper in stopping)
+        {
+            await StopKeeperAsync(keeper).ConfigureAwait(false);
         }
     }
 

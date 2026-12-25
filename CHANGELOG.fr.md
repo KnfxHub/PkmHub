@@ -4,6 +4,12 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.32] - 2026-12-25
+
+### Modifié
+
+- Tablettes : fermer leurs fenêtres de jeu n'allume plus leurs écrans, même un instant : la tablette reste éveillée écran éteint, et le jeu suivant s'ouvre sans la réveiller. Seul le premier jeu après le lancement de PkmHub réveille la tablette, environ une seconde au lieu de trois.
+
 ## [1.1.31] - 2026-12-25
 
 ### Corrigé

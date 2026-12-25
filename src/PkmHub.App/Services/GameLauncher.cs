@@ -121,6 +121,9 @@ public sealed partial class GameLauncher : IAsyncDisposable
         // all: the window vanished and the log stayed silent.
         _sessions.SessionChanged += OnSessionChanged;
 
+        // The screens stay dark between game windows (asked on 2026-12-25).
+        _sessions.KeepScreenAfterLastWindow = true;
+
         // Two Galaxy S25 never showed the "Switch off" line, and a log
         // that only spoke of unreadable answers said nothing: every step
         // between the setting and the line goes there, on change only.
@@ -149,11 +152,6 @@ public sealed partial class GameLauncher : IAsyncDisposable
                 release.ExitCode,
                 release.LastLines);
             LitPanelsChanged?.Invoke(this, EventArgs.Empty);
-
-            if (!release.OnItsOwn)
-            {
-                _ = SleepAfterLastWindowAsync(device);
-            }
         };
 
         // Whether to stop the game on close is decided at the moment
@@ -2045,10 +2043,13 @@ public sealed partial class GameLauncher : IAsyncDisposable
     {
         await _sessions.LightScreenAsync(deviceId).ConfigureAwait(false);
 
+        // No window open, the screen held dark since the last one closed:
+        // the phone is reached by its own serial.
         var serial = _sessions.ActiveSessions
             .Where(s => s.IsAlive && string.Equals(s.Target.DeviceId, deviceId, StringComparison.Ordinal))
             .Select(s => Routable(s.Target))
-            .FirstOrDefault();
+            .FirstOrDefault()
+            ?? (_serials.TryGetValue(deviceId, out var own) ? own : null);
 
         // At startup a dark tablet is most often simply asleep: a plain
         // wake lights it at once, where the sleep-and-wake below cost the
@@ -2207,7 +2208,7 @@ public sealed partial class GameLauncher : IAsyncDisposable
     private static bool AutomaticScreenOff => false;
 
     /// <summary>How long a tablet woken for a window stays lit before going dark again.</summary>
-    private static readonly TimeSpan WakeAtStartup = TimeSpan.FromSeconds(3);
+    private static readonly TimeSpan WakeAtStartup = TimeSpan.FromMilliseconds(700);
 
     /// <summary>
     /// Once everything has opened at startup, every sleeping tablet is woken
@@ -2317,41 +2318,6 @@ public sealed partial class GameLauncher : IAsyncDisposable
         }
     }
 
-    /// <summary>Set once the application's last close has begun.</summary>
-    private volatile bool _quittingAll;
-
-    /// <summary>
-    /// The last game window of a tablet whose screen was held dark has
-    /// closed: the tablet is put to sleep, as its bulb would.
-    ///
-    /// Stopping the screen-off session relit the screens, and one of three
-    /// often stayed dark while Android read it lit (2026-12-25), the defect
-    /// the quit already works around. The screens now stay off, as the
-    /// player asked; the bulb lights them. A screen lit by the bulb before
-    /// the close has no screen-off session left, so it never comes here
-    /// and stays lit. Not during a reopen, which closes windows only to
-    /// open them again, nor on quitting, which does its own.
-    /// </summary>
-    private async Task SleepAfterLastWindowAsync(string deviceId)
-    {
-        try
-        {
-            // The closed windows hand the screen back first.
-            await Task.Delay(TimeSpan.FromSeconds(2)).ConfigureAwait(false);
-
-            if (_quittingAll || _reopening.CurrentCount == 0 || IsPlaying(deviceId))
-            {
-                return;
-            }
-
-            await SwitchPanelAsync(deviceId, light: false).ConfigureAwait(false);
-        }
-        catch (Exception exception) when (exception is not OutOfMemoryException)
-        {
-            LogScreenNotOff(exception, deviceId);
-        }
-    }
-
     /// <summary>The tablets being woken for a window right now.</summary>
     private readonly ConcurrentDictionary<string, byte> _wakingForWindow = new(StringComparer.Ordinal);
 
@@ -2385,11 +2351,13 @@ public sealed partial class GameLauncher : IAsyncDisposable
                 return;
             }
 
-            await SwitchPanelAsync(deviceId, light: true, plainWakeFirst: true).ConfigureAwait(false);
+            // A plain wake, then dark again at once by the hold: a sleeping
+            // Android lights its screen as it wakes, nothing avoids that,
+            // but it now lasts about a second instead of three. Only the
+            // first opening after PkmHub starts finds the tablet asleep:
+            // the hold then keeps it awake, screen dark, between windows.
+            _ = await _devices.WakeAsync(serial).ConfigureAwait(false);
             _ = await _devices.DismissLockScreenAsync(serial).ConfigureAwait(false);
-
-            // Long enough for the game to draw its first frames unlocked,
-            // short enough not to be noticed.
             await Task.Delay(WakeAtStartup).ConfigureAwait(false);
 
             if (await ReadScreenDarkAsync(deviceId).ConfigureAwait(false) == false)
@@ -2547,7 +2515,9 @@ public sealed partial class GameLauncher : IAsyncDisposable
 
         try
         {
-            if (!IsPlaying(deviceId))
+            // Held dark with no window open, the phone is awake: lit the
+            // way a playing one is, by releasing the hold.
+            if (!IsPlaying(deviceId) && !(light && _sessions.HoldsScreenOff(deviceId)))
             {
                 await SleepOrWakeIdleAsync(deviceId, light).ConfigureAwait(false);
             }
@@ -5864,7 +5834,10 @@ public sealed partial class GameLauncher : IAsyncDisposable
     /// </summary>
     public async Task CloseAllForQuitAsync(CancellationToken cancellationToken = default)
     {
-        _quittingAll = true;
+        // On quitting, the holds end with the windows, as before: the quit
+        // then puts every tablet to sleep its own way.
+        _sessions.KeepScreenAfterLastWindow = false;
+        await _sessions.ReleaseIdleHoldsAsync().ConfigureAwait(false);
 
         var tablets = _serials.Keys.ToList();
 

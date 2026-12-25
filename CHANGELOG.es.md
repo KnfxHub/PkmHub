@@ -4,6 +4,12 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.32] - 2026-12-25
+
+### Cambiado
+
+- Tabletas: cerrar sus ventanas de juego ya no enciende sus pantallas, ni un instante: la tableta sigue despierta con la pantalla apagada y el siguiente juego se abre sin despertarla. Solo el primer juego tras iniciar PkmHub despierta la tableta, alrededor de un segundo en lugar de tres.
+
 ## [1.1.31] - 2026-12-25
 
 ### Corregido
