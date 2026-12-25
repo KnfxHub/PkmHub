@@ -613,6 +613,9 @@ public partial class ConfiguratorWindow : Window
 
     private void OnHide(object sender, RoutedEventArgs e) => Vanish();
 
+    /// <summary>A tool picked from the "..." menu: the menu closes, the tool runs.</summary>
+    private void OnToolsItemClick(object sender, RoutedEventArgs e) => ToolsMenu.IsChecked = false;
+
     private void OnMinimize(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
 
     /// <summary>

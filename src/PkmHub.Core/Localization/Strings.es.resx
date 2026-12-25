@@ -2664,9 +2664,6 @@ Un teléfono ya vinculado por Wi-Fi vuelve solo.</value>
   <data name="PcGameCloseOnQuit" xml:space="preserve">
     <value>Cerrar PokeMMO en PC al salir de PkmHub</value>
   </data>
-  <data name="AllScreens" xml:space="preserve">
-    <value>Todas</value>
-  </data>
   <data name="AllScreensTip" xml:space="preserve">
     <value>Encender o apagar la pantalla de todas las tabletas a la vez: basta una encendida para apagarlas todas. La bombilla de cada tableta sigue funcionando una a una.</value>
   </data>
@@ -3224,5 +3221,14 @@ Un teléfono ya vinculado por Wi-Fi vuelve solo.</value>
   </data>
   <data name="SoftwareDecodingTip" xml:space="preserve">
     <value>Decodifica el vídeo de las tabletas con el procesador del PC en lugar de su tarjeta gráfica. Márcalo si una ventana a veces se vuelve toda verde. Exige más al procesador del PC. Se aplica al reabrir las ventanas.</value>
+  </data>
+  <data name="MoreToolsTip" xml:space="preserve">
+    <value>Más herramientas</value>
+  </data>
+  <data name="ToolPerformance" xml:space="preserve">
+    <value>Probar el rendimiento</value>
+  </data>
+  <data name="ToolOptimize" xml:space="preserve">
+    <value>Optimizar las tabletas</value>
   </data>
 </root>

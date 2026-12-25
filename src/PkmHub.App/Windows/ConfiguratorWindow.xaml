@@ -380,37 +380,37 @@
             <!-- The four pages, always there, one click from any other:
                  Appareils, Guides, Baies, Event (2026-11-25). -->
             <RadioButton x:Name="TabDevices" Style="{StaticResource OutlineToggle}" FocusVisualStyle="{x:Null}" GroupName="Tabs"
-                         IsChecked="True" ToolTip="{loc:T TabDevices}" Margin="0,0,8,0" Padding="10,4" VerticalAlignment="Center">
+                         IsChecked="True" ToolTip="{loc:T TabDevices}" Margin="0,0,4,0" Padding="8,5" VerticalAlignment="Center">
               <StackPanel Orientation="Horizontal">
                 <Path Width="17" Height="13" Stretch="Uniform" VerticalAlignment="Center" StrokeThickness="1.4" StrokeLineJoin="Round"
                       Stroke="{DynamicResource AccentBrush}"
                       Data="M 2.5,2 H 15.5 A 1.5,1.5 0 0 1 17,3.5 V 11.5 A 1.5,1.5 0 0 1 15.5,13 H 2.5 A 1.5,1.5 0 0 1 1,11.5 V 3.5 A 1.5,1.5 0 0 1 2.5,2 Z M 8,11 H 10" />
-                <TextBlock Text="{loc:T TabDevices}" Margin="6,0,0,0" VerticalAlignment="Center" />
+                
               </StackPanel>
             </RadioButton>
             <!-- The guides, named and near the start of the line: an icon
                  alone at the far right was too easy to miss. -->
             <RadioButton x:Name="TabGuide" Style="{StaticResource OutlineToggle}" FocusVisualStyle="{x:Null}" GroupName="Tabs"
                          PreviewMouseLeftButtonDown="OnGuidesTabDown"
-                         ToolTip="{loc:T TabGuide}" Margin="0,0,8,0" Padding="10,4" VerticalAlignment="Center">
+                         ToolTip="{loc:T TabGuide}" Margin="0,0,4,0" Padding="8,5" VerticalAlignment="Center">
               <StackPanel Orientation="Horizontal">
                 <Path Width="16" Height="16" Stretch="Uniform" VerticalAlignment="Center" Data="M 2,3.5 C 4.5,2.5 6.5,2.8 8,4 C 9.5,2.8 11.5,2.5 14,3.5 V 13 C 11.5,12 9.5,12.3 8,13.5 C 6.5,12.3 4.5,12 2,13 Z M 8,4 V 13.5" StrokeThickness="1.4" StrokeLineJoin="Round"
                       Stroke="{DynamicResource AccentBrush}" />
-                <TextBlock Text="{loc:T TabGuide}" Margin="6,0,0,0" VerticalAlignment="Center" />
+                
               </StackPanel>
             </RadioButton>
             <!-- The berries, with a red badge in the corner like a phone's
                  notification while some want water or are ready. -->
-            <Grid Margin="0">
+            <Grid Margin="0,0,4,0">
               <RadioButton x:Name="TabBerries" Style="{StaticResource OutlineToggle}" FocusVisualStyle="{x:Null}" GroupName="Tabs"
-                           ToolTip="{loc:T UiBerriesTip}" Padding="10,4" HorizontalContentAlignment="Left">
+                           ToolTip="{loc:T UiBerriesTip}" Padding="8,5" HorizontalContentAlignment="Left">
                 <StackPanel Orientation="Horizontal">
                   <Canvas Width="16" Height="16" VerticalAlignment="Center">
                     <Path Data="M 8,5 C 8.5,3 10,1.8 12.5,1.6 C 12.2,3.6 10.6,4.8 8,5 Z" Fill="#FF7BC86C" />
                     <Ellipse Canvas.Left="2" Canvas.Top="5" Width="12" Height="10.5" Fill="#FFE0526B" />
                     <Ellipse Canvas.Left="4.5" Canvas.Top="7.2" Width="2.6" Height="2.2" Fill="#66FFFFFF" />
                   </Canvas>
-                  <TextBlock Text="{loc:T UiBerries}" Margin="6,0,0,0" VerticalAlignment="Center" />
+                  
                 </StackPanel>
               </RadioButton>
               <Border HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-7,-7,0"
@@ -423,16 +423,16 @@
             </Grid>
             <!-- The swarms, beside the berries: what Alphapedia posts in the
                  player's channels, with a red badge for what came unseen (2026-11-25). -->
-            <Grid Margin="8,0,0,0">
+            <Grid Margin="0">
               <RadioButton x:Name="TabSwarms" Style="{StaticResource OutlineToggle}" FocusVisualStyle="{x:Null}" GroupName="Tabs"
-                           ToolTip="{loc:T UiEventTip}" Padding="10,4" HorizontalContentAlignment="Left">
+                           ToolTip="{loc:T UiEventTip}" Padding="8,5" HorizontalContentAlignment="Left">
                 <StackPanel Orientation="Horizontal">
                   <!-- A bell, drawn like the devices' and guides' icons (2026-11-25). -->
                   <Path Width="16" Height="16" Stretch="Uniform" VerticalAlignment="Center" StrokeThickness="1.4"
                         StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
                         Stroke="{DynamicResource AccentBrush}"
                         Data="M 8,1.8 C 5.3,1.8 3.6,3.9 3.6,6.6 V 9.6 L 2,11.6 V 12.4 H 14 V 11.6 L 12.4,9.6 V 6.6 C 12.4,3.9 10.7,1.8 8,1.8 Z M 6.3,13.8 A 1.8,1.8 0 0 0 9.7,13.8" />
-                  <TextBlock Text="{loc:T UiEvent}" Margin="6,0,0,0" VerticalAlignment="Center" />
+                  
                 </StackPanel>
               </RadioButton>
               <Border HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-7,-7,0"
@@ -445,27 +445,31 @@
             </Grid>
             <!-- The catch calculator, last: a crosshair, drawn like the others (2026-11-29). -->
             <RadioButton x:Name="TabCapture" Style="{StaticResource OutlineToggle}" FocusVisualStyle="{x:Null}" GroupName="Tabs"
-                         ToolTip="{loc:T UiCaptureTip}" Margin="8,0,0,0" Padding="10,4" VerticalAlignment="Center">
+                         ToolTip="{loc:T UiCaptureTip}" Margin="4,0,0,0" Padding="8,5" VerticalAlignment="Center">
               <StackPanel Orientation="Horizontal">
                 <Path Width="16" Height="16" Stretch="Uniform" VerticalAlignment="Center" StrokeThickness="1.4"
                       StrokeStartLineCap="Round" StrokeEndLineCap="Round" Stroke="{DynamicResource AccentBrush}"
                       Data="M 8,2.5 A 5.5,5.5 0 1 1 7.99,2.5 Z M 8,0.5 V 4.5 M 8,11.5 V 15.5 M 0.5,8 H 4.5 M 11.5,8 H 15.5" />
-                <TextBlock Text="{loc:T UiCapture}" Margin="6,0,0,0" VerticalAlignment="Center" />
+                
               </StackPanel>
             </RadioButton>
+            <!-- The tabs are icons alone (2026-12-25): the open page is named beside them. -->
+            <Grid Margin="10,0,0,0" VerticalAlignment="Center">
+              <TextBlock Text="{loc:T TabDevices}" FontWeight="SemiBold" Visibility="{Binding IsChecked, ElementName=TabDevices, Converter={StaticResource BoolToVisibility}}" />
+              <TextBlock Text="{loc:T TabGuide}" FontWeight="SemiBold" Visibility="{Binding IsChecked, ElementName=TabGuide, Converter={StaticResource BoolToVisibility}}" />
+              <TextBlock Text="{loc:T UiBerries}" FontWeight="SemiBold" Visibility="{Binding IsChecked, ElementName=TabBerries, Converter={StaticResource BoolToVisibility}}" />
+              <TextBlock Text="{loc:T UiEvent}" FontWeight="SemiBold" Visibility="{Binding IsChecked, ElementName=TabSwarms, Converter={StaticResource BoolToVisibility}}" />
+              <TextBlock Text="{loc:T UiCapture}" FontWeight="SemiBold" Visibility="{Binding IsChecked, ElementName=TabCapture, Converter={StaticResource BoolToVisibility}}" />
+            </Grid>
             </StackPanel>
           </StackPanel>
 
           <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="6,0,0,0">
-            <!-- The tablets' tools, on the devices page only. -->
-            <!-- The bulb, then the speed test and the optimizer, on the one line (2026-11-25). -->
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Visibility="{Binding IsChecked, ElementName=TabDevices, Converter={StaticResource BoolToVisibility}}">
-                  <!-- The general bulb: every tablet's screen in one click. -->
-                  <Button Padding="8,3" Margin="0,0,6,0"
-                          Style="{StaticResource OutlineButton}" VerticalAlignment="Center"
-                          Command="{Binding Instances.ToggleAllPanelsCommand}" ToolTip="{loc:T AllScreensTip}">
-                    <StackPanel Orientation="Horizontal">
-                      <Grid Width="18" Height="18" Margin="0,0,6,0" VerticalAlignment="Center">
+            <!-- On every page (2026-12-25): the general bulb, then the tools
+                 kept in a menu, the performance test and the optimizer. -->
+            <Button Padding="7,5" Margin="0,0,6,0" Style="{StaticResource OutlineButton}" VerticalAlignment="Center"
+                    Command="{Binding Instances.ToggleAllPanelsCommand}" ToolTip="{loc:T AllScreensTip}">
+              <Grid Width="18" Height="18" VerticalAlignment="Center">
                         <Viewbox Stretch="Uniform" Visibility="{Binding Instances.AllScreensDark, Converter={StaticResource InverseBoolToVisibility}}">
                           <Canvas Width="16" Height="16">
                             <Path Data="M 8,0.6 V 1.8 M 2.9,2.5 L 3.7,3.3 M 13.1,2.5 L 12.3,3.3 M 0.8,7.2 H 2.1 M 13.9,7.2 H 15.2" Stroke="#FFF2C94C" StrokeThickness="1.1" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
@@ -480,33 +484,41 @@
                           </Canvas>
                         </Viewbox>
                       </Grid>
-                      <TextBlock Text="{loc:T AllScreens}" VerticalAlignment="Center" />
-                    </StackPanel>
-                  </Button>
-              <StackPanel Orientation="Horizontal">
-                  <!-- Performance test of every tablet. -->
-                  <Button Margin="0,0,6,0" Padding="6,3"
-                          Style="{StaticResource OutlineButton}" VerticalAlignment="Center"
+            </Button>
+            <ToggleButton x:Name="ToolsMenu" Style="{StaticResource OutlineToggle}" FocusVisualStyle="{x:Null}"
+                          Padding="7,5" VerticalAlignment="Center" ToolTip="{loc:T MoreToolsTip}">
+              <Path Width="16" Height="16" Stretch="None" VerticalAlignment="Center" Fill="{DynamicResource TextBrush}"
+                    Data="M 2.5,8 A 1.4,1.4 0 1 0 5.3,8 A 1.4,1.4 0 1 0 2.5,8 Z M 6.6,8 A 1.4,1.4 0 1 0 9.4,8 A 1.4,1.4 0 1 0 6.6,8 Z M 10.7,8 A 1.4,1.4 0 1 0 13.5,8 A 1.4,1.4 0 1 0 10.7,8 Z" />
+            </ToggleButton>
+            <Popup IsOpen="{Binding IsChecked, ElementName=ToolsMenu, Mode=TwoWay}" StaysOpen="False"
+                   Placement="Bottom" PlacementTarget="{Binding ElementName=ToolsMenu}"
+                   AllowsTransparency="True" PopupAnimation="Fade" HorizontalOffset="-196">
+              <Border Background="{DynamicResource SurfaceBrush}" Width="230" Margin="0,4,0,0" Padding="4"
+                      BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{StaticResource Radius}">
+                <StackPanel>
+                  <Button Style="{StaticResource QuietButton}" HorizontalContentAlignment="Left" Padding="10,7" Click="OnToolsItemClick"
                           Command="{Binding Instances.TestPerformanceCommand}" ToolTip="{loc:T PerfTip}">
                     <StackPanel Orientation="Horizontal">
                       <Path Width="16" Height="16" VerticalAlignment="Center" Data="M 2.5,11.5 A 5.5,5.5 0 1 1 13.5,11.5 M 8,11.5 L 10.8,6.6"
                             Stroke="{DynamicResource AccentBrush}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                      <TextBlock Text="{loc:T ToolPerformance}" Margin="10,0,0,0" VerticalAlignment="Center" />
                     </StackPanel>
                   </Button>
-                  <!-- General lightning: optimize every tablet. -->
-                  <Button Padding="6,3"
-                          Style="{StaticResource OutlineButton}" VerticalAlignment="Center"
+                  <Button Style="{StaticResource QuietButton}" HorizontalContentAlignment="Left" Padding="10,7" Click="OnToolsItemClick"
                           Command="{Binding Instances.OptimizeAllCommand}" ToolTip="{loc:T OptimizeAllTip}">
-                    <Canvas Width="16" Height="16">
+                    <StackPanel Orientation="Horizontal">
+                      <Canvas Width="16" Height="16">
                     <Path Data="M 13.5,1.5 L 8.2,8.2" Stroke="#FFB07A48" StrokeThickness="1.8" StrokeStartLineCap="Round" />
                     <Path Data="M 7,7 L 9.6,9.6 L 6.8,14.6 C 5,15 3,14.4 1.4,13.2 Z" Fill="#FFF2C94C" Stroke="#FFC89A20" StrokeThickness="0.8" StrokeLineJoin="Round" />
                     <Path Data="M 4.2,12.3 L 6.6,10.2 M 2.8,12.9 L 5.4,9.6" Stroke="#FFC89A20" StrokeThickness="0.8" StrokeStartLineCap="Round" />
                     <Path Data="M 12.5,11 V 13 M 11.5,12 H 13.5 M 14.5,7.5 V 8.9 M 13.8,8.2 H 15.2" Stroke="#FFF2C94C" StrokeThickness="1" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
                   </Canvas>
+                      <TextBlock Text="{loc:T ToolOptimize}" Margin="10,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
                   </Button>
-              </StackPanel>
-            </StackPanel>
-
+                </StackPanel>
+              </Border>
+            </Popup>
           </StackPanel>
         </Grid>
 

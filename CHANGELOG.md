@@ -4,6 +4,12 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.34] - 2026-12-25
+
+### Changed
+
+- Top bar: the tabs are icons, with the open page's name beside them. On the right, the general bulb and a "..." menu holding the performance test and the optimizer, on every page.
+
 ## [1.1.33] - 2026-12-25
 
 ### Changed

@@ -4,6 +4,12 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.34] - 2026-12-25
+
+### Cambiado
+
+- Barra superior: las pestañas son iconos, con el nombre de la página abierta al lado. A la derecha, la bombilla general y un menú «…» con la prueba de rendimiento y la optimización, en todas las páginas.
+
 ## [1.1.33] - 2026-12-25
 
 ### Cambiado

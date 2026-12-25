@@ -4,6 +4,12 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.34] - 2026-12-25
+
+### Modifié
+
+- Barre du haut : les onglets sont des icônes, avec le nom de la page ouverte à côté. À droite, l'ampoule générale et un menu « … » qui contient le test de performance et l'optimisation, sur toutes les pages.
+
 ## [1.1.33] - 2026-12-25
 
 ### Modifié

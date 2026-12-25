@@ -2664,9 +2664,6 @@ A phone already paired over Wi-Fi comes back on its own.</value>
   <data name="PcGameCloseOnQuit" xml:space="preserve">
     <value>Close PokeMMO on PC when I quit PkmHub</value>
   </data>
-  <data name="AllScreens" xml:space="preserve">
-    <value>All</value>
-  </data>
   <data name="AllScreensTip" xml:space="preserve">
     <value>Turn every tablet's screen on or off at once: one lit is enough to turn them all off. Each tablet's own bulb still works one by one.</value>
   </data>
@@ -3224,5 +3221,14 @@ A phone already paired over Wi-Fi comes back on its own.</value>
   </data>
   <data name="SoftwareDecodingTip" xml:space="preserve">
     <value>Decodes the tablets' video on the PC's processor instead of its graphics card. Tick it if a window sometimes turns all green. Uses more of the PC's processor. Applies when the windows reopen.</value>
+  </data>
+  <data name="MoreToolsTip" xml:space="preserve">
+    <value>More tools</value>
+  </data>
+  <data name="ToolPerformance" xml:space="preserve">
+    <value>Test performance</value>
+  </data>
+  <data name="ToolOptimize" xml:space="preserve">
+    <value>Optimize the tablets</value>
   </data>
 </root>
