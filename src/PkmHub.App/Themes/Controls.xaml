@@ -368,6 +368,48 @@
     </Setter>
   </Style>
 
+  <!-- A tab of the top bar (2026-12-25): no frame of its own, the group
+       around the tabs draws one. Muted, it turns accent once chosen, its
+       icon with it: the icon strokes with the tab's foreground. -->
+  <Style x:Key="SegmentTab" TargetType="ToggleButton">
+    <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+    <Setter Property="FontSize" Value="{StaticResource FontMedium}" />
+    <Setter Property="Padding" Value="8,5" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ToggleButton">
+          <Border x:Name="Root" Background="{TemplateBinding Background}" CornerRadius="{StaticResource RadiusKey}"
+                  Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Root" Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+              <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            </Trigger>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="Root" Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+              <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- An outline icon on a 24 unit grid, drawn in a Viewbox (2026-12-25):
+       round ends, stroke 2, in the colour of the control holding it. -->
+  <Style x:Key="LineIcon" TargetType="Path">
+    <Setter Property="StrokeThickness" Value="2" />
+    <Setter Property="StrokeStartLineCap" Value="Round" />
+    <Setter Property="StrokeEndLineCap" Value="Round" />
+    <Setter Property="StrokeLineJoin" Value="Round" />
+    <Setter Property="Stroke" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Control}}" />
+  </Style>
+
   <!-- A button within a group: the bottom bar's three arranging
        actions sit within a single frame, separated by a divider. They
        therefore have no border or corner of their own, and it's the

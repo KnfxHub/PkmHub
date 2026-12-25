@@ -4,6 +4,12 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.36] - 2026-12-25
+
+### Changed
+
+- Top bar: new outline icons, the tabs grouped in a single frame, the selected one in the accent colour.
+
 ## [1.1.35] - 2026-12-25
 
 ### Changed

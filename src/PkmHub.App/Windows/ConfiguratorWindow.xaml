@@ -376,46 +376,38 @@
                 <TextBlock Text="{loc:T UiAllGuides}" Margin="8,0,0,0" VerticalAlignment="Center" />
               </StackPanel>
             </Button>
-            <StackPanel x:Name="TabsPanel" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,10,0">
+            <Border x:Name="TabsPanel" VerticalAlignment="Center" Margin="0,0,10,0" Padding="2" BorderThickness="1"
+                    BorderBrush="{DynamicResource BorderBrush}" CornerRadius="{StaticResource RadiusKey}">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
             <!-- Icons alone, the selected tab named beside its icon (2026-12-25). -->
             <!-- The four pages, always there, one click from any other:
                  Appareils, Guides, Baies, Event (2026-11-25). -->
-            <RadioButton x:Name="TabDevices" Style="{StaticResource OutlineToggle}" FocusVisualStyle="{x:Null}" GroupName="Tabs"
-                         IsChecked="True" ToolTip="{loc:T TabDevices}" Margin="0,0,4,0" Padding="8,5" VerticalAlignment="Center">
+            <RadioButton x:Name="TabDevices" Style="{StaticResource SegmentTab}" FocusVisualStyle="{x:Null}" GroupName="Tabs"
+                         IsChecked="True" ToolTip="{loc:T TabDevices}" Margin="0,0,2,0" Padding="8,5" VerticalAlignment="Center">
               <StackPanel Orientation="Horizontal">
-                <Path Width="17" Height="13" Stretch="Uniform" VerticalAlignment="Center" StrokeThickness="1.4" StrokeLineJoin="Round"
-                      Stroke="{DynamicResource AccentBrush}"
-                      Data="M 2.5,2 H 15.5 A 1.5,1.5 0 0 1 17,3.5 V 11.5 A 1.5,1.5 0 0 1 15.5,13 H 2.5 A 1.5,1.5 0 0 1 1,11.5 V 3.5 A 1.5,1.5 0 0 1 2.5,2 Z M 8,11 H 10" />
-                
+                <Viewbox Width="18" Height="18" VerticalAlignment="Center"><Canvas Width="24" Height="24"><Path Style="{StaticResource LineIcon}" Data="M5 4a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1z M11 17h2" /></Canvas></Viewbox>
                 <TextBlock Text="{loc:T TabDevices}" Margin="6,0,0,0" VerticalAlignment="Center"
                            Visibility="{Binding IsChecked, ElementName=TabDevices, Converter={StaticResource BoolToVisibility}}" />
               </StackPanel>
             </RadioButton>
             <!-- The guides, named and near the start of the line: an icon
                  alone at the far right was too easy to miss. -->
-            <RadioButton x:Name="TabGuide" Style="{StaticResource OutlineToggle}" FocusVisualStyle="{x:Null}" GroupName="Tabs"
+            <RadioButton x:Name="TabGuide" Style="{StaticResource SegmentTab}" FocusVisualStyle="{x:Null}" GroupName="Tabs"
                          PreviewMouseLeftButtonDown="OnGuidesTabDown"
-                         ToolTip="{loc:T TabGuide}" Margin="0,0,4,0" Padding="8,5" VerticalAlignment="Center">
+                         ToolTip="{loc:T TabGuide}" Margin="0,0,2,0" Padding="8,5" VerticalAlignment="Center">
               <StackPanel Orientation="Horizontal">
-                <Path Width="16" Height="16" Stretch="Uniform" VerticalAlignment="Center" Data="M 2,3.5 C 4.5,2.5 6.5,2.8 8,4 C 9.5,2.8 11.5,2.5 14,3.5 V 13 C 11.5,12 9.5,12.3 8,13.5 C 6.5,12.3 4.5,12 2,13 Z M 8,4 V 13.5" StrokeThickness="1.4" StrokeLineJoin="Round"
-                      Stroke="{DynamicResource AccentBrush}" />
-                
+                <Viewbox Width="18" Height="18" VerticalAlignment="Center"><Canvas Width="24" Height="24"><Path Style="{StaticResource LineIcon}" Data="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0 M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0 M3 6v13 M12 6v13 M21 6v13" /></Canvas></Viewbox>
                 <TextBlock Text="{loc:T TabGuide}" Margin="6,0,0,0" VerticalAlignment="Center"
                            Visibility="{Binding IsChecked, ElementName=TabGuide, Converter={StaticResource BoolToVisibility}}" />
               </StackPanel>
             </RadioButton>
             <!-- The berries, with a red badge in the corner like a phone's
                  notification while some want water or are ready. -->
-            <Grid Margin="0,0,4,0">
-              <RadioButton x:Name="TabBerries" Style="{StaticResource OutlineToggle}" FocusVisualStyle="{x:Null}" GroupName="Tabs"
+            <Grid Margin="0,0,2,0">
+              <RadioButton x:Name="TabBerries" Style="{StaticResource SegmentTab}" FocusVisualStyle="{x:Null}" GroupName="Tabs"
                            ToolTip="{loc:T UiBerriesTip}" Padding="8,5" HorizontalContentAlignment="Left">
                 <StackPanel Orientation="Horizontal">
-                  <Canvas Width="16" Height="16" VerticalAlignment="Center">
-                    <Path Data="M 8,5 C 8.5,3 10,1.8 12.5,1.6 C 12.2,3.6 10.6,4.8 8,5 Z" Fill="#FF7BC86C" />
-                    <Ellipse Canvas.Left="2" Canvas.Top="5" Width="12" Height="10.5" Fill="#FFE0526B" />
-                    <Ellipse Canvas.Left="4.5" Canvas.Top="7.2" Width="2.6" Height="2.2" Fill="#66FFFFFF" />
-                  </Canvas>
-                  
+                  <Viewbox Width="18" Height="18" VerticalAlignment="Center"><Canvas Width="24" Height="24"><Path Style="{StaticResource LineIcon}" Data="M5 14a7 7 0 1 0 14 0a7 7 0 1 0 -14 0 M12 11v-6a2 2 0 0 1 2 -2h2v1a2 2 0 0 1 -2 2h-2 M10 10.5c1.333 .667 2.667 .667 4 0" /></Canvas></Viewbox>
                   <TextBlock Text="{loc:T UiBerries}" Margin="6,0,0,0" VerticalAlignment="Center"
                              Visibility="{Binding IsChecked, ElementName=TabBerries, Converter={StaticResource BoolToVisibility}}" />
                 </StackPanel>
@@ -431,15 +423,10 @@
             <!-- The swarms, beside the berries: what Alphapedia posts in the
                  player's channels, with a red badge for what came unseen (2026-11-25). -->
             <Grid Margin="0">
-              <RadioButton x:Name="TabSwarms" Style="{StaticResource OutlineToggle}" FocusVisualStyle="{x:Null}" GroupName="Tabs"
+              <RadioButton x:Name="TabSwarms" Style="{StaticResource SegmentTab}" FocusVisualStyle="{x:Null}" GroupName="Tabs"
                            ToolTip="{loc:T UiEventTip}" Padding="8,5" HorizontalContentAlignment="Left">
                 <StackPanel Orientation="Horizontal">
-                  <!-- A bell, drawn like the devices' and guides' icons (2026-11-25). -->
-                  <Path Width="16" Height="16" Stretch="Uniform" VerticalAlignment="Center" StrokeThickness="1.4"
-                        StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
-                        Stroke="{DynamicResource AccentBrush}"
-                        Data="M 8,1.8 C 5.3,1.8 3.6,3.9 3.6,6.6 V 9.6 L 2,11.6 V 12.4 H 14 V 11.6 L 12.4,9.6 V 6.6 C 12.4,3.9 10.7,1.8 8,1.8 Z M 6.3,13.8 A 1.8,1.8 0 0 0 9.7,13.8" />
-                  
+                  <Viewbox Width="18" Height="18" VerticalAlignment="Center"><Canvas Width="24" Height="24"><Path Style="{StaticResource LineIcon}" Data="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6 M9 17v1a3 3 0 0 0 6 0v-1" /></Canvas></Viewbox>
                   <TextBlock Text="{loc:T UiEvent}" Margin="6,0,0,0" VerticalAlignment="Center"
                              Visibility="{Binding IsChecked, ElementName=TabSwarms, Converter={StaticResource BoolToVisibility}}" />
                 </StackPanel>
@@ -453,18 +440,16 @@
               </Border>
             </Grid>
             <!-- The catch calculator, last: a crosshair, drawn like the others (2026-11-29). -->
-            <RadioButton x:Name="TabCapture" Style="{StaticResource OutlineToggle}" FocusVisualStyle="{x:Null}" GroupName="Tabs"
-                         ToolTip="{loc:T UiCaptureTip}" Margin="4,0,0,0" Padding="8,5" VerticalAlignment="Center">
+            <RadioButton x:Name="TabCapture" Style="{StaticResource SegmentTab}" FocusVisualStyle="{x:Null}" GroupName="Tabs"
+                         ToolTip="{loc:T UiCaptureTip}" Margin="2,0,0,0" Padding="8,5" VerticalAlignment="Center">
               <StackPanel Orientation="Horizontal">
-                <Path Width="16" Height="16" Stretch="Uniform" VerticalAlignment="Center" StrokeThickness="1.4"
-                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" Stroke="{DynamicResource AccentBrush}"
-                      Data="M 8,2.5 A 5.5,5.5 0 1 1 7.99,2.5 Z M 8,0.5 V 4.5 M 8,11.5 V 15.5 M 0.5,8 H 4.5 M 11.5,8 H 15.5" />
-                
+                <Viewbox Width="18" Height="18" VerticalAlignment="Center"><Canvas Width="24" Height="24"><Path Style="{StaticResource LineIcon}" Data="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0 M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0 M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /></Canvas></Viewbox>
                 <TextBlock Text="{loc:T UiCapture}" Margin="6,0,0,0" VerticalAlignment="Center"
                            Visibility="{Binding IsChecked, ElementName=TabCapture, Converter={StaticResource BoolToVisibility}}" />
               </StackPanel>
             </RadioButton>
             </StackPanel>
+            </Border>
           </StackPanel>
 
           <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="6,0,0,0">
@@ -473,25 +458,13 @@
             <Button Padding="7,5" Margin="0,0,6,0" Style="{StaticResource OutlineButton}" VerticalAlignment="Center"
                     Command="{Binding Instances.ToggleAllPanelsCommand}" ToolTip="{loc:T AllScreensTip}">
               <Grid Width="18" Height="18" VerticalAlignment="Center">
-                        <Viewbox Stretch="Uniform" Visibility="{Binding Instances.AllScreensDark, Converter={StaticResource InverseBoolToVisibility}}">
-                          <Canvas Width="16" Height="16">
-                            <Path Data="M 8,0.6 V 1.8 M 2.9,2.5 L 3.7,3.3 M 13.1,2.5 L 12.3,3.3 M 0.8,7.2 H 2.1 M 13.9,7.2 H 15.2" Stroke="#FFF2C94C" StrokeThickness="1.1" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
-                            <Path Data="M 8,3.5 C 5.8,3.5 4.2,5.1 4.2,7.2 C 4.2,8.6 4.9,9.5 5.7,10.2 C 6.2,10.6 6.4,11 6.4,11.6 V 12 H 9.6 V 11.6 C 9.6,11 9.8,10.6 10.3,10.2 C 11.1,9.5 11.8,8.6 11.8,7.2 C 11.8,5.1 10.2,3.5 8,3.5 Z" Fill="#FFF2C94C" Stroke="#FFF2C94C" StrokeThickness="1" StrokeLineJoin="Round" />
-                            <Path Data="M 6.6,13.3 H 9.4 M 7.1,14.6 H 8.9" Stroke="#FFF2C94C" StrokeThickness="1.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
-                          </Canvas>
-                        </Viewbox>
-                        <Viewbox Stretch="Uniform" Visibility="{Binding Instances.AllScreensDark, Converter={StaticResource BoolToVisibility}}">
-                          <Canvas Width="16" Height="16">
-                            <Path Data="M 8,3.5 C 5.8,3.5 4.2,5.1 4.2,7.2 C 4.2,8.6 4.9,9.5 5.7,10.2 C 6.2,10.6 6.4,11 6.4,11.6 V 12 H 9.6 V 11.6 C 9.6,11 9.8,10.6 10.3,10.2 C 11.1,9.5 11.8,8.6 11.8,7.2 C 11.8,5.1 10.2,3.5 8,3.5 Z" Stroke="{DynamicResource TextMutedBrush}" StrokeThickness="1.1" StrokeLineJoin="Round" />
-                            <Path Data="M 6.6,13.3 H 9.4 M 7.1,14.6 H 8.9" Stroke="{DynamicResource TextMutedBrush}" StrokeThickness="1.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
-                          </Canvas>
-                        </Viewbox>
-                      </Grid>
+                <Viewbox Visibility="{Binding Instances.AllScreensDark, Converter={StaticResource InverseBoolToVisibility}}"><Canvas Width="24" Height="24"><Path Style="{StaticResource LineIcon}" Stroke="#FFF2C94C" Data="M3 12h1 M12 3v1 M20 12h1 M5.6 5.6l.7 .7 M18.4 5.6l-.7 .7 M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3 M9.7 17h4.6" /></Canvas></Viewbox>
+                <Viewbox Visibility="{Binding Instances.AllScreensDark, Converter={StaticResource BoolToVisibility}}"><Canvas Width="24" Height="24"><Path Style="{StaticResource LineIcon}" Stroke="{DynamicResource TextMutedBrush}" Data="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3 M9.7 17h4.6" /></Canvas></Viewbox>
+              </Grid>
             </Button>
             <ToggleButton x:Name="ToolsMenu" Style="{StaticResource OutlineToggle}" FocusVisualStyle="{x:Null}"
                           Padding="7,5" VerticalAlignment="Center" ToolTip="{loc:T MoreToolsTip}">
-              <Path Width="16" Height="16" Stretch="None" VerticalAlignment="Center" Fill="{DynamicResource TextBrush}"
-                    Data="M 2.5,8 A 1.4,1.4 0 1 0 5.3,8 A 1.4,1.4 0 1 0 2.5,8 Z M 6.6,8 A 1.4,1.4 0 1 0 9.4,8 A 1.4,1.4 0 1 0 6.6,8 Z M 10.7,8 A 1.4,1.4 0 1 0 13.5,8 A 1.4,1.4 0 1 0 10.7,8 Z" />
+              <Viewbox Width="18" Height="18" VerticalAlignment="Center"><Canvas Width="24" Height="24"><Path Style="{StaticResource LineIcon}" Data="M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0 M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0 M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /></Canvas></Viewbox>
             </ToggleButton>
             <Popup IsOpen="{Binding IsChecked, ElementName=ToolsMenu, Mode=TwoWay}" StaysOpen="False"
                    Placement="Bottom" PlacementTarget="{Binding ElementName=ToolsMenu}"
@@ -502,20 +475,14 @@
                   <Button Style="{StaticResource QuietButton}" HorizontalContentAlignment="Left" Padding="10,7" Click="OnToolsItemClick"
                           Command="{Binding Instances.TestPerformanceCommand}" ToolTip="{loc:T PerfTip}">
                     <StackPanel Orientation="Horizontal">
-                      <Path Width="16" Height="16" VerticalAlignment="Center" Data="M 2.5,11.5 A 5.5,5.5 0 1 1 13.5,11.5 M 8,11.5 L 10.8,6.6"
-                            Stroke="{DynamicResource AccentBrush}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                      <Viewbox Width="16" Height="16" VerticalAlignment="Center"><Canvas Width="24" Height="24"><Path Style="{StaticResource LineIcon}" Data="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0 M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0 M13.4 10.6l2.6 -2.6 M7 12a5 5 0 0 1 5 -5" /></Canvas></Viewbox>
                       <TextBlock Text="{loc:T ToolPerformance}" Margin="10,0,0,0" VerticalAlignment="Center" />
                     </StackPanel>
                   </Button>
                   <Button Style="{StaticResource QuietButton}" HorizontalContentAlignment="Left" Padding="10,7" Click="OnToolsItemClick"
                           Command="{Binding Instances.OptimizeAllCommand}" ToolTip="{loc:T OptimizeAllTip}">
                     <StackPanel Orientation="Horizontal">
-                      <Canvas Width="16" Height="16">
-                    <Path Data="M 13.5,1.5 L 8.2,8.2" Stroke="#FFB07A48" StrokeThickness="1.8" StrokeStartLineCap="Round" />
-                    <Path Data="M 7,7 L 9.6,9.6 L 6.8,14.6 C 5,15 3,14.4 1.4,13.2 Z" Fill="#FFF2C94C" Stroke="#FFC89A20" StrokeThickness="0.8" StrokeLineJoin="Round" />
-                    <Path Data="M 4.2,12.3 L 6.6,10.2 M 2.8,12.9 L 5.4,9.6" Stroke="#FFC89A20" StrokeThickness="0.8" StrokeStartLineCap="Round" />
-                    <Path Data="M 12.5,11 V 13 M 11.5,12 H 13.5 M 14.5,7.5 V 8.9 M 13.8,8.2 H 15.2" Stroke="#FFF2C94C" StrokeThickness="1" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
-                  </Canvas>
+                      <Viewbox Width="16" Height="16" VerticalAlignment="Center"><Canvas Width="24" Height="24"><Path Style="{StaticResource LineIcon}" Data="M6 21l15 -15l-3 -3l-15 15l3 3 M15 6l3 3 M9 3a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2 M19 13a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2" /></Canvas></Viewbox>
                       <TextBlock Text="{loc:T ToolOptimize}" Margin="10,0,0,0" VerticalAlignment="Center" />
                     </StackPanel>
                   </Button>

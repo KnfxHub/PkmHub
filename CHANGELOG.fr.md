@@ -4,6 +4,12 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.36] - 2026-12-25
+
+### Modifié
+
+- Barre du haut : nouvelles icônes au trait, onglets regroupés dans un même cadre, celui sélectionné en couleur d'accent.
+
 ## [1.1.35] - 2026-12-25
 
 ### Modifié

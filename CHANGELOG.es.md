@@ -4,6 +4,12 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.36] - 2026-12-25
+
+### Cambiado
+
+- Barra superior: nuevos iconos de trazo, pestañas agrupadas en un mismo marco, la seleccionada en color de acento.
+
 ## [1.1.35] - 2026-12-25
 
 ### Cambiado
