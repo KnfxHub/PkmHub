@@ -4,6 +4,12 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.27] - 2026-12-25
+
+### Modifié
+
+- Tablettes : leurs écrans restent éteints au lancement de PkmHub, au lieu de s'allumer puis de s'éteindre au bout d'une minute. L'ampoule les allume quand tu veux.
+
 ## [1.1.26] - 2026-12-24
 
 ### Modifié

@@ -4,6 +4,12 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.27] - 2026-12-25
+
+### Cambiado
+
+- Tabletas: sus pantallas se quedan apagadas al iniciar PkmHub, en lugar de encenderse y apagarse al cabo de un minuto. La bombilla las enciende cuando quieras.
+
 ## [1.1.26] - 2026-12-24
 
 ### Cambiado

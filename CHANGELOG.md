@@ -4,6 +4,12 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.27] - 2026-12-25
+
+### Changed
+
+- Tablets: their screens stay off when PkmHub starts, instead of lighting up then going dark after a minute. The bulb lights them whenever you want.
+
 ## [1.1.26] - 2026-12-24
 
 ### Changed

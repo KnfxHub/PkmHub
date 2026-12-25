@@ -304,10 +304,8 @@ public partial class App : Application, IDisposable
             ? new LaunchReport(0, [])
             : await launcher.LaunchEnabledAsync().ConfigureAwait(true);
 
-        // Everything is open: the tablets' screens light up, the bulb
-        // switches them off again at will.
-        _ = launcher.LightAllAtStartupAsync();
-
+        // The tablets' screens are no longer lit at startup (asked on
+        // 2026-12-25): they stay dark, the bulb lights them at will.
 
         if (!revealedEarly)
         {
