@@ -71,6 +71,19 @@ public partial class InstanceListControl : UserControl
     {
         InitializeComponent();
 
+        // A click anywhere outside the name being edited ends the edit: the
+        // rest of the list takes no focus, so the caret stayed in the field
+        // until another tab was opened (2026-12-25).
+        PreviewMouseDown += (_, e) =>
+        {
+            if (Keyboard.FocusedElement is TextBox field
+                && e.OriginalSource is DependencyObject clicked
+                && !IsWithin(clicked, field))
+            {
+                EndEdit(field);
+            }
+        };
+
         // Hidden or closed, the panel takes its outline with it.
         IsVisibleChanged += (_, _) =>
         {
@@ -761,6 +774,7 @@ public partial class InstanceListControl : UserControl
         if (e.Key == Key.Enter)
         {
             binding.UpdateSource();
+            EndEdit(field);
             e.Handled = true;
         }
         else if (e.Key == Key.Escape)
@@ -769,8 +783,36 @@ public partial class InstanceListControl : UserControl
             // on a half typed name means remembering the old one and typing
             // it again.
             binding.UpdateTarget();
+            EndEdit(field);
             e.Handled = true;
         }
+    }
+
+    /// <summary>
+    /// Takes the keyboard out of a name field: its losing focus saves the
+    /// name, and the caret goes with it.
+    /// </summary>
+    private static void EndEdit(TextBox field)
+    {
+        var scope = FocusManager.GetFocusScope(field);
+        FocusManager.SetFocusedElement(scope, null);
+        Keyboard.ClearFocus();
+    }
+
+    /// <summary>True when <paramref name="node" /> is the field or inside it.</summary>
+    private static bool IsWithin(DependencyObject node, DependencyObject field)
+    {
+        for (var current = node; current is not null; current = current is Visual or System.Windows.Media.Media3D.Visual3D
+                 ? VisualTreeHelper.GetParent(current)
+                 : LogicalTreeHelper.GetParent(current))
+        {
+            if (ReferenceEquals(current, field))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /// <summary>

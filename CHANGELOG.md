@@ -4,6 +4,12 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.37] - 2026-12-25
+
+### Fixed
+
+- Devices: after renaming an account, Enter, Escape or a click elsewhere now ends the edit; the cursor no longer stays in the field until another tab is opened.
+
 ## [1.1.36] - 2026-12-25
 
 ### Changed

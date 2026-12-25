@@ -4,6 +4,12 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.37] - 2026-12-25
+
+### Corregido
+
+- Dispositivos: tras renombrar una cuenta, Intro, Escape o un clic en otro sitio terminan la edición; el cursor ya no se queda en el campo hasta cambiar de pestaña.
+
 ## [1.1.36] - 2026-12-25
 
 ### Cambiado

@@ -4,6 +4,12 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.37] - 2026-12-25
+
+### Corrigé
+
+- Appareils : après avoir renommé un compte, Entrée, Échap ou un clic ailleurs termine la modification ; le curseur ne reste plus dans le champ jusqu'au changement d'onglet.
+
 ## [1.1.36] - 2026-12-25
 
 ### Modifié
