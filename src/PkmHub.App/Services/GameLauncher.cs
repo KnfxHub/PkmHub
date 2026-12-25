@@ -2201,7 +2201,7 @@ public sealed partial class GameLauncher : IAsyncDisposable
     /// <summary>False: no screen is switched off without the bulb.</summary>
     private static bool AutomaticScreenOff => false;
 
-    /// <summary>How long a tablet woken at startup stays lit before going dark again.</summary>
+    /// <summary>How long a tablet woken for a window stays lit before going dark again.</summary>
     private static readonly TimeSpan WakeAtStartup = TimeSpan.FromSeconds(3);
 
     /// <summary>
@@ -2295,9 +2295,11 @@ public sealed partial class GameLauncher : IAsyncDisposable
     {
         try
         {
-            // The automatic switch-off is gone: the screens are the bulb's alone.
+            // The automatic switch-off is gone: the screens are the bulb's
+            // alone, save the moment a sleeping tablet needs to draw.
             if (!AutomaticScreenOff)
             {
+                await WakeIfAsleepAsync(deviceId).ConfigureAwait(false);
                 return;
             }
 
@@ -2307,6 +2309,57 @@ public sealed partial class GameLauncher : IAsyncDisposable
         catch (Exception exception) when (exception is not OutOfMemoryException)
         {
             LogScreenNotChecked(exception, deviceId);
+        }
+    }
+
+    /// <summary>The tablets being woken for a window right now.</summary>
+    private readonly ConcurrentDictionary<string, byte> _wakingForWindow = new(StringComparer.Ordinal);
+
+    /// <summary>
+    /// A game window just opened on a tablet asleep: it is woken by the
+    /// bulb's own way, its swipe lock screen put away, then switched dark
+    /// again a few seconds later.
+    ///
+    /// Asleep, a tablet is locked, and a locked tablet draws its game in
+    /// black: the window stayed black until the tablet was unlocked by hand
+    /// (2026-12-25). Waking every tablet once at startup did not do it: the
+    /// windows were opened by hand a few seconds later, the tablets asleep
+    /// again by then. The wake is therefore tied to the window itself.
+    /// </summary>
+    private async Task WakeIfAsleepAsync(string deviceId)
+    {
+        if (!_serials.TryGetValue(deviceId, out var serial) || !_wakingForWindow.TryAdd(deviceId, 0))
+        {
+            return;
+        }
+
+        try
+        {
+            // A tablet that does not say whether it sleeps (the Galaxy
+            // Tab A's "dumpsys power" filter fails) is judged by its screen.
+            var asleep = await _devices.IsAsleepAsync(serial).ConfigureAwait(false)
+                ?? await ReadScreenDarkAsync(deviceId).ConfigureAwait(false);
+
+            if (asleep != true)
+            {
+                return;
+            }
+
+            await SwitchPanelAsync(deviceId, light: true, plainWakeFirst: true).ConfigureAwait(false);
+            _ = await _devices.DismissLockScreenAsync(serial).ConfigureAwait(false);
+
+            // Long enough for the game to draw its first frames unlocked,
+            // short enough not to be noticed.
+            await Task.Delay(WakeAtStartup).ConfigureAwait(false);
+
+            if (await ReadScreenDarkAsync(deviceId).ConfigureAwait(false) == false)
+            {
+                await SwitchPanelAsync(deviceId, light: false).ConfigureAwait(false);
+            }
+        }
+        finally
+        {
+            _ = _wakingForWindow.TryRemove(deviceId, out _);
         }
     }
 

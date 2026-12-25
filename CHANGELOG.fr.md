@@ -4,6 +4,12 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.29] - 2026-12-25
+
+### Corrigé
+
+- Tablettes : une fenêtre de jeu ouverte sur une tablette en veille ne reste plus noire. La tablette est réveillée quelques secondes à l'ouverture de la fenêtre, puis son écran se rééteint. Les écrans ne s'allument plus au lancement de PkmHub.
+
 ## [1.1.28] - 2026-12-25
 
 ### Corrigé

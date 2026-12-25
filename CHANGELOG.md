@@ -4,6 +4,12 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.29] - 2026-12-25
+
+### Fixed
+
+- Tablets: a game window opened on a sleeping tablet no longer stays black. The tablet is woken for a few seconds when the window opens, then its screen goes off again. The screens no longer light up when PkmHub starts.
+
 ## [1.1.28] - 2026-12-25
 
 ### Fixed

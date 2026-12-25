@@ -4,6 +4,12 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.29] - 2026-12-25
+
+### Corregido
+
+- Tabletas: una ventana de juego abierta en una tableta en reposo ya no se queda negra. La tableta se despierta unos segundos al abrirse la ventana y luego su pantalla se vuelve a apagar. Las pantallas ya no se encienden al iniciar PkmHub.
+
 ## [1.1.28] - 2026-12-25
 
 ### Corregido
