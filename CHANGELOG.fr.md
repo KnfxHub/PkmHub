@@ -4,6 +4,12 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.35] - 2026-12-25
+
+### Modifié
+
+- Barre du haut : le nom de la page ouverte s'affiche maintenant dans son onglet, à côté de l'icône, au lieu d'après les onglets.
+
 ## [1.1.34] - 2026-12-25
 
 ### Modifié

@@ -4,6 +4,12 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.35] - 2026-12-25
+
+### Cambiado
+
+- Barra superior: el nombre de la página abierta aparece ahora dentro de su pestaña, junto al icono, en lugar de después de las pestañas.
+
 ## [1.1.34] - 2026-12-25
 
 ### Cambiado

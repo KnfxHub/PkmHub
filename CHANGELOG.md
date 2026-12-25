@@ -4,6 +4,12 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.35] - 2026-12-25
+
+### Changed
+
+- Top bar: the open page's name now sits inside its tab, beside the icon, instead of after the tabs.
+
 ## [1.1.34] - 2026-12-25
 
 ### Changed
