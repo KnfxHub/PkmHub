@@ -1371,16 +1371,17 @@ public sealed partial class InstanceListViewModel : ObservableObject
     private DateTimeOffset _gameSessionLastSeenUtc;
 
     /// <summary>
-    /// A few seconds into a session, a tablet whose screen woke during the
+    /// Half a minute into a session, a tablet whose screen woke during the
     /// launch goes dark, as the "all" bulb does; one already dark is left
     /// alone. Once per session: the player can light them again, nothing
     /// darkens them a second time before the next session.
     ///
     /// It was one minute, after the screens had all been lit at startup
     /// (asked on 2026-11-26). They now stay dark from the start and only
-    /// the bulb lights them (asked on 2026-12-25).
+    /// the bulb lights them (asked on 2026-12-25). Half a minute leaves the
+    /// startup wake, which unlocks them, the time to end first.
     /// </summary>
-    private static readonly TimeSpan DarkenAfter = TimeSpan.FromSeconds(10);
+    private static readonly TimeSpan DarkenAfter = TimeSpan.FromSeconds(30);
 
     private bool _sessionDarkened;
 

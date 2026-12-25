@@ -304,8 +304,9 @@ public partial class App : Application, IDisposable
             ? new LaunchReport(0, [])
             : await launcher.LaunchEnabledAsync().ConfigureAwait(true);
 
-        // The tablets' screens are no longer lit at startup (asked on
-        // 2026-12-25): they stay dark, the bulb lights them at will.
+        // Everything is open: each sleeping tablet is woken a moment, so
+        // its game draws, then goes dark again; the bulb lights it at will.
+        _ = launcher.LightAllAtStartupAsync();
 
         if (!revealedEarly)
         {

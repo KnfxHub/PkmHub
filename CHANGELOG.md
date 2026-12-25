@@ -4,6 +4,12 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.28] - 2026-12-25
+
+### Fixed
+
+- Tablets: a window no longer stays black at launch because its tablet is locked. PkmHub wakes each sleeping tablet for a few seconds, puts its swipe lock screen away, then switches its screen off again.
+
 ## [1.1.27] - 2026-12-25
 
 ### Changed

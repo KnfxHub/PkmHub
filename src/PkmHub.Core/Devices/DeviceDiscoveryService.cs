@@ -476,6 +476,39 @@ public sealed class DeviceDiscoveryService : IDisposable
     }
 
     /// <summary>
+    /// Asks the phone to put its lock screen away, "wm dismiss-keyguard".
+    /// False when the phone did not answer.
+    ///
+    /// A locked phone draws the game's virtual display in black. Only a
+    /// swipe lock goes away this way: a PIN, pattern or password stays,
+    /// and is the player's alone to enter.
+    /// </summary>
+    public async Task<bool> DismissLockScreenAsync(
+        string serial,
+        CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(serial))
+        {
+            return false;
+        }
+
+        try
+        {
+            _ = await _adb
+                .ShellAsync(serial, ["wm", "dismiss-keyguard"], cancellationToken: cancellationToken)
+                .ConfigureAwait(false);
+
+            return true;
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            // Said by the false: the window stays black until the phone
+            // is unlocked by hand, as before.
+            return false;
+        }
+    }
+
+    /// <summary>
     /// Keeps a phone just woken onto its lock screen lit for
     /// <paramref name="span" />, the time to pick it up and unlock it.
     ///

@@ -2201,10 +2201,19 @@ public sealed partial class GameLauncher : IAsyncDisposable
     /// <summary>False: no screen is switched off without the bulb.</summary>
     private static bool AutomaticScreenOff => false;
 
+    /// <summary>How long a tablet woken at startup stays lit before going dark again.</summary>
+    private static readonly TimeSpan WakeAtStartup = TimeSpan.FromSeconds(3);
+
     /// <summary>
-    /// Once everything has opened at startup, every tablet's screen is lit
-    /// by the bulb's own way, one after the other; the bulb switches it off
-    /// again whenever the player wants. Never throws.
+    /// Once everything has opened at startup, every sleeping tablet is woken
+    /// by the bulb's own way, then switched dark again a few seconds later.
+    /// Never throws.
+    ///
+    /// A tablet asleep is locked, and a locked tablet draws its game in
+    /// black: the window stayed dark until it was woken. Left out on
+    /// 2026-12-25 so the screens would stay off, it left some windows black
+    /// the same day. The screen now only lights for the time it takes; the
+    /// bulb's dark keeps the tablet awake, so it does not lock again.
     /// </summary>
     public async Task LightAllAtStartupAsync()
     {
@@ -2238,6 +2247,20 @@ public sealed partial class GameLauncher : IAsyncDisposable
                 if (await ReadScreenDarkAsync(deviceId).ConfigureAwait(false) == true)
                 {
                     await SwitchPanelAsync(deviceId, light: true, plainWakeFirst: true).ConfigureAwait(false);
+
+                    if (_serials.TryGetValue(deviceId, out var serial))
+                    {
+                        _ = await _devices.DismissLockScreenAsync(serial).ConfigureAwait(false);
+                    }
+
+                    // Long enough for the game to draw its first frames
+                    // unlocked, short enough not to be noticed.
+                    await Task.Delay(WakeAtStartup).ConfigureAwait(false);
+
+                    if (await ReadScreenDarkAsync(deviceId).ConfigureAwait(false) == false)
+                    {
+                        await SwitchPanelAsync(deviceId, light: false).ConfigureAwait(false);
+                    }
                 }
             })).ConfigureAwait(false);
         }

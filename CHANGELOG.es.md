@@ -4,6 +4,12 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.28] - 2026-12-25
+
+### Corregido
+
+- Tabletas: una ventana ya no se queda negra al iniciar porque su tableta está bloqueada. PkmHub despierta cada tableta en reposo unos segundos, quita la pantalla de bloqueo por deslizamiento y vuelve a apagar su pantalla.
+
 ## [1.1.27] - 2026-12-25
 
 ### Cambiado

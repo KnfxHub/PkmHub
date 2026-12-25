@@ -4,6 +4,12 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.28] - 2026-12-25
+
+### Corrigé
+
+- Tablettes : une fenêtre ne reste plus noire au lancement parce que sa tablette est verrouillée. PkmHub réveille chaque tablette en veille quelques secondes, retire l'écran de verrouillage par glissement, puis rééteint son écran.
+
 ## [1.1.27] - 2026-12-25
 
 ### Modifié
