@@ -4,6 +4,12 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.42] - 2026-12-28
+
+### Cambiado
+
+- Event: el botón de actualizar también borra las notificaciones: la insignia roja desaparece y los avisos salen de la pantalla.
+
 ## [1.1.41] - 2026-12-28
 
 ### Corregido

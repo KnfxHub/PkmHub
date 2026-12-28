@@ -23,7 +23,7 @@
               </Viewbox>
             </ToggleButton>
             <!-- Read now, without waiting for the next 30 s. -->
-            <Button Padding="5,3" Style="{StaticResource OutlineButton}" Command="{Binding RefreshCommand}"
+            <Button Padding="5,3" Style="{StaticResource OutlineButton}" Command="{Binding RefreshNowCommand}"
                     ToolTip="{loc:T UiEventRefreshNow}">
               <Path Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
                     Stroke="{DynamicResource TextMutedBrush}"

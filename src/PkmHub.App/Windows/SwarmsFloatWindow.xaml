@@ -40,7 +40,7 @@
           </StackPanel>
           <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
             <!-- Read now, without waiting for the next 30 s. -->
-            <Button Style="{StaticResource IconButton}" Command="{Binding RefreshCommand}" ToolTip="{loc:T UiEventRefreshNow}" Cursor="Hand" Margin="0,0,2,0">
+            <Button Style="{StaticResource IconButton}" Command="{Binding RefreshNowCommand}" ToolTip="{loc:T UiEventRefreshNow}" Cursor="Hand" Margin="0,0,2,0">
               <Path Width="11" Height="11" Stretch="Uniform" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
                     Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
                     Data="M 13,3 V 7 H 9 M 12.6,6.8 A 5.5,5.5 0 1 0 13.4,10" />

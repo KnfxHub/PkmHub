@@ -4,6 +4,12 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.42] - 2026-12-28
+
+### Changed
+
+- Event: the refresh button also clears the notifications: the red badge goes and the notices leave the screen.
+
 ## [1.1.41] - 2026-12-28
 
 ### Fixed

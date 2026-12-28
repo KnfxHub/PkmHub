@@ -161,6 +161,15 @@ public partial class ConfiguratorWindow : Window
                 close();
             }
         };
+        _swarms.NoticesCleared += () =>
+        {
+            foreach (var close in notices.Values.ToList())
+            {
+                close();
+            }
+
+            notices.Clear();
+        };
         var berryClock = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
         berryClock.Tick += (_, _) => TickBerries();
         berryClock.Start();

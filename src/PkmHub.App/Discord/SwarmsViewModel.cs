@@ -372,6 +372,21 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
     /// <summary>A callout gone from the game or taken back: its notice goes too.</summary>
     public event Action<ulong>? CalloutGone;
 
+    /// <summary>Every Event notice to take off the screen.</summary>
+    public event Action? NoticesCleared;
+
+    /// <summary>
+    /// The refresh button (2026-12-28): what came is taken as seen, the badge
+    /// goes, the notices leave the screen, then the feed is read again.
+    /// </summary>
+    [RelayCommand]
+    private async Task RefreshNowAsync()
+    {
+        MarkSeen();
+        NoticesCleared?.Invoke();
+        await RefreshAsync().ConfigureAwait(true);
+    }
+
     /// <summary>
     /// A new callout, for a notice on screen: its kind ("Essaim"), then
     /// "Morphéo · Route 210 · Sinnoh". Raised once per callout, after the

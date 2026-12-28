@@ -4,6 +4,12 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.42] - 2026-12-28
+
+### Modifié
+
+- Event : le bouton actualiser efface aussi les notifications : la pastille rouge disparaît et les notifications quittent l'écran.
+
 ## [1.1.41] - 2026-12-28
 
 ### Corrigé
