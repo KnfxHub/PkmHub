@@ -72,9 +72,6 @@ public partial class App : Application, IDisposable
 
     private bool _quitting;
 
-    /// <summary>True once the application has begun to quit.</summary>
-    internal bool IsQuitting => _quitting;
-
     /// <summary>
     /// True once the application is on its way out, by whatever path: the
     /// panel's own guard only knew its Quit button, and a quit by shortcut
