@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using PkmHub.App.Discord;
 
@@ -60,6 +61,18 @@ public partial class SwarmsFloatWindow : Window
     }
 
     private void OnClose(object sender, RoutedEventArgs e) => Close();
+
+    private void OnCornerDrag(object sender, DragDeltaEventArgs e)
+    {
+        Width = Math.Max(MinWidth, Width + e.HorizontalChange);
+        Height = Math.Max(MinHeight, Height + e.VerticalChange);
+    }
+
+    private void OnCornerDone(object sender, DragCompletedEventArgs e)
+    {
+        Remember();
+        _swarms.SaveFloat();
+    }
 
     protected override void OnClosed(EventArgs e)
     {

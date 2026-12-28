@@ -4,6 +4,12 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.39] - 2026-12-28
+
+### Changed
+
+- Event floating window: a small refresh button in its bar, no more white grip in the corner (it still resizes from there), and the normal pointer while moving it.
+
 ## [1.1.38] - 2026-12-28
 
 ### Added

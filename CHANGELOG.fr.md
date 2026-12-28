@@ -4,6 +4,12 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.39] - 2026-12-28
+
+### Modifié
+
+- Fenêtre flottante de l'Event : un petit bouton d'actualisation dans sa barre, plus d'angle blanc dans le coin (elle se redimensionne toujours par là), et le pointeur normal pendant qu'on la déplace.
+
 ## [1.1.38] - 2026-12-28
 
 ### Ajouté
