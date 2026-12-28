@@ -4,6 +4,12 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.41] - 2026-12-28
+
+### Fixed
+
+- Event: a callout whose region is missing no longer shows empty brackets "()" after its place.
+
 ## [1.1.40] - 2026-12-28
 
 ### Fixed

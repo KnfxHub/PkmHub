@@ -96,4 +96,12 @@ public class UntranslatedPlaceTests
     {
         Assert.Equal(place, CalloutFrench.UntranslatedPlace(line));
     }
+
+    [Fact]
+    public void Une_region_absente_ne_laisse_pas_de_parentheses_vides()
+    {
+        Assert.Equal("Essaim de Morphéo · Route 210", CalloutFrench.Line("Castform Swarm at Route 210 ()"));
+        Assert.Equal("Essaim de Morphéo · Route 210", CalloutFrench.Line("Castform Swarm at Route 210"));
+        Assert.Equal(((string, string, string)?)("Cornèbre", "Route 42", ""), CalloutFrench.Parts("Alpha Murkrow at Route 42"));
+    }
 }

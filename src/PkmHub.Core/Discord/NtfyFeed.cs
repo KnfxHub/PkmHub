@@ -93,9 +93,11 @@ public sealed class NtfyFeed : IDisposable
                 var place = where.Length > 1 ? where[1] : where.Length > 0 ? where[0] : string.Empty;
                 var at = DateTimeOffset.FromUnixTimeSeconds(seconds);
 
+                // No brackets when the region is missing: they showed empty.
+                var inRegion = region.Length > 0 ? $" ({region})" : string.Empty;
                 var title = kind == "Alpha"
-                    ? $"Alpha {pokemon} at {place} ({region})"
-                    : $"{pokemon} Swarm at {place} ({region})";
+                    ? $"Alpha {pokemon} at {place}{inRegion}"
+                    : $"{pokemon} Swarm at {place}{inRegion}";
 
                 var key = Text(root, "sequence_id") ?? Text(root, "id") ?? title;
 

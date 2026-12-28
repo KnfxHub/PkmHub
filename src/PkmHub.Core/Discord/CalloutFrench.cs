@@ -658,6 +658,9 @@ public static partial class CalloutFrench
 
     public static string Region(string name) => Regions.TryGetValue(name.Trim(), out var french) ? french : name.Trim();
 
+    /// <summary>" (Sinnoh)", or nothing when the region is missing: never empty brackets.</summary>
+    private static string InBrackets(string region) => region.Trim().Length > 0 ? $" ({Region(region)})" : string.Empty;
+
     /// <summary>
     /// A pheno's kind in French, by the word Alphapedia puts before "Pheno":
     /// the moving grass, the ripples on water, the dust in caves, the shadows on bridges.
@@ -779,17 +782,17 @@ public static partial class CalloutFrench
 
         if (SwarmLine().Match(text) is { Success: true } swarm)
         {
-            return $"Essaim de {Pokemon1(swarm.Groups[1].Value)} · {Place(swarm.Groups[2].Value)} ({Region(swarm.Groups[3].Value)})";
+            return $"Essaim de {Pokemon1(swarm.Groups[1].Value)} · {Place(swarm.Groups[2].Value)}{InBrackets(swarm.Groups[3].Value)}";
         }
 
         if (AlphaLine().Match(text) is { Success: true } alpha)
         {
-            return $"{Pokemon1(alpha.Groups[1].Value)} Alpha · {Place(alpha.Groups[2].Value)} ({Region(alpha.Groups[3].Value)})";
+            return $"{Pokemon1(alpha.Groups[1].Value)} Alpha · {Place(alpha.Groups[2].Value)}{InBrackets(alpha.Groups[3].Value)}";
         }
 
         if (AtLine().Match(text) is { Success: true } at)
         {
-            return $"{Names(at.Groups[1].Value)} · {Place(at.Groups[2].Value)} ({Region(at.Groups[3].Value)})";
+            return $"{Names(at.Groups[1].Value)} · {Place(at.Groups[2].Value)}{InBrackets(at.Groups[3].Value)}";
         }
 
         return Names(text);
@@ -853,13 +856,17 @@ public static partial class CalloutFrench
     [GeneratedRegex(@"^Route\s+\d+$", RegexOptions.IgnoreCase)]
     private static partial Regex NumberedRoute();
 
-    [GeneratedRegex(@"^\s*(.+?) Swarm at (.+?) \(([A-Za-z]+)\)\s*$")]
+    // The region may be missing, or its brackets left empty, when the feed
+    // gave the place alone: shown "Route 1 ()" until 2026-12-28.
+    [GeneratedRegex(@"^\s*(.+?) Swarm at (.+?)(?:\s*\(([A-Za-z]*)\))?\s*$")]
     private static partial Regex SwarmLine();
 
-    [GeneratedRegex(@"^\s*Alpha (.+?) at (.+?) \(([A-Za-z]+)\)\s*$")]
+    [GeneratedRegex(@"^\s*Alpha (.+?) at (.+?)(?:\s*\(([A-Za-z]*)\))?\s*$")]
     private static partial Regex AlphaLine();
 
-    [GeneratedRegex(@"^\s*(.+?) at (.+?) \(([A-Za-z]+)\)\s*$")]
+    // Brackets kept here, empty allowed: without them any sentence holding
+    // "at" would read as a callout.
+    [GeneratedRegex(@"^\s*(.+?) at (.+?)\s*\(([A-Za-z]*)\)\s*$")]
     private static partial Regex AtLine();
 
     // Names with a dot, apostrophe, dash or sign count as one word: Mr. Mime, Farfetch'd, Ho-Oh, Nidoran♀.

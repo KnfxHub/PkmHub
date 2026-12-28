@@ -4,6 +4,12 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.41] - 2026-12-28
+
+### Corrigé
+
+- Event : une annonce sans région n'affiche plus de parenthèses vides « () » après son lieu.
+
 ## [1.1.40] - 2026-12-28
 
 ### Corrigé

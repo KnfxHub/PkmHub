@@ -4,6 +4,12 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.41] - 2026-12-28
+
+### Corregido
+
+- Event: un aviso sin región ya no muestra paréntesis vacíos «()» después de su lugar.
+
 ## [1.1.40] - 2026-12-28
 
 ### Corregido
