@@ -4,6 +4,12 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.38] - 2026-12-28
+
+### Añadido
+
+- Event: un botón abre los avisos en una pequeña ventana flotante, siempre encima del juego, que colocas y redimensionas donde quieras. Muestra los enjambres y los alfas sea cual sea la pestaña abierta, y vuelve en el siguiente inicio si estaba abierta.
+
 ## [1.1.37] - 2026-12-25
 
 ### Cambiado

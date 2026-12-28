@@ -10,6 +10,18 @@
         <Grid>
           <TextBlock Text="{loc:T UiEventHeading}" Style="{StaticResource SectionLabel}" VerticalAlignment="Center" />
           <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <!-- The callouts in a small window placed anywhere (2026-12-28). -->
+            <ToggleButton Padding="5,3" Margin="0,0,6,0" Style="{StaticResource OutlineToggle}" FocusVisualStyle="{x:Null}"
+                          IsChecked="{Binding FloatOpen, Mode=OneWay}" Command="{Binding ToggleFloatCommand}"
+                          ToolTip="{loc:T UiEventFloatTip}">
+              <Viewbox Width="14" Height="14">
+                <Canvas Width="24" Height="24">
+                  <Path StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                        Stroke="{DynamicResource TextMutedBrush}"
+                        Data="M11 19h-6a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v4 M14 15a1 1 0 0 1 1 -1h5a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1z" />
+                </Canvas>
+              </Viewbox>
+            </ToggleButton>
             <!-- Read now, without waiting for the next 30 s. -->
             <Button Padding="5,3" Style="{StaticResource OutlineButton}" Command="{Binding RefreshCommand}"
                     ToolTip="{loc:T UiEventRefreshNow}">

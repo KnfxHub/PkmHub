@@ -3237,4 +3237,13 @@ A phone already paired over Wi-Fi comes back on its own.</value>
   <data name="ToolOptimizeHint" xml:space="preserve">
     <value>Fewer animations, background apps closed</value>
   </data>
+  <data name="UiEventFloatTip" xml:space="preserve">
+    <value>Show the callouts in a small window you can place anywhere, above the game</value>
+  </data>
+  <data name="UiEventFloatTitle" xml:space="preserve">
+    <value>Event</value>
+  </data>
+  <data name="UiEventFloatClose" xml:space="preserve">
+    <value>Close</value>
+  </data>
 </root>

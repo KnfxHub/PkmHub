@@ -4,6 +4,12 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.38] - 2026-12-28
+
+### Ajouté
+
+- Event : un bouton ouvre les annonces dans une petite fenêtre flottante, gardée au-dessus du jeu, que tu places et redimensionnes où tu veux. Elle montre les essaims et les alphas quel que soit l'onglet ouvert, et revient au lancement suivant si elle était ouverte.
+
 ## [1.1.37] - 2026-12-25
 
 ### Modifié

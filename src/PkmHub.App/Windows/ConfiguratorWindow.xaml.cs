@@ -73,6 +73,25 @@ public partial class ConfiguratorWindow : Window
         SwarmsPage.DataContext = _swarms;
         Loaded += (_, _) => _swarms.Start();
 
+        // The floating Event window: opened and closed by its button, back
+        // at the next launch if it was open on quitting (2026-12-28).
+        Loaded += (_, _) => ShowSwarmsFloat(_swarms.FloatOpen);
+        _swarms.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(PkmHub.App.Discord.SwarmsViewModel.FloatOpen))
+            {
+                ShowSwarmsFloat(_swarms.FloatOpen);
+            }
+        };
+        Closed += (_, _) =>
+        {
+            if (_swarmsFloat is { } open)
+            {
+                open.ClosingWithApp = true;
+                open.Close();
+            }
+        };
+
         // The top bar: the four tabs, or in their place the way back
         // (in a guide, and in the settings).
         foreach (var tab in new[] { TabDevices, TabGuide, TabBerries, TabSwarms, TabCapture, TabGeneral })
@@ -778,6 +797,23 @@ public partial class ConfiguratorWindow : Window
     private Size? _originalSize;
 
     private readonly PkmHub.App.Discord.SwarmsViewModel _swarms = new();
+
+    private SwarmsFloatWindow? _swarmsFloat;
+
+    /// <summary>Opens the floating Event window, or closes it.</summary>
+    private void ShowSwarmsFloat(bool open)
+    {
+        if (open && _swarmsFloat is null)
+        {
+            _swarmsFloat = new SwarmsFloatWindow(_swarms);
+            _swarmsFloat.Closed += (_, _) => _swarmsFloat = null;
+            _swarmsFloat.Show();
+        }
+        else if (!open && _swarmsFloat is { } shown)
+        {
+            shown.Close();
+        }
+    }
 
 
     /// <summary>

@@ -166,6 +166,26 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
 
     public bool HasCalls => Calls.Count > 0;
 
+    // ---- The floating window (2026-12-28) ---------------------------------
+    // The callouts in a small window of their own, placed anywhere: whether
+    // it is open and where it sits come back at the next launch.
+
+    /// <summary>True while the floating window is open.</summary>
+    [ObservableProperty]
+    private bool _floatOpen;
+
+    partial void OnFloatOpenChanged(bool value) => Save();
+
+    /// <summary>Where the floating window was last, in screen units.</summary>
+    public System.Windows.Rect? FloatPlacement { get; set; }
+
+    /// <summary>Opens the floating window, or closes it.</summary>
+    [RelayCommand]
+    private void ToggleFloat() => FloatOpen = !FloatOpen;
+
+    /// <summary>Writes where the floating window is, once it stops moving.</summary>
+    public void SaveFloat() => Save();
+
     // ---- What is shown (2026-11-27) ---------------------------------------
     // Unticked, a kind is no longer read: its callouts leave the list, and
     // neither notice nor sound comes for it. The phenos went on 2026-11-28,
@@ -604,6 +624,10 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
         public bool ShowSwarms { get; set; } = true;
 
         public bool ShowAlphas { get; set; } = true;
+
+        public bool FloatOpen { get; set; }
+
+        public double[]? FloatPlace { get; set; }
     }
 
     private void Load()
@@ -626,7 +650,11 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
             _volume = Math.Clamp(stored.Volume, 0, 100);
             _showSwarms = stored.ShowSwarms;
             _showAlphas = stored.ShowAlphas;
+            _floatOpen = stored.FloatOpen;
 #pragma warning restore MVVMTK0034
+            FloatPlacement = stored.FloatPlace is [var left, var top, var width, var height]
+                ? new System.Windows.Rect(left, top, width, height)
+                : null;
 
             // The Discord bot's key and channels, from before 2026-11-28: no
             // longer used, so written over at once rather than left on disk.
@@ -655,6 +683,8 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
                 Volume = Volume,
                 ShowSwarms = ShowSwarms,
                 ShowAlphas = ShowAlphas,
+                FloatOpen = FloatOpen,
+                FloatPlace = FloatPlacement is { } place ? [place.Left, place.Top, place.Width, place.Height] : null,
             };
             File.WriteAllText(SettingsFile, JsonSerializer.Serialize(stored));
         }

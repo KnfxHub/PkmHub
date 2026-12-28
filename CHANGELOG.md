@@ -4,6 +4,12 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.38] - 2026-12-28
+
+### Added
+
+- Event: a button opens the callouts in a small floating window, kept above the game, that you place and size wherever you want. It shows the swarms and alphas whatever tab is open, and comes back at the next launch if it was open.
+
 ## [1.1.37] - 2026-12-25
 
 ### Changed

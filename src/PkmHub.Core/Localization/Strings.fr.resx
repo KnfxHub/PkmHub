@@ -3237,4 +3237,13 @@ Un téléphone déjà associé en Wi-Fi revient tout seul.</value>
   <data name="ToolOptimizeHint" xml:space="preserve">
     <value>Animations réduites, applis en arrière-plan fermées</value>
   </data>
+  <data name="UiEventFloatTip" xml:space="preserve">
+    <value>Afficher les annonces dans une petite fenêtre à placer où tu veux, au-dessus du jeu</value>
+  </data>
+  <data name="UiEventFloatTitle" xml:space="preserve">
+    <value>Event</value>
+  </data>
+  <data name="UiEventFloatClose" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
 </root>
