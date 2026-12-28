@@ -2859,14 +2859,8 @@ Un téléphone déjà associé en Wi-Fi revient tout seul.</value>
   <data name="UiAllGuides" xml:space="preserve">
     <value>Tous les guides</value>
   </data>
-  <data name="UiBerriesTip" xml:space="preserve">
-    <value>Suivi des baies</value>
-  </data>
   <data name="UiBerries" xml:space="preserve">
     <value>Baies</value>
-  </data>
-  <data name="UiEventTip" xml:space="preserve">
-    <value>Essaims et alphas</value>
   </data>
   <data name="UiEvent" xml:space="preserve">
     <value>Event</value>
@@ -3047,9 +3041,6 @@ Un téléphone déjà associé en Wi-Fi revient tout seul.</value>
   </data>
   <data name="UiCapture" xml:space="preserve">
     <value>Capture</value>
-  </data>
-  <data name="UiCaptureTip" xml:space="preserve">
-    <value>Calculer les chances de capturer un Pokémon</value>
   </data>
   <data name="UiCapturePokemon" xml:space="preserve">
     <value>Pokémon</value>

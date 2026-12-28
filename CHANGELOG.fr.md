@@ -4,6 +4,12 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.40] - 2026-12-28
+
+### Corrigé
+
+- Barre du haut : passer la souris d'un onglet à l'autre ne les fait plus se chevaucher. Le nom d'un onglet s'affiche maintenant tout de suite dans une bulle sous lui, sans élargir l'onglet.
+
 ## [1.1.39] - 2026-12-28
 
 ### Modifié

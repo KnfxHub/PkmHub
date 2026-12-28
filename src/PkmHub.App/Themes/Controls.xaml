@@ -378,6 +378,9 @@
     <Setter Property="Cursor" Value="Hand" />
     <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
     <Setter Property="Background" Value="Transparent" />
+    <Setter Property="ToolTipService.InitialShowDelay" Value="0" />
+    <Setter Property="ToolTipService.BetweenShowDelay" Value="0" />
+    <Setter Property="ToolTipService.Placement" Value="Bottom" />
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="ToggleButton">
@@ -400,17 +403,16 @@
     </Setter>
   </Style>
 
-  <!-- A tab's name: shown on the chosen tab, and on the one under the
-       mouse, as if it were chosen (2026-12-25). -->
+  <!-- A tab's name: shown on the chosen tab. Under the mouse, the name
+       comes at once in a tooltip below the tab instead (2026-12-28): shown
+       in the tab, it widened it and pushed the others, which then slid
+       under the mouse in turn, and the tabs overlapped while moving along. -->
   <Style x:Key="TabLabel" TargetType="TextBlock">
     <Setter Property="Margin" Value="6,0,0,0" />
     <Setter Property="VerticalAlignment" Value="Center" />
     <Setter Property="Visibility" Value="Collapsed" />
     <Style.Triggers>
       <DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=ToggleButton}}" Value="True">
-        <Setter Property="Visibility" Value="Visible" />
-      </DataTrigger>
-      <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=ToggleButton}}" Value="True">
         <Setter Property="Visibility" Value="Visible" />
       </DataTrigger>
     </Style.Triggers>

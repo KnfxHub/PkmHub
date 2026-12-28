@@ -2859,14 +2859,8 @@ A phone already paired over Wi-Fi comes back on its own.</value>
   <data name="UiAllGuides" xml:space="preserve">
     <value>All guides</value>
   </data>
-  <data name="UiBerriesTip" xml:space="preserve">
-    <value>Berry tracking</value>
-  </data>
   <data name="UiBerries" xml:space="preserve">
     <value>Berries</value>
-  </data>
-  <data name="UiEventTip" xml:space="preserve">
-    <value>Swarms and alphas</value>
   </data>
   <data name="UiEvent" xml:space="preserve">
     <value>Event</value>
@@ -3047,9 +3041,6 @@ A phone already paired over Wi-Fi comes back on its own.</value>
   </data>
   <data name="UiCapture" xml:space="preserve">
     <value>Capture</value>
-  </data>
-  <data name="UiCaptureTip" xml:space="preserve">
-    <value>Work out the chance to catch a Pokémon</value>
   </data>
   <data name="UiCapturePokemon" xml:space="preserve">
     <value>Pokémon</value>

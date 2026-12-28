@@ -4,6 +4,12 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.40] - 2026-12-28
+
+### Fixed
+
+- Top bar: moving the mouse along the tabs no longer makes them overlap. A tab's name now shows at once in a tooltip below it, without widening the tab.
+
 ## [1.1.39] - 2026-12-28
 
 ### Changed

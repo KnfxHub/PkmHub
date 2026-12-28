@@ -4,6 +4,12 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.40] - 2026-12-28
+
+### Corregido
+
+- Barra superior: pasar el ratón de una pestaña a otra ya no las superpone. El nombre de una pestaña aparece ahora al instante en una burbuja debajo, sin ensanchar la pestaña.
+
 ## [1.1.39] - 2026-12-28
 
 ### Cambiado
